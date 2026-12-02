@@ -181,23 +181,27 @@ L.BEASTMAP_NO_TEACHER = "No beast teaches it"
 L.BEASTMAP_TRAVEL = "~%d min"
 L.BEASTMAP_ABOVE = "above your level"
 L.BEASTMAP_MORE = "+%d"
--- Huntsworn's window, the Families tab: its name; a family in the list with how many of the hunter's
--- pets are of it (%s the family, %d the count).
+-- Huntsworn's window, the Families tab: its name.
 L.BEASTMAP_TAB_FAMILIES = "Families"
-L.BEASTMAP_FAMILY_ROW = "%s (%d)"
 -- Under the family's beasts list when Huntsworn's data has none of that family.
 L.BEASTMAP_NO_BEASTS = "No beast of this family in Huntsworn's data."
--- The Families tab: how the list is grouped (by family, or under Ferocity, Tenacity and Cunning), and the switch that adds a Rares item to each group.
-L.BEASTMAP_GROUP_FAMILY = "Family"
-L.BEASTMAP_GROUP_ROLE = "Role"
-L.BEASTMAP_RARES = "Rares"
--- The page (Classic Era and Burning Crusade only): the Families tab's groups by role named as the pet specializations of Wrath of the Lich King instead of the client's own categories.
+-- The Families tab's grid: the column heads, which filter text uses as names too (the family; its
+-- role; its strongest modifier for that role on Classic, such as "+10% damage"; what it eats; how
+-- many of your pets are of it; how many of its ranks you know; its rare and all its teaching beasts
+-- in Huntsworn's data).
+L.BEASTMAP_COLUMN_FAMILY = "Family"
+L.BEASTMAP_COLUMN_ROLE = "Role"
+L.BEASTMAP_COLUMN_BONUS = "Bonus"
+L.BEASTMAP_COLUMN_DIET = "Diet"
+L.BEASTMAP_COLUMN_PETS = "Your pets"
+L.BEASTMAP_COLUMN_RANKS = "Ranks known"
+L.BEASTMAP_COLUMN_RARES = "Rares"
+L.BEASTMAP_COLUMN_BEASTS = "Beasts"
+-- The page (Classic Era and Burning Crusade only): the Families tab's roles named as the pet specializations of Wrath of the Lich King instead of the client's own categories.
 L.BEASTMAP_OPTION_SPEC_NAMES = "Name pet roles Ferocity, Tenacity and Cunning"
-L.BEASTMAP_OPTION_SPEC_NAMES_DESC = "In the Families tab, grouped by role: the names pets have from Wrath of the Lich King on, instead of this game's Offense, Defense and General. The groups stay the same."
--- The heading for families Huntsworn knows no role of.
+L.BEASTMAP_OPTION_SPEC_NAMES_DESC = "In the Families tab's Role column: the names pets have from Wrath of the Lich King on, instead of this game's Offense, Defense and General."
+-- The role of a family Huntsworn knows no role of.
 L.BEASTMAP_ROLE_OTHER = "Other"
--- The card for a group's rares. %s: the family or the role, such as "Cat" or "Ferocity".
-L.BEASTMAP_RARES_OF = "%s: rares"
 -- A rank's tooltip, a line per beast that teaches it. First %s: the beast and its place; second: its level (BEASTMAP_LEVEL).
 L.BEASTMAP_TEACHER_LINE = "%s: %s"
 

@@ -1359,34 +1359,95 @@ describe("Beast Map", function()
             button:GetScript("OnClick")(button, "LeftButton")
         end
 
-        it("lists every family by name, with how many of your pets are of it; the pet out's chosen", function()
+        ---The cell of the grid's line `index` in the column `key`.
+        local function cellOf(panel, index, key)
+            for i, entry in ipairs(panel.grid.columns) do
+                if entry.column.key == key then return panel.grid.lines[index].cells[i] end
+            end
+            error("no column " .. key)
+        end
+
+        ---A column's texts on the grid's shown lines (the family's name by default), colour codes
+        ---left out.
+        local function column(panel, key)
+            local out = {}
+            for index, line in ipairs(panel.grid.lines) do
+                if line.shown then
+                    local cell = cellOf(panel, index, key or "name")
+                    local text = cell.label and cell.label.text or cell.text
+                    out[#out + 1] = (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+                end
+            end
+            return out
+        end
+
+        ---The grid's line index of the family named `name`.
+        local function lineOf(panel, name)
+            for index, text in ipairs(column(panel)) do
+                if text == name then return index end
+            end
+            error("no line " .. name)
+        end
+
+        ---Opens the card of the family named `name`.
+        local function choose(panel, name)
+            click(panel.grid.lines[lineOf(panel, name)])
+        end
+
+        ---The grid's head of a column.
+        local function head(panel, key)
+            for _, button in ipairs(panel.grid.heads) do
+                if button.key == key then return button end
+            end
+            error("no head " .. key)
+        end
+
+        it("lists every family in a grid: role, diet, your pets, ranks known, rares and beasts", function()
             local client = hunter(10)
             client.familyNames[2] = "Cat"
+            client:openTrainer({ { "Claw", "used", CLAW } }):closeTrainer()
             local panel = tab(client)
-            local rows = shown(panel.rows)
-            assert.are.equal(18, #rows, "WoW: Forever's: the Fox, no Burning Crusade families")
-            assert.are.equal("Bat", rows[1])
-            assert.is_truthy(tContains(rows, "Cat (1)"), "Fluffy")
+            local names = column(panel)
+            assert.are.equal(18, #names, "WoW: Forever's: the Fox, no Burning Crusade families")
+            assert.are.equal("Bat", names[1])
+            assert.is_true(panel.browse.shown)
+            assert.is_false(panel.detail.shown, "no card before a click")
+            local cat = lineOf(panel, "Cat")
+            assert.are.equal("Ferocity", column(panel, "role")[cat])
+            assert.are.equal("Meat, Fish", column(panel, "diet")[cat])
+            assert.are.equal("1", column(panel, "pets")[cat], "Fluffy")
+            assert.are.equal("1/3", column(panel, "ranks")[cat], "Claw 1 of Claw 1-3")
+            assert.are.equal("1", column(panel, "rares")[cat], "Rare Cat")
+            assert.are.equal("4", column(panel, "beasts")[cat])
+            assert.are.equal("", column(panel, "bonus")[cat], "no modifiers on WoW: Forever")
+            choose(panel, "Cat")
+            assert.is_true(panel.detail.shown)
+            assert.is_false(panel.browse.shown, "the card in the grid's place")
             assert.are.equal("Cat", panel.title.text)
+            click(panel.back)
+            assert.is_true(panel.browse.shown)
+            assert.is_nil(panel.chosen)
         end)
 
         it("shows each family's portrait beside its name, and the chosen one's by the title", function()
             local client = hunter(10)
             client.familyNames[2], client.familyIcons[2] = "Cat", 132185
             local panel = tab(client)
-            local cat
-            for _, row in ipairs(panel.rows) do
-                if row.shown and row.familyID == 2 then cat = row end
-            end
-            assert.are.equal(132185, cat.icon.texture)
-            assert.are.equal(132185, panel.titleIcon.texture, "Fluffy's family is chosen")
-            assert.are.equal(134400, panel.rows[1].icon.texture, "the question mark without the client's icon")
+            assert.are.equal(132185, cellOf(panel, lineOf(panel, "Cat"), "name").icon.texture)
+            assert.are.equal(
+                134400,
+                cellOf(panel, 1, "name").icon.texture,
+                "the question mark without the client's icon"
+            )
+            choose(panel, "Cat")
+            assert.are.equal(132185, panel.titleIcon.texture)
         end)
 
         it("says its specialization, diet and what it can learn, an ability a row", function()
             local client = hunter(10)
             client:openTrainer({ { "Claw", "used", CLAW } }):closeTrainer()
             local panel = tab(client)
+            choose(panel, "Cat")
             assert.are.equal("Ferocity", panel.spec.text)
             assert.are.equal("Eats: Meat, Fish", panel.diet.text)
             local row = panel.abilityRows[1]
@@ -1411,6 +1472,7 @@ describe("Beast Map", function()
         it("opens an ability's teachers in the Abilities tab on a click", function()
             local client = hunter(10)
             local panel = tab(client)
+            choose(panel, "Cat")
             click(panel.abilityRows[1])
             local abilities = client.Addon.window.panels.abilities
             assert.is_true(abilities.shown)
@@ -1427,12 +1489,11 @@ describe("Beast Map", function()
             -- Before Wrath (but on WoW: Forever) a family has a category and fixed modifiers.
             local client = hunter(10, { era = true })
             local panel = tab(client)
+            choose(panel, "Cat")
             assert.are.equal("Offense: +10% damage, -2% health", panel.spec.text, "the Cat")
             assert.are.equal("Eats: Meat, Fish", panel.diet.text)
-            client.familyNames[21] = "Turtle"
-            for _, row in ipairs(panel.rows) do
-                if row.shown and row.familyID == 21 then row:GetScript("OnClick")(row, "LeftButton") end
-            end
+            click(panel.back)
+            choose(panel, "Turtle")
             assert.are.equal("Defense: -10% damage, +13% armor", panel.spec.text)
         end)
 
@@ -1440,6 +1501,7 @@ describe("Beast Map", function()
             local client = hunter(10)
             client.Addon.data.beasts[101].display = 892
             local panel = tab(client)
+            choose(panel, "Cat")
             assert.are.same({ displayID = 892 }, panel.model.shownModel)
             client.Addon.data.beasts[101].display = nil
             client.Addon:RefreshWindow("families")
@@ -1449,6 +1511,7 @@ describe("Beast Map", function()
         it("names the beasts of the family the hunter can tame, nearest first, and goes there", function()
             local client = hunter(10)
             local panel = tab(client)
+            choose(panel, "Cat")
             assert.are.same({
                 "Low Cat in Elwynn Forest: Level 5-6",
                 "Rare Cat in Tirisfal Glades: Level 10, rare elite",
@@ -1458,9 +1521,8 @@ describe("Beast Map", function()
             assert.are.same({ creature = 101 }, panel.model.shownModel)
             click(panel.beasts[2].go)
             assert.is_true(client:printedContains("The tame key now targets Rare Cat."))
-            for _, row in ipairs(panel.rows) do
-                if row.shown and row.label.text == "Boar" then click(row) end
-            end
+            click(panel.back)
+            choose(panel, "Boar")
             assert.are.equal("Cave Boar in Wailing Caverns: Level 12", panel.beasts[2].text.text)
             assert.is_false(panel.beasts[2].go.shown, "no pin to go to")
         end)
@@ -1469,11 +1531,7 @@ describe("Beast Map", function()
             local client = hunter(10)
             client.familyNames[40] = "Fuchs"
             local panel = tab(client)
-            local fox
-            for _, row in ipairs(panel.rows) do
-                if row.shown and row.label.text == "Fuchs" then fox = row end
-            end
-            click(fox)
+            choose(panel, "Fuchs")
             assert.are.equal("Fuchs", panel.title.text)
             assert.are.equal("", panel.spec.text)
             assert.are.equal("", panel.diet.text)
@@ -1483,138 +1541,51 @@ describe("Beast Map", function()
             assert.is_false(panel.model.shown)
         end)
 
-        it("falls back to the first family without a pet out", function()
-            local client = hunter(10, { noPet = true })
-            assert.are.equal("Bat", tab(client).title.text)
-        end)
-
-        ---The list's rows as shown: a heading as "# Name", a group's rares as "> Rares", a family as
-        ---its name.
-        local function listed(panel)
-            local out = {}
-            for _, row in ipairs(panel.rows) do
-                if row.shown then
-                    local kind = row.heading and "# " or row.rares and "> " or ""
-                    out[#out + 1] = kind .. row.label.text
-                end
-            end
-            return out
-        end
-
-        it("groups the families by role on Classic: by category, named so or as Wrath's specializations", function()
+        it("gives each family's role on Classic: its category, named so or as Wrath's specializations", function()
             local client = hunter(10, { era = true })
             local panel = tab(client)
-            assert.are.equal("Family", panel.groupBy[1].label.text)
-            assert.are.equal("Role", panel.groupBy[2].label.text)
-            click(panel.groupBy[2])
-            assert.are.equal("role", client.Addon:GetModule("BeastMap"):Settings().familyGroup, "kept")
-            local rows = listed(panel)
-            assert.are.same({ "# Offense", "Cat (1)", "Raptor", "Bat", "Bird of Prey", "Spider", "Wind Serpent" }, {
-                unpack(rows, 1, 7),
-            }, "the most damage first")
-            assert.are.same({ "# Defense", "Bear", "Boar", "Turtle" }, { unpack(rows, 8, 11) })
-            set(client, "familySpecNames", true)
-            rows = listed(panel)
-            assert.are.same({ "# Ferocity", "# Tenacity" }, { rows[1], rows[8] }, "the same groups, other names")
-            local cat, boar
-            for _, row in ipairs(panel.rows) do
-                if row.familyID == 2 then cat = row end
-                if row.familyID == 5 then boar = row end
-            end
-            assert.are.equal("+10% damage", cat.note.text)
-            assert.are.equal("+9% armor", boar.note.text)
-            -- A long name ("Wind Serpent") stops short of its note instead of running under it.
-            assert.are.same({ "RIGHT", cat.note, "LEFT", -4, 0 }, cat.label.points[2])
-            assert.is_false(cat.label.wordWrap)
-            assert.are.same({ 1, 0.82, 0 }, panel.rows[1].label.textColor, "a heading in gold")
-            click(panel.rows[1])
-            assert.are.equal("Cat", panel.title.text, "a heading picks nothing")
+            local cat, boar = lineOf(panel, "Cat"), lineOf(panel, "Boar")
+            assert.are.same({ "Offense", "Defense" }, { column(panel, "role")[cat], column(panel, "role")[boar] })
+            assert.are.same(
+                { "+10% damage", "+9% armor" },
+                { column(panel, "bonus")[cat], column(panel, "bonus")[boar] },
+                "the family's strongest modifier for its role"
+            )
             assert.is_true(client.Addon:GetModule("BeastMap"):GetOptions().args.familySpecNames.hidden() == false)
-            click(panel.groupBy[1])
-            assert.are.equal("Bat", listed(panel)[1], "by name again")
-            assert.are.equal("", cat.note.text)
+            set(client, "familySpecNames", true)
+            assert.are.same({ "Ferocity", "Tenacity" }, { column(panel, "role")[cat], column(panel, "role")[boar] })
+            set(client, "familySpecNames", false)
+            assert.is_true(panel.view:SetFilterText('[Role] = "Offense"'))
+            click(head(panel, "bonus"))
+            click(head(panel, "bonus"))
+            assert.are.same({ "Cat", "Raptor" }, { unpack(column(panel), 1, 2) }, "the most damage first")
+            click(head(panel, "role"))
+            click(head(panel, "diet"))
+            click(head(panel, "pets"))
+            click(head(panel, "ranks"))
+            click(head(panel, "rares"))
+            click(head(panel, "beasts"))
+            click(head(panel, "name"))
+            assert.are.same(
+                { { key = "name" } },
+                client.Addon:GetModule("BeastMap"):Settings().families.grid.sort,
+                "kept in the profile"
+            )
         end)
 
-        it("scrolls the list with the mouse wheel", function()
-            local client = hunter(10, { era = true })
-            local panel = tab(client)
-            click(panel.groupBy[2])
-            local wheel = panel.list:GetScript("OnMouseWheel")
-            wheel(panel.list, -1)
-            assert.are.equal("Cat (1)", listed(panel)[1])
-            wheel(panel.list, -10)
-            local rows = listed(panel)
-            assert.are.equal("Wolf", rows[#rows], "no further than the end")
-            wheel(panel.list, 10)
-            assert.are.equal("# Offense", listed(panel)[1])
-        end)
-
-        it("groups by the family's own specialization on WoW: Forever", function()
+        it("gives the family's own specialization as its role on WoW: Forever", function()
             local client = hunter(10)
             local panel = tab(client)
-            click(panel.groupBy[2])
-            local heading
-            for _, row in ipairs(panel.rows) do
-                if row.heading then heading = row.label.text end
-                if row.familyID == 5 then break end
-            end
-            assert.are.equal("Cunning", heading, "the Boar is Cunning there")
+            assert.are.equal("Cunning", column(panel, "role")[lineOf(panel, "Boar")], "the Boar is Cunning there")
             assert.is_true(client.Addon:GetModule("BeastMap"):GetOptions().args.familySpecNames.hidden(), "no choice")
         end)
 
-        ---The first shown row of the list for which `test` holds.
-        local function rowWhere(panel, test)
-            for _, row in ipairs(panel.rows) do
-                if row.shown and test(row) then return row end
-            end
-        end
-
-        it("gives each family with rares a Rares item with Rares ticked: its rares, nearest first", function()
+        it("filters by filter text: the families with rares", function()
             local client = hunter(10)
             local panel = tab(client)
-            assert.are.equal("Rares", panel.rares.label.text)
-            assert.is_false(panel.rares.check.shown)
-            assert.is_nil(rowWhere(panel, function(row)
-                return row.rares
-            end))
-            click(panel.rares)
-            assert.is_true(panel.rares.check.shown)
-            assert.is_true(client.Addon:GetModule("BeastMap"):Settings().familyRares, "kept")
-            local rows, at = listed(panel), nil
-            for index, text in ipairs(rows) do
-                if text == "Cat (1)" then at = index end
-            end
-            assert.are.equal("> Rares", rows[at + 1], "under the Cat, which has one")
-            assert.are.equal("Bear", rows[2], "none under the Bat, without rares")
-            click(rowWhere(panel, function(row)
-                return row.rares == 2
-            end))
-            assert.are.equal("Cat: rares", panel.title.text)
-            assert.are.same({ "Rare Cat in Tirisfal Glades: Level 10, rare elite" }, shown(panel.beasts, "text"))
-            assert.are.same({ creature = 104 }, panel.model.shownModel)
-        end)
-
-        it("gives each role a Rares item: the rares of all its families", function()
-            local client = hunter(10)
-            local panel = tab(client)
-            click(panel.groupBy[2])
-            click(panel.rares)
-            local item = rowWhere(panel, function(row)
-                return row.rares == "ferocity"
-            end)
-            assert.are.equal("Rares", item.label.text)
-            click(item)
-            assert.are.equal("Ferocity: rares", panel.title.text)
-            assert.are.same({ "Rare Cat in Tirisfal Glades: Level 10, rare elite" }, shown(panel.beasts, "text"))
-            assert.are.equal("", panel.spec.text)
-            click(panel.rares)
-            assert.is_nil(
-                rowWhere(panel, function(row)
-                    return row.rares
-                end),
-                "unticked: gone"
-            )
-            assert.are.equal("Cat", panel.title.text, "back to the family")
+            assert.is_true(panel.view:SetFilterText("[Rares] > 0"))
+            assert.are.same({ "Cat" }, column(panel))
+            assert.is_truthy(client.Addon:GetModule("BeastMap"):Settings().families.grid.filter, "kept")
         end)
     end)
 

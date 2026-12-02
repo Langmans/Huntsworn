@@ -285,7 +285,7 @@ local function NameCells(skin)
     ---@param line Button
     ---@return Region
     function renderer:Create(line)
-        local cell = CreateFrame("Frame", nil, line) --[[@as AddonAbilityNameCell]]
+        local cell = CreateFrame("Frame", nil, line) --[[@as AddonIconNameCell]]
         cell:SetHeight(ROW_HEIGHT)
         cell.icon = Icon(cell, skin, ROW_HEIGHT - 2)
         cell.icon:SetPoint("LEFT", 2, 0)
@@ -298,7 +298,7 @@ local function NameCells(skin)
     ---@param region Region
     ---@param row LibDataGridRow
     function renderer:Fill(region, row)
-        local cell = region --[[@as AddonAbilityNameCell]]
+        local cell = region --[[@as AddonIconNameCell]]
         local ability = row --[[@as number]]
         cell.icon:SetTexture(AbilityIcon(ability))
         cell.label:SetText(AbilityName(ability))

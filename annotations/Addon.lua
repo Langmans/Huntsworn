@@ -632,9 +632,7 @@
 ---@field untilTame boolean with usefulOnly: no beast pins before the hunter knows Tame Beast
 ---@field levelToast boolean a toast when a level-up brings a teaching beast in reach
 ---@field levelChat boolean that toast's ranks and beasts in chat too
----@field familyGroup "family"|"role" how the Families tab groups its list
----@field familyRares boolean a Rares item in each group of that list
----@field familySpecNames boolean the classic clients' groups by role named Ferocity, Tenacity, Cunning
+---@field familySpecNames boolean the classic clients' roles named Ferocity, Tenacity, Cunning in the Families tab
 ---@field beasts AddonBeastsFilter the Beasts tab's filters
 ---@field abilities {grid: AddonBeastsGrid} the Abilities tab's grid: its filter text and sort
 ---@field families {grid: AddonBeastsGrid} the Families tab's grid: its filter text and sort
@@ -938,11 +936,6 @@
 ---@field level FontString
 ---@field text FontString
 
----A cell of the Abilities grid's Ability column.
----@class AddonAbilityNameCell: Frame
----@field icon Texture the ability's
----@field label FontString its name
-
 ---@class AddonRankRow: Button
 ---@field plus string|number the toggle's art while folded, in the look's own art
 ---@field minus string|number the toggle's art while unfolded
@@ -973,7 +966,12 @@
 
 ---The Families tab's panel (Modules\BeastMap\Families.lua).
 ---@class AddonFamiliesPanel: Frame
----@field rows AddonFamilyRow[]
+---@field browse Frame the filter box and the grid; hidden while a family's card shows
+---@field view LibDataGridView the grid's filter text and sort
+---@field filterBox LibDataGridFilterBoxMixin the filter text, with its Builder
+---@field grid LibDataGridGridMixin the families, one per line
+---@field detail Frame the chosen family's card, in the grid's place
+---@field back Button back to the grid
 ---@field beasts AddonFamilyBeastRow[]
 ---@field model PlayerModel
 ---@field title FontString
@@ -982,24 +980,12 @@
 ---@field diet FontString
 ---@field abilityRows AddonFamilyAbilityRow[] the family's abilities, a row each
 ---@field none FontString
----@field chosen number? the family shown
----@field chosenRares (number|string)? the group whose rares are shown instead: a family ID or a role
----@field groupBy AddonTextButton[] Family, Role
----@field rares AddonCheckText the Rares switch
----@field offset number rows scrolled past
----@field list Frame holds the rows; takes the mouse wheel
+---@field chosen number? the family whose card shows; nil for the grid
 
----@class AddonFamilyRow: Button
----@field icon Texture the family's portrait
+---A cell of a grid's first column: an icon, then a name.
+---@class AddonIconNameCell: Frame
+---@field icon Texture
 ---@field label FontString
----@field note FontString the family's strongest modifier, grouped by role on the classic clients
----@field familyID number?
----@field heading true? a group's name, not clickable
----@field rares (number|string)? a group's Rares item: the family ID or the role
-
----@class AddonTextButton: Button
----@field label FontString
----@field value string
 
 ---@class AddonCheckText: Button
 ---@field label FontString

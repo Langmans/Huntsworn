@@ -51,17 +51,25 @@ function Addon.FoodName(food)
     return FOOD_NAMES[food] --[[@as string]]
 end
 
----What a family eats: "Eats: Meat, Fish"; nil for a family Huntsworn knows no diet of.
+---The foods a family eats: "Meat, Fish"; nil for a family Huntsworn knows no diet of.
 ---@param familyID number?
 ---@return string?
-function Addon.DietText(familyID)
+function Addon.DietList(familyID)
     local info = familyID and Addon.familyInfo[familyID]
     if not info or not info.diet then return nil end
     wipe(parts)
     for _, food in ipairs(info.diet) do
         parts[#parts + 1] = FOOD_NAMES[food]
     end
-    return L.FAMILY_EATS:format(table.concat(parts, ", "))
+    return table.concat(parts, ", ")
+end
+
+---What a family eats: "Eats: Meat, Fish"; nil for a family Huntsworn knows no diet of.
+---@param familyID number?
+---@return string?
+function Addon.DietText(familyID)
+    local foods = Addon.DietList(familyID)
+    return foods and L.FAMILY_EATS:format(foods)
 end
 
 ---A family's ID from its name as Huntsworn.FamilyName gives it (a pet's UnitCreatureFamily, a stable

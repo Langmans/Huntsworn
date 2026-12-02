@@ -1,35 +1,54 @@
 local _, ns = ...
 
--- The Families tab of Huntsworn's window (Core\Window.lua): every pet family (Core\Constants\Families.lua), with
--- how many of the hunter's pets are of it; for the chosen one (the pet out's at first) its
--- specialization, diet, the abilities beasts teach it with how many ranks the hunter knows, and the
--- beasts of that family nearest first (BeastMap.lua's Nearest), each with a button that goes there,
--- and the first one's model.
+-- The Families tab of Huntsworn's window (Core\Window.lua): every pet family (Core\Constants\Families.lua)
+-- in LibDataGrid's grid, by name, with its portrait, its role (Ferocity, Tenacity, Cunning; on the
+-- classic clients its category, Offense, Defense, General), its strongest modifier for that role on
+-- the classic clients, what it eats, how many of the hunter's pets are of it, how many of the ranks
+-- it can learn the hunter knows, and its rare and all its teaching beasts in the data. Filter text
+-- above the grid narrows it, a click on a head sorts.
+--
+-- A click on a line opens the family's card in the grid's place, with Back: its specialization,
+-- diet, the abilities beasts teach it with how many ranks the hunter knows (a click opens the
+-- ability in the Abilities tab), and the beasts of that family nearest first (BeastMap.lua's
+-- Nearest), each with a button that goes there, and the first one's model.
 
 ---@type Addon
 local Addon = ns
 local L = Addon.L
 local M = Addon:GetModule("BeastMap") --[[@as AddonBeastMap]]
+local DG = LibStub("LibDataGrid-1.0") --[[@as LibDataGrid]]
+local T = DG.types
 
--- The list's rows sit under the line with the grouping and the Rares switch.
-local LIST_WIDTH, ROW_HEIGHT, LIST_ROWS = 150, 16, 19
+local ROW_HEIGHT, GRID_ROWS, BOX_HEIGHT, BACK_WIDTH = 18, 19, 24, 80
 local BEAST_ROWS, BEAST_HEIGHT, MODEL_SIZE = 6, 22, 150
 -- A family's abilities, a row each (no family learns more from beasts), and the quest giver's "!"
 -- on one with a rank to learn now, as in the Abilities tab.
 local ABILITY_ROWS, ABILITY_HEIGHT, ABILITY_WIDTH = 7, 18, 200
 local LEARN_ICON, LEARN_SIZE = "Interface\\GossipFrame\\AvailableQuestIcon", 14
 local GO_ICON = "Interface\\Icons\\INV_Misc_Map_01"
-local CHECK_BOX, CHECK_MARK = "Interface\\Buttons\\UI-CheckBox-Up", "Interface\\Buttons\\UI-CheckBox-Check"
-local CHOSEN, OTHER, HEADING = { 1, 1, 1 }, { 0.6, 0.6, 0.6 }, { 1, 0.82, 0 }
--- A Rares item, in the colour of a rare creature's name.
-local RARE = { 0.6, 0.45, 1 }
+local KNOWN_CODE = "|cff40ff40%s|r"
+-- The grid's columns, by key (the names filter text also takes).
+local COLUMNS = {
+    name = "name",
+    role = "role",
+    bonus = "bonus",
+    diet = "diet",
+    pets = "pets",
+    ranks = "ranks",
+    rares = "rares",
+    beasts = "beasts",
+}
 
--- The families in list order, a family's beasts, the families of one role, and a family's
--- abilities with each one's count of ranks and of known ranks; refilled for each look.
----@type number[], number[], number[], number[]
-local order, beasts, group, abilities = {}, {}, {}, {}
+-- The families in list order, a family's beasts, and a family's abilities with each one's count of
+-- ranks and of known ranks; refilled for each look.
+---@type number[], number[], number[]
+local order, beasts, abilities = {}, {}, {}
 ---@type table<number, number>, table<number, number>
 local rankCount, knownCount = {}, {}
+-- Per family, for the grid: the ranks it can learn and those known, its rare and all its teaching
+-- beasts, the hunter's pets of it; refilled for each look.
+---@type table<number, number>, table<number, number>, table<number, number>, table<number, number>, table<number, number>
+local ranksOf, knownOf, raresOf, beastsOf, petsOf = {}, {}, {}, {}, {}
 
 ---@param a number
 ---@param b number
@@ -51,36 +70,13 @@ local function Order()
     return order
 end
 
--- The groups by role, in order; families without a role go under OTHER_ROLE.
-local OTHER_ROLE = "other"
-local ROLES = { Addon.petSpecs.ferocity, Addon.petSpecs.tenacity, Addon.petSpecs.cunning, OTHER_ROLE }
-
--- The list's items in order, refilled for each look: what each is ("heading", "family" or
--- "rares") and its value (a role, a family ID, or the group whose rares it shows).
----@type string[], (number|string)[]
-local kinds, values = {}, {}
-
----Adds an item to the list.
----@param kind string
----@param value number|string
-local function Add(kind, value)
-    kinds[#kinds + 1], values[#values + 1] = kind, value
-end
-
----A family's role, or OTHER_ROLE.
+---A family's role's name: on the classic clients the category (Offense, Defense, General), or
+---Wrath's specialization when the page says so; elsewhere the specialization; "Other" without one.
 ---@param familyID number
 ---@return string
-local function RoleOf(familyID)
-    return Addon.FamilyRole(familyID) or OTHER_ROLE
-end
-
----A role's name, for its heading and its rares' card: on the classic clients the category
----(Offense, Defense, General), or Wrath's specialization when the page says so; elsewhere the
----specialization.
----@param role string
----@return string
-local function RoleName(role)
-    if role == OTHER_ROLE then return L.BEASTMAP_ROLE_OTHER end
+local function RoleName(familyID)
+    local role = Addon.FamilyRole(familyID)
+    if not role then return L.BEASTMAP_ROLE_OTHER end
     local client = (LibStub("LibTameable-1.0") --[[@as LibTameable]]):GetClient()
     local classic = client == "era" or client == "tbc"
     return Addon.RoleName(role, classic and not M:Settings().familySpecNames)
@@ -94,84 +90,21 @@ local function Strength(familyID)
     local client = (LibStub("LibTameable-1.0") --[[@as LibTameable]]):GetClient()
     local mods = (client == "era" or client == "tbc") and Addon.familyMods[familyID]
     if not mods then return 0 end
-    local role = RoleOf(familyID)
+    local role = Addon.FamilyRole(familyID)
     if role == Addon.petSpecs.ferocity then return mods.damage end
     if role == Addon.petSpecs.tenacity then return mods.armor + mods.health end
     return 0
 end
 
----The family's strongest modifier for its role, as the list shows it grouped by role: "+10%
----damage", "+9% armor"; "" without one.
+---The family's strongest modifier for its role: "+10% damage", "+9% armor"; "" without one.
 ---@param familyID number
 ---@return string
-local function Note(familyID)
+local function Bonus(familyID)
     if Strength(familyID) <= 0 then return "" end
     local mods = Addon.familyMods[familyID] --[[@as AddonFamilyMods]]
-    if RoleOf(familyID) == Addon.petSpecs.ferocity then return L.FAMILY_DAMAGE:format(mods.damage) end
+    if Addon.FamilyRole(familyID) == Addon.petSpecs.ferocity then return L.FAMILY_DAMAGE:format(mods.damage) end
     if mods.health > mods.armor then return L.FAMILY_HEALTH:format(mods.health) end
     return L.FAMILY_ARMOR:format(mods.armor)
-end
-
----Families in a role: the strongest first, then by name.
----@param a number
----@param b number
----@return boolean
-local function Stronger(a, b)
-    local strengthA, strengthB = Strength(a), Strength(b)
-    if strengthA ~= strengthB then return strengthA > strengthB end
-    return ByName(a, b)
-end
-
----Whether a rare beast of the group is in the data: the family's, or a role's families'.
----@param group number|string a family ID or a role
----@param beast AddonBeast
----@return boolean
-local function InGroup(group, beast)
-    if type(group) == "number" then return beast.family == group end
-    return RoleOf(beast.family) == group
-end
-
----Whether the group has a rare beast in the data.
----@param group number|string
----@return boolean
-local function HasRares(group)
-    for _, beast in
-        pairs(Addon.data.beasts --[[@as table<number, AddonBeast>]])
-    do
-        if beast.rare and InGroup(group, beast) then return true end
-    end
-    return false
-end
-
----Fills the list's items: by family (each followed by its Rares item), or under each role's
----heading its families, strongest first, and the role's Rares item.
----@param byRole boolean
----@param withRares boolean
-local function Items(byRole, withRares)
-    wipe(kinds)
-    wipe(values)
-    local families = Order()
-    if not byRole then
-        for _, familyID in ipairs(families) do
-            Add("family", familyID)
-            if withRares and HasRares(familyID) then Add("rares", familyID) end
-        end
-        return
-    end
-    for _, role in ipairs(ROLES) do
-        wipe(group)
-        for _, familyID in ipairs(families) do
-            if RoleOf(familyID) == role then group[#group + 1] = familyID end
-        end
-        if #group > 0 then
-            table.sort(group, Stronger)
-            Add("heading", role)
-            for _, familyID in ipairs(group) do
-                Add("family", familyID)
-            end
-            if withRares and HasRares(role) then Add("rares", role) end
-        end
-    end
 end
 
 ---How many of the hunter's pets in the Pet Journal are of the family; 0 while it is off.
@@ -197,6 +130,37 @@ local function ForFamily(rank, familyID)
         if id == familyID then return true end
     end
     return false
+end
+
+---Fills, for the grid, each family's ranks and known ranks, its rare and all teaching beasts, and
+---the hunter's pets of it.
+---@param families number[]
+local function FillCounts(families)
+    wipe(ranksOf)
+    wipe(knownOf)
+    wipe(raresOf)
+    wipe(beastsOf)
+    wipe(petsOf)
+    local ranks = Addon.data.petAbilityRanks --[[@as table<number, AddonPetAbilityRank>]]
+    for _, familyID in ipairs(families) do
+        ranksOf[familyID], knownOf[familyID], raresOf[familyID], beastsOf[familyID] = 0, 0, 0, 0
+        petsOf[familyID] = PetCount(familyID)
+        for spellID, rank in pairs(ranks) do
+            if ForFamily(rank, familyID) then
+                ranksOf[familyID] = ranksOf[familyID] + 1
+                if not M.Lacking(spellID) then knownOf[familyID] = knownOf[familyID] + 1 end
+            end
+        end
+    end
+    for _, beast in
+        pairs(Addon.data.beasts --[[@as table<number, AddonBeast>]])
+    do
+        local familyID = beast.family
+        if beastsOf[familyID] then
+            beastsOf[familyID] = beastsOf[familyID] + 1
+            if beast.rare then raresOf[familyID] = raresOf[familyID] + 1 end
+        end
+    end
 end
 
 ---@param a number
@@ -229,9 +193,9 @@ end
 
 ---Fills the ability rows from the family's abilities; hides the rest.
 ---@param panel AddonFamiliesPanel
----@param familyID number?
+---@param familyID number
 local function FillAbilities(panel, familyID)
-    local list = familyID and FamilyAbilities(familyID) or wipe(abilities)
+    local list = FamilyAbilities(familyID)
     for index, row in ipairs(panel.abilityRows) do
         local ability = list[index] ---@type number?
         row.ability = ability
@@ -245,16 +209,15 @@ local function FillAbilities(panel, familyID)
     end
 end
 
----The group's beasts in the data, nearest first: a family's, or with `raresOnly` the rares of a
----family or a role.
----@param group number|string a family ID or a role
----@param raresOnly boolean?
+---The family's beasts in the data, nearest first.
+---@param familyID number
 ---@return number[]
-local function Beasts(group, raresOnly)
+local function Beasts(familyID)
     wipe(beasts)
-    local all = Addon.data.beasts --[[@as table<number, AddonBeast>]]
-    for npc, beast in pairs(all) do
-        if InGroup(group, beast) and (beast.rare or not raresOnly) then beasts[#beasts + 1] = npc end
+    for npc, beast in
+        pairs(Addon.data.beasts --[[@as table<number, AddonBeast>]])
+    do
+        if beast.family == familyID then beasts[#beasts + 1] = npc end
     end
     return M.Nearest(beasts)
 end
@@ -284,61 +247,130 @@ local function Portrait(parent, skin, size)
     return icon
 end
 
----A row clicked: a family shows its card, a Rares item its group's rares; a heading does nothing.
----@param row AddonFamilyRow
-local function OnRowClick(row)
-    local list = row:GetParent() --[[@as Frame]]
-    local panel = list:GetParent() --[[@as AddonFamiliesPanel]]
-    if row.familyID then
-        panel.chosen, panel.chosenRares = row.familyID, nil
-    elseif row.rares then
-        panel.chosenRares = row.rares
-    else
-        return
-    end
-    Addon:RefreshWindow("families")
-end
-
----Family or Role clicked: the list grouped so, kept in the profile.
----@param button AddonTextButton
-local function OnGroupClick(button)
-    M:Settings().familyGroup = button.value --[[@as "family"|"role"]]
-    local panel = button:GetParent() --[[@as AddonFamiliesPanel]]
-    panel.chosenRares, panel.offset = nil, 0
-    Addon:RefreshWindow("families")
-end
-
----The Rares switch clicked: a Rares item in each group, or none; kept in the profile.
----@param button AddonCheckText
-local function OnRaresClick(button)
-    local settings = M:Settings()
-    settings.familyRares = not settings.familyRares
-    local panel = button:GetParent() --[[@as AddonFamiliesPanel]]
-    panel.chosenRares = nil
-    Addon:RefreshWindow("families")
-end
-
----The mouse wheel over the list: scrolls it, within its items.
----@param list Frame
----@param delta number
-local function OnWheel(list, delta)
-    local panel = list:GetParent() --[[@as AddonFamiliesPanel]]
-    panel.offset = math.max(0, math.min(#kinds - LIST_ROWS, panel.offset - delta))
-    Addon:RefreshWindow("families")
-end
-
----A word to click above the list.
----@param panel AddonFamiliesPanel
+---The Family column's cells: the family's portrait, then its name.
 ---@param skin AddonButtonHolderSkin
----@param text string
----@return Button, FontString
-local function Clickable(panel, skin, text)
-    local button = CreateFrame("Button", nil, panel)
-    local label = Text(button, skin)
-    label:SetPoint("LEFT")
-    label:SetText(text)
-    button:SetSize(label:GetStringWidth() + 4, ROW_HEIGHT)
-    return button, label
+---@return LibDataGridRenderer
+local function NameCells(skin)
+    ---@type LibDataGridRenderer
+    local renderer = {}
+
+    ---@param line Button
+    ---@return Region
+    function renderer:Create(line)
+        local cell = CreateFrame("Frame", nil, line) --[[@as AddonIconNameCell]]
+        cell:SetHeight(ROW_HEIGHT)
+        cell.icon = Portrait(cell, skin, ROW_HEIGHT - 2)
+        cell.icon:SetPoint("LEFT", 2, 0)
+        cell.label = Text(cell, skin)
+        cell.label:SetPoint("LEFT", cell.icon, "RIGHT", 4, 0)
+        cell.label:SetPoint("RIGHT", -4, 0)
+        cell.label:SetWordWrap(false)
+        return cell
+    end
+
+    ---@param region Region
+    ---@param row LibDataGridRow
+    function renderer:Fill(region, row)
+        local cell = region --[[@as AddonIconNameCell]]
+        local familyID = row --[[@as number]]
+        cell.icon:SetTexture(Addon.FamilyIcon(familyID))
+        cell.label:SetText(Addon.FamilyName(familyID) or "?")
+    end
+
+    return renderer
+end
+
+---A whole-number column of a count per family, right-aligned.
+---@param key string
+---@param label string
+---@param counts table<number, number>
+---@return LibDataGridColumnDef
+local function CountColumn(key, label, counts)
+    return {
+        key = key,
+        label = label,
+        type = T.number,
+        align = DG.aligns.right,
+        ---@param row LibDataGridRow
+        value = function(row)
+            return counts[row]
+        end,
+    }
+end
+
+---The families' columns, for the grid and filter text.
+---@param skin AddonButtonHolderSkin
+---@return LibDataGridSchema
+local function Schema(skin)
+    return DG:NewSchema({
+        {
+            key = COLUMNS.name,
+            label = L.BEASTMAP_COLUMN_FAMILY,
+            ---@param row LibDataGridRow
+            value = function(row)
+                return Addon.FamilyName(row --[[@as number]])
+            end,
+            renderer = NameCells(skin),
+        },
+        {
+            key = COLUMNS.role,
+            label = L.BEASTMAP_COLUMN_ROLE,
+            ---@param row LibDataGridRow
+            value = function(row)
+                return RoleName(row --[[@as number]])
+            end,
+        },
+        {
+            key = COLUMNS.bonus,
+            label = L.BEASTMAP_COLUMN_BONUS,
+            type = T.number,
+            -- By how strongly it fills its role; the words say which modifier.
+            ---@param row LibDataGridRow
+            value = function(row)
+                return Strength(row --[[@as number]])
+            end,
+            ---@param row LibDataGridRow
+            text = function(row)
+                return Bonus(row --[[@as number]])
+            end,
+        },
+        {
+            key = COLUMNS.diet,
+            label = L.BEASTMAP_COLUMN_DIET,
+            ---@param row LibDataGridRow
+            value = function(row)
+                return Addon.DietList(row --[[@as number]])
+            end,
+        },
+        CountColumn(COLUMNS.pets, L.BEASTMAP_COLUMN_PETS, petsOf),
+        {
+            key = COLUMNS.ranks,
+            label = L.BEASTMAP_COLUMN_RANKS,
+            type = T.number,
+            align = DG.aligns.right,
+            ---@param row LibDataGridRow
+            value = function(row)
+                return knownOf[row]
+            end,
+            -- "4/22", green once every rank is known.
+            ---@param row LibDataGridRow
+            text = function(row)
+                local known, total = knownOf[row] or 0, ranksOf[row] or 0
+                local count = L.BEASTMAP_ABILITY_COUNT:format(known, total)
+                return known == total and total > 0 and KNOWN_CODE:format(count) or count
+            end,
+        },
+        CountColumn(COLUMNS.rares, L.BEASTMAP_COLUMN_RARES, raresOf),
+        CountColumn(COLUMNS.beasts, L.BEASTMAP_COLUMN_BEASTS, beastsOf),
+    })
+end
+
+---The filter text and the sort changed: kept in the profile.
+---@param panel AddonFamiliesPanel
+local function OnGridChanged(panel)
+    local settings = M:Settings().families.grid
+    settings.filter, settings.sort = panel.view:GetFilterModel(), panel.view:GetSort()
+    Addon:RefreshWindow("families")
 end
 
 local function OnAbilityLeave()
@@ -352,13 +384,13 @@ local function OnAbilityClick(row)
 end
 
 ---A row of the family's abilities, under its diet: icon, name, the "!" and "known/total", as in
----the Abilities tab's list, with that tab's tooltip.
+---the Abilities tab's grid, with a tooltip of the ranks known and to learn.
 ---@param panel AddonFamiliesPanel
 ---@param skin AddonButtonHolderSkin
 ---@param index number
 ---@return AddonFamilyAbilityRow
 local function AbilityRow(panel, skin, index)
-    local row = CreateFrame("Button", nil, panel) --[[@as AddonFamilyAbilityRow]]
+    local row = CreateFrame("Button", nil, panel.detail) --[[@as AddonFamilyAbilityRow]]
     row:SetSize(ABILITY_WIDTH, ABILITY_HEIGHT)
     row:SetPoint("TOPLEFT", panel.diet, "BOTTOMLEFT", 0, -8 - (index - 1) * ABILITY_HEIGHT)
     row.icon = Portrait(row, skin, ABILITY_HEIGHT - 2)
@@ -378,94 +410,82 @@ local function AbilityRow(panel, skin, index)
     return row
 end
 
----Builds the line above the list: Family and Role to group by, and the Rares switch.
+---Builds the browse part: the filter box over the grid of families.
 ---@param panel AddonFamiliesPanel
 ---@param skin AddonButtonHolderSkin
-local function CreateHeader(panel, skin)
-    panel.groupBy = {}
-    ---@type Region?
-    local before
-    for index, value in ipairs({ "family", "role" }) do
-        local button, label = Clickable(panel, skin, L["BEASTMAP_GROUP_" .. value:upper()])
-        local word = button --[[@as AddonTextButton]]
-        word.label, word.value = label, value
-        if before then
-            word:SetPoint("LEFT", before, "RIGHT", 6, 0)
-        else
-            word:SetPoint("TOPLEFT", 4, 0)
-        end
-        word:SetScript("OnClick", OnGroupClick)
-        panel.groupBy[index], before = word, word
+local function CreateBrowse(panel, skin)
+    panel.browse = CreateFrame("Frame", nil, panel)
+    panel.browse:SetAllPoints()
+    local settings = M:Settings().families.grid
+    panel.view = Schema(skin):NewView()
+    panel.view:SetFilterModel(settings.filter)
+    panel.view:SetSort(settings.sort)
+    local gridSkin = Addon.GridSkin(skin)
+    panel.filterBox = DG:CreateFilterBox(panel.browse, panel.view, gridSkin)
+    panel.filterBox:SetPoint("TOPLEFT")
+    panel.filterBox:SetPoint("TOPRIGHT")
+    ---A click on a line opens the family's card.
+    ---@type table
+    local opensCard = {}
+    ---@param row LibDataGridRow
+    function opensCard:OnRowClick(row)
+        panel.chosen = row --[[@as number]]
+        Addon:RefreshWindow("families")
     end
-    local button, label = Clickable(panel, skin, L.BEASTMAP_RARES)
-    local rares = button --[[@as AddonCheckText]]
-    rares.label = label
-    label:SetPoint("LEFT", ROW_HEIGHT, 0)
-    rares:SetWidth(label:GetStringWidth() + ROW_HEIGHT + 4)
-    local box = rares:CreateTexture(nil, "ARTWORK")
-    box:SetTexture(CHECK_BOX)
-    box:SetSize(ROW_HEIGHT, ROW_HEIGHT)
-    box:SetPoint("LEFT")
-    rares.check = rares:CreateTexture(nil, "OVERLAY")
-    rares.check:SetTexture(CHECK_MARK)
-    rares.check:SetAllPoints(box)
-    rares:SetPoint("LEFT", before, "RIGHT", 12, 0)
-    rares:SetScript("OnClick", OnRaresClick)
-    panel.rares = rares
+    panel.grid = DG:CreateGrid(panel.browse, panel.view, gridSkin, opensCard)
+    panel.grid:SetPoint("TOPLEFT", 0, -BOX_HEIGHT - 8)
+    panel.grid:SetSize(Addon.WINDOW_PANEL_WIDTH, 20 + GRID_ROWS * ROW_HEIGHT)
+    panel.grid:AddFixedWidthColumn(COLUMNS.name, 130)
+    panel.grid:AddFixedWidthColumn(COLUMNS.role, 70)
+    panel.grid:AddFixedWidthColumn(COLUMNS.bonus, 84)
+    panel.grid:AddFillColumn(COLUMNS.diet)
+    panel.grid:AddFixedWidthColumn(COLUMNS.pets, 60)
+    panel.grid:AddFixedWidthColumn(COLUMNS.ranks, 76)
+    panel.grid:AddFixedWidthColumn(COLUMNS.rares, 44)
+    panel.grid:AddFixedWidthColumn(COLUMNS.beasts, 48)
+    for _, event in pairs(DG.events) do
+        panel.view:RegisterCallback(event, OnGridChanged, panel)
+    end
 end
 
----Builds the panel: the line above the list, the list's rows, the card's texts, the beasts' rows
----and the model.
+---Builds the card, in the grid's place: Back, the title, specialization and diet, the abilities'
+---rows, the beasts' rows and the model.
 ---@param panel AddonFamiliesPanel
 ---@param skin AddonButtonHolderSkin
-local function Create(panel, skin)
-    panel.rows, panel.beasts, panel.offset = {}, {}, 0
-    CreateHeader(panel, skin)
-    panel.list = CreateFrame("Frame", nil, panel)
-    panel.list:SetSize(LIST_WIDTH, LIST_ROWS * ROW_HEIGHT)
-    panel.list:SetPoint("TOPLEFT", 0, -(ROW_HEIGHT + 4))
-    panel.list:EnableMouseWheel(true)
-    panel.list:SetScript("OnMouseWheel", OnWheel)
-    for index = 1, LIST_ROWS do
-        local row = CreateFrame("Button", nil, panel.list) --[[@as AddonFamilyRow]]
-        row:SetSize(LIST_WIDTH, ROW_HEIGHT)
-        row:SetPoint("TOPLEFT", 0, -(index - 1) * ROW_HEIGHT)
-        row.icon = Portrait(row, skin, ROW_HEIGHT - 4)
-        row.icon:SetPoint("LEFT", 4, 0)
-        row.label = Text(row, skin)
-        row.label:SetPoint("LEFT", row.icon, "RIGHT", 5, 0)
-        row.note = Text(row, skin, nil, 10)
-        row.note:SetPoint("RIGHT", -2, 0)
-        row.note:SetTextColor(OTHER[1], OTHER[2], OTHER[3])
-        -- A long name ("Wind Serpent") is cut short before the note instead of running under it.
-        row.label:SetPoint("RIGHT", row.note, "LEFT", -4, 0)
-        row.label:SetWordWrap(false)
-        row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-        row:SetScript("OnClick", OnRowClick)
-        panel.rows[index] = row
-    end
-    local left = LIST_WIDTH + 16
-    panel.model = CreateFrame("PlayerModel", nil, panel)
+local function CreateDetail(panel, skin)
+    panel.detail = CreateFrame("Frame", nil, panel)
+    panel.detail:SetAllPoints()
+    panel.back = CreateFrame("Button", nil, panel.detail, "UIPanelButtonTemplate")
+    panel.back:SetSize(BACK_WIDTH, 22)
+    panel.back:SetPoint("TOPLEFT")
+    panel.back:SetText(L.BEASTMAP_BACK)
+    if skin.Button then skin.Button(panel.back) end
+    panel.back:SetScript("OnClick", function()
+        panel.chosen = nil
+        Addon:RefreshWindow("families")
+    end)
+    panel.model = CreateFrame("PlayerModel", nil, panel.detail)
     panel.model:SetSize(MODEL_SIZE, MODEL_SIZE)
     panel.model:SetPoint("TOPRIGHT")
-    panel.titleIcon = Portrait(panel, skin, 20)
-    panel.titleIcon:SetPoint("TOPLEFT", left, 0)
-    panel.title = Text(panel, skin, "GameFontNormalLarge", 16)
+    panel.titleIcon = Portrait(panel.detail, skin, 20)
+    panel.titleIcon:SetPoint("LEFT", panel.back, "RIGHT", 10, 0)
+    panel.title = Text(panel.detail, skin, "GameFontNormalLarge", 16)
     panel.title:SetPoint("LEFT", panel.titleIcon, "RIGHT", 6, 0)
-    panel.spec = Text(panel, skin, "GameFontNormal")
-    panel.spec:SetPoint("TOPLEFT", panel.title, "BOTTOMLEFT", 0, -4)
-    panel.diet = Text(panel, skin)
+    panel.spec = Text(panel.detail, skin, "GameFontNormal")
+    panel.spec:SetPoint("TOPLEFT", 0, -32)
+    panel.diet = Text(panel.detail, skin)
     panel.diet:SetPoint("TOPLEFT", panel.spec, "BOTTOMLEFT", 0, -4)
     panel.abilityRows = {}
     for index = 1, ABILITY_ROWS do
         panel.abilityRows[index] = AbilityRow(panel, skin, index)
     end
-    panel.none = Text(panel, skin)
-    panel.none:SetPoint("BOTTOMLEFT", left, BEAST_ROWS * BEAST_HEIGHT + 4)
+    panel.none = Text(panel.detail, skin)
+    panel.none:SetPoint("BOTTOMLEFT", 0, BEAST_ROWS * BEAST_HEIGHT + 4)
+    panel.beasts = {}
     for index = 1, BEAST_ROWS do
-        local row = CreateFrame("Frame", nil, panel) --[[@as AddonFamilyBeastRow]]
+        local row = CreateFrame("Frame", nil, panel.detail) --[[@as AddonFamilyBeastRow]]
         row:SetHeight(BEAST_HEIGHT)
-        row:SetPoint("BOTTOMLEFT", left, (BEAST_ROWS - index) * BEAST_HEIGHT)
+        row:SetPoint("BOTTOMLEFT", 0, (BEAST_ROWS - index) * BEAST_HEIGHT)
         row:SetPoint("RIGHT")
         row.text = Text(row, skin)
         row.text:SetPoint("LEFT")
@@ -480,12 +500,19 @@ local function Create(panel, skin)
     end
 end
 
----Fills the beasts' rows and the model from the group's beasts: a family's, or a group's rares.
+---Builds the panel: the grid of families, and a family's card in its place.
 ---@param panel AddonFamiliesPanel
----@param group number|string
----@param raresOnly boolean?
-local function FillBeasts(panel, group, raresOnly)
-    local list = Beasts(group, raresOnly)
+---@param skin AddonButtonHolderSkin
+local function Create(panel, skin)
+    CreateBrowse(panel, skin)
+    CreateDetail(panel, skin)
+end
+
+---Fills the beasts' rows and the model from the family's beasts.
+---@param panel AddonFamiliesPanel
+---@param familyID number
+local function FillBeasts(panel, familyID)
+    local list = Beasts(familyID)
     for index, row in ipairs(panel.beasts) do
         local npc = list[index]
         row.npc = npc
@@ -513,78 +540,15 @@ local function FillBeasts(panel, group, raresOnly)
     end
 end
 
----Fills a row of the list from the item at `index`; hides it past the end.
----@param panel AddonFamiliesPanel
----@param row AddonFamilyRow
----@param index number
----@param byRole boolean
-local function FillRow(panel, row, index, byRole)
-    local kind, value = kinds[index], values[index]
-    row:SetShown(kind ~= nil)
-    row.heading = kind == "heading" or nil
-    row.familyID = kind == "family" and value --[[@as number]] or nil
-    row.rares = kind == "rares" and value or nil
-    row.note:SetText("")
-    row.icon:SetShown(kind == "family")
-    ---@type number[]
-    local colour
-    if kind == "heading" then
-        row.label:SetText(RoleName(value --[[@as string]]))
-        colour = HEADING
-    elseif kind == "rares" then
-        row.label:SetText(L.BEASTMAP_RARES)
-        colour = value == panel.chosenRares and CHOSEN or RARE
-    elseif kind == "family" then
-        local familyID = value --[[@as number]]
-        local name, count = Addon.FamilyName(familyID) or "?", PetCount(familyID)
-        row.label:SetText(count > 0 and L.BEASTMAP_FAMILY_ROW:format(name, count) or name)
-        row.icon:SetTexture(Addon.FamilyIcon(familyID))
-        if byRole then row.note:SetText(Note(familyID)) end
-        colour = familyID == panel.chosen and not panel.chosenRares and CHOSEN or OTHER
-    else
-        return
-    end
-    row.label:SetTextColor(colour[1], colour[2], colour[3])
-end
-
----Fills the card with a group's rares: its title, and the rares nearest first.
----@param panel AddonFamiliesPanel
----@param group number|string
-local function FillRares(panel, group)
-    local isFamily = type(group) == "number"
-    local name = isFamily and (
-            Addon.FamilyName(group --[[@as number]]) or "?"
-        ) or RoleName(group --[[@as string]])
-    panel.title:SetText(L.BEASTMAP_RARES_OF:format(name))
-    panel.titleIcon:SetTexture(isFamily and Addon.FamilyIcon(group --[[@as number]]) or nil)
-    panel.spec:SetText("")
-    panel.diet:SetText("")
-    FillAbilities(panel, nil)
-    FillBeasts(panel, group, true)
-end
-
----Fills the list and the card: the chosen family's, or the rares of the Rares item chosen.
+---Fills the chosen family's card, or else the grid of families.
 ---@param panel AddonFamiliesPanel
 local function Refresh(panel)
-    local settings = M:Settings()
-    local byRole = settings.familyGroup == "role"
-    if not settings.familyRares then panel.chosenRares = nil end
-    Items(byRole, settings.familyRares)
-    panel.offset = math.max(0, math.min(#kinds - LIST_ROWS, panel.offset))
-    for index, word in ipairs(panel.groupBy) do
-        local colour = (index == 2) == byRole and HEADING or OTHER
-        word.label:SetTextColor(colour[1], colour[2], colour[3])
-    end
-    panel.rares.check:SetShown(settings.familyRares)
+    panel.browse:SetShown(not panel.chosen)
+    panel.detail:SetShown(panel.chosen ~= nil)
     if not panel.chosen then
-        local out = Addon.PetFamilyID()
-        panel.chosen = out and Addon.familyInfo[out] and out or Order()[1]
-    end
-    for index, row in ipairs(panel.rows) do
-        FillRow(panel, row, index + panel.offset, byRole)
-    end
-    if panel.chosenRares then
-        FillRares(panel, panel.chosenRares)
+        local families = Order()
+        FillCounts(families)
+        panel.grid:SetRows(families)
         return
     end
     local familyID = panel.chosen --[[@as number]]
