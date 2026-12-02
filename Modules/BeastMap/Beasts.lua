@@ -466,10 +466,10 @@ local function Schema(skin)
             label = L.BEASTS_COLUMN_DISTANCE,
             type = T.number,
             align = DG.aligns.right,
-            -- Those it cannot place have no distance, so they sort last either way.
+            -- Those it cannot place have no distance, so they sort last either way. In the unit shown.
             value = function(npc)
                 local distance = yards[npc]
-                return distance ~= math.huge and distance or nil
+                return distance ~= math.huge and M.Distance(distance) or nil
             end,
             renderer = DistanceCells(skin),
         },

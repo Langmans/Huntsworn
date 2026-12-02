@@ -588,7 +588,8 @@
 ---@field PinSpell fun(npc: number): number? the rank a beast's pin shows
 ---@field AttackSpeed fun(npc: number): number? a tameable beast's attack speed where it is not 2.0 (Tooltip.lua)
 ---@field YardsTo fun(npc: number): number yards in a straight line to its nearest pin, huge where it cannot be placed
----@field YardsText fun(yards: number): string a distance as the window's lists show it; empty for a huge one
+---@field YardsText fun(yards: number): string a distance as the window's lists show it, in the page's unit; empty for a huge one
+---@field Distance fun(yards: number): number a distance in the page's unit: yards, or metres with its metric switch
 ---@field StandingText fun(spellID: number): string a rank's text in the colour of the hunter's standing (Beasts.lua)
 ---@field CreateBeastCard fun(panel: AddonBeastsPanel, skin: AddonButtonHolderSkin): AddonBeastCard
 ---@field FillBeastCard fun(card: AddonBeastCard, npc: number)
@@ -633,6 +634,7 @@
 ---@field levelToast boolean a toast when a level-up brings a teaching beast in reach
 ---@field levelChat boolean that toast's ranks and beasts in chat too
 ---@field familySpecNames boolean the classic clients' roles named Ferocity, Tenacity, Cunning in the Families tab
+---@field metric boolean the window's distances in metres instead of yards
 ---@field beasts AddonBeastsFilter the Beasts tab's filters
 ---@field abilities {grid: AddonBeastsGrid} the Abilities tab's grid: its filter text and sort
 ---@field families {grid: AddonBeastsGrid} the Families tab's grid: its filter text and sort

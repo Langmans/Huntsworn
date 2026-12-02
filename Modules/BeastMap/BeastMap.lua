@@ -43,6 +43,7 @@ M.defaults = {
         tameButton = true,
         huntEndsAtTame = true,
         familySpecNames = false,
+        metric = false,
         beasts = {
             search = "",
             ability = "all",
@@ -577,14 +578,25 @@ function M.YardsTo(npc)
     return yards
 end
 
----A distance as the window's lists show it: "850 yd", from 1000 on "10.6k yd"; empty for a huge
----one (M.YardsTo's "cannot tell").
+local METRES_PER_YARD = 0.9144
+
+---A distance in the unit the page asks for: yards, or metres with its metric switch on. A list's
+---Distance column holds this, so filter text compares in the unit shown.
+---@param yards number
+---@return number
+function M.Distance(yards)
+    return M:Settings().metric and yards * METRES_PER_YARD or yards
+end
+
+---A distance as the window's lists show it, in the page's unit: "850 yd", from 1000 on "10.6k
+---yd"; metric "777 m", "9.7 km". Empty for a huge one (M.YardsTo's "cannot tell").
 ---@param yards number
 ---@return string
 function M.YardsText(yards)
     if yards == math.huge then return "" end
-    if yards >= 999.5 then return L.BEASTS_KILOYARDS:format(yards / 1000) end
-    return L.BEASTS_YARDS:format(math.floor(yards + 0.5))
+    local metric, distance = M:Settings().metric, M.Distance(yards)
+    if distance >= 999.5 then return (metric and L.BEASTS_KILOMETRES or L.BEASTS_KILOYARDS):format(distance / 1000) end
+    return (metric and L.BEASTS_METRES or L.BEASTS_YARDS):format(math.floor(distance + 0.5))
 end
 
 ---Seconds to a beast's nearest pin, as the player's route addon works it out (LibGoThere); a huge

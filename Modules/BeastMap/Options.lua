@@ -9,7 +9,7 @@ local Addon = ns
 local L = Addon.L
 local M = Addon:GetModule("BeastMap") --[[@as AddonBeastMap]]
 
----@alias AddonBeastMapSetting "pins"|"mapButton"|"usefulOnly"|"gaps"|"aboveLevel"|"untilTame"|"levelToast"|"levelChat"|"tooltip"|"spellTooltip"|"rareToast"|"trainers"|"stables"|"tameButton"|"huntEndsAtTame"|"familySpecNames"
+---@alias AddonBeastMapSetting "pins"|"mapButton"|"usefulOnly"|"gaps"|"aboveLevel"|"untilTame"|"levelToast"|"levelChat"|"tooltip"|"spellTooltip"|"rareToast"|"trainers"|"stables"|"tameButton"|"huntEndsAtTame"|"familySpecNames"|"metric"
 
 -- How far a refining option sits in from the one it refines, and how wide it is then (AceConfig's
 -- widths, in units of its column).
@@ -110,5 +110,14 @@ function M:GetOptions()
         return client ~= "era" and client ~= "tbc"
     end
     args.familySpecNames = specNames
+    local metric = Toggle("metric", L.BEASTMAP_OPTION_METRIC, L.BEASTMAP_OPTION_METRIC_DESC, 9)
+    ---@param _ table AceConfig's info about the option
+    ---@param value boolean
+    metric.set = function(_, value)
+        M:Settings().metric = value
+        Addon:RefreshWindow("beasts")
+        Addon:RefreshWindow("abilities")
+    end
+    args.metric = metric
     return { args = args }
 end

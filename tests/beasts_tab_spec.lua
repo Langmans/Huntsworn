@@ -302,6 +302,29 @@ describe("the Beasts tab", function()
         end
     end)
 
+    it("shows distances in metres with the page's metric switch, filter text too", function()
+        local client = hunter(10)
+        local option = client.Addon:GetModule("BeastMap"):GetOptions().args.metric
+        assert.is_false(option.get(), "yards by default")
+        option.set(nil, true)
+        local panel = tab(client)
+        click(head(panel, "distance"))
+        local near = column(panel, "distance")[1]
+        assert.is_truthy(near:match("^%d+ m$"), near)
+        local metres = tonumber(near:match("^(%d+)"))
+        local view = panel.view
+        assert.is_true(view:SetFilterText(("[Distance] <= %d"):format(metres)))
+        assert.are.same({ "Low Cat" }, column(panel), "the filter in metres as well")
+        -- Elwynn Forest ten times as large: kilometres.
+        client = hunter(10)
+        client.Addon:GetModule("BeastMap"):GetOptions().args.metric.set(nil, true)
+        client.mapWorld[ELWYNN].width, client.mapWorld[ELWYNN].height = 34700, 23140
+        panel = tab(client)
+        click(head(panel, "distance"))
+        near = column(panel, "distance")[1]
+        assert.is_truthy(near:match("^%d+%.%d km$"), near)
+    end)
+
     it("sorts by straight-line distance with a click on Distance's head, and back by Level's", function()
         local client = hunter(10)
         local panel = tab(client)

@@ -246,6 +246,12 @@ L.BEASTS_COLUMN_RARE = "Rare"
 L.BEASTS_YARDS = "%d yd"
 -- From 1000 yards on, in thousands. %.1f: thousands of yards, such as 10.6.
 L.BEASTS_KILOYARDS = "%.1fk yd"
+-- The same with the page's metric switch on. %d: metres; %.1f: kilometres, such as 9.7.
+L.BEASTS_METRES = "%d m"
+L.BEASTS_KILOMETRES = "%.1f km"
+-- The page: show the window's distances in metres instead of yards.
+L.BEASTMAP_OPTION_METRIC = "Distances in metres"
+L.BEASTMAP_OPTION_METRIC_DESC = "The Beasts and Abilities tabs show distances in metres and kilometres instead of yards; filter text such as [Distance] < 500 then counts in metres too."
 -- A rare beast's name in the list. %s: the name.
 L.BEASTS_RARE_NAME = "%s (rare)"
 -- The tooltip of a row's map button. %s: the beast's name.

@@ -394,7 +394,7 @@ local function Schema(skin)
             -- One it cannot place has no distance, so it sorts last either way.
             value = function(ability)
                 local yards = yardsOf[ability]
-                return yards ~= math.huge and yards or nil
+                return yards ~= math.huge and M.Distance(yards) or nil
             end,
             text = function(ability)
                 return M.YardsText(yardsOf[ability] or math.huge)
