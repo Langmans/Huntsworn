@@ -1,29 +1,53 @@
 local _, ns = ...
 
--- The Pets tab of Huntsworn's window (Core\Window.lua): every pet in the journal on the left, the
--- newest tame first, the ones the hunter no longer has under a Past pets heading at the end, and a card
--- for the chosen one on the right: its model, name, level and loyalty, its
--- family's specialization (Ferocity, Cunning, Tenacity: Huntsworn.SpecName), the journal (Journal.lua)
--- and its abilities, those it could teach you in green. The model is the pet
--- out itself; a stabled pet's as the stable showed it (its displayID), else the beast it was
--- tamed as. Dragging turns it.
+-- The Pets tab of Huntsworn's window (Core\Window.lua): every pet in the journal in LibDataGrid's
+-- grid, one per line with its family, level, loyalty, combat stats (as the journal last saw them
+-- while it was out), tame and release dates; the pet out in white, the rest grey. Unsorted, the
+-- pets the hunter has come first, each group from the newest tame to the oldest; a click on a head
+-- sorts by it, and filter text above the grid narrows it (`[Past] = false`). The Stable tab
+-- (Stable.lua) follows the same filter and sort.
+--
+-- A click on a line opens the pet's card in the grid's place, with Back: its model, name, level
+-- and loyalty, its family's specialization (Ferocity, Cunning, Tenacity: Huntsworn.SpecName), the
+-- training advice, the journal (Journal.lua) and its abilities, those it could teach you in green.
+-- The model is the pet out itself; a stabled pet's as the stable showed it (its displayID), else the
+-- beast it was tamed as. Dragging turns it.
 
 ---@type Addon
 local Addon = ns
 local L = Addon.L
 local M = Addon:GetModule("PetJournal") --[[@as AddonPetJournal]]
+local DG = LibStub("LibDataGrid-1.0") --[[@as LibDataGrid]]
+local T = DG.types
 
-local LIST_WIDTH, ROW_HEIGHT, ROWS, MODEL_SIZE = 180, 20, 16, 180
+local MODEL_SIZE, BACK_WIDTH, BOX_HEIGHT, ROW_HEIGHT, ROWS = 180, 80, 24, 18, 18
 -- How far a pixel of drag turns the model, in radians.
 local TURN = 0.01
-local OUT, AWAY, HEADING = { 1, 1, 1 }, { 0.6, 0.6, 0.6 }, { 1, 0.82, 0 }
--- In the list, where the past pets start: a row with a heading instead of a pet. No journal key
--- looks like it (numbers, GUIDs, "stable:...").
-local PAST = "past"
+local AWAY, HEADING = { 0.6, 0.6, 0.6 }, { 1, 0.82, 0 }
+local AWAY_CODE = "|cff999999%s|r"
+local DAY = "%Y-%m-%d"
+-- The grid's columns, by key (the names filter text also takes).
+local COLUMNS = {
+    name = "name",
+    family = "family",
+    level = "level",
+    loyalty = "loyalty",
+    health = "health",
+    armor = "armor",
+    attackPower = "attackPower",
+    dps = "dps",
+    speed = "speed",
+    resistance = "resistance",
+    points = "points",
+    tamed = "tamed",
+    released = "released",
+    past = "past",
+}
 
--- The pets in list order, refilled for each look.
----@type string[]
-local order = {}
+-- The grid's pets in their own order; the Stable tab's before and after the view's filter and
+-- sort. Refilled for each look.
+---@type string[], string[], string[]
+local order, owned, sorted = {}, {}, {}
 
 ---The hunter's pets before the past ones, each group from the newest tame (or first sighting) to
 ---the oldest, then by name.
@@ -39,27 +63,165 @@ local function Earlier(a, b)
     return (entryA.name or "") < (entryB.name or "")
 end
 
----The journal's pets in list order: the hunter's pets from new to old; with `withPast`, then PAST
----and the pets the hunter no longer has, from new to old.
----@param withPast boolean?
+---The journal's pets in their own order, into `into`; with `withPast` the ones the hunter no longer
+---has too.
+---@param into string[]
+---@param withPast boolean
 ---@return string[]
-local function Order(withPast)
-    wipe(order)
-    local pets = M:Pets()
-    for key, entry in pairs(pets) do
-        if withPast or not entry.past then order[#order + 1] = key end
+local function Order(into, withPast)
+    wipe(into)
+    for key, entry in pairs(M:Pets()) do
+        if withPast or not entry.past then into[#into + 1] = key end
     end
-    table.sort(order, Earlier)
-    for index, key in ipairs(order) do
-        if pets[key].past then
-            table.insert(order, index, PAST)
-            break
-        end
-    end
-    return order
+    table.sort(into, Earlier)
+    return into
 end
--- The Stable tab (Stable.lua) lists the hunter's pets in the same order, without the past ones.
-M.PetOrder = Order
+
+---A stat of a pet as the journal last saw it; nil before it was ever read.
+---@param key string
+---@param stat string an AddonPetStats field
+---@return number?
+local function Stat(key, stat)
+    local stats = M:Pets()[key].stats
+    return stats and stats[stat] --[[@as number?]]
+end
+
+---A number column of a stat, right-aligned, empty before it was read.
+---@param key string the column's key, the stat's field
+---@param label string
+---@param format string? how its text shows; the whole number without one
+---@return LibDataGridColumnDef
+local function StatColumn(key, label, format)
+    return {
+        key = key,
+        label = label,
+        type = T.number,
+        align = DG.aligns.right,
+        ---@param row LibDataGridRow
+        value = function(row)
+            return Stat(row --[[@as string]], key)
+        end,
+        ---@param row LibDataGridRow
+        text = function(row)
+            local value = Stat(row --[[@as string]], key)
+            if not value then return "" end
+            return format and format:format(value) or tostring(math.floor(value + 0.5))
+        end,
+    }
+end
+
+---A date column of a time in the journal entry, as `Time` gives it.
+---@param key string
+---@param label string
+---@param Time fun(entry: AddonJournalEntry): number?
+---@return LibDataGridColumnDef
+local function DateColumn(key, label, Time)
+    return {
+        key = key,
+        label = label,
+        type = T.date,
+        value = function(row)
+            return Time(M:Pets()[row])
+        end,
+        text = function(row)
+            local t = Time(M:Pets()[row])
+            return t and date(DAY, t) or ""
+        end,
+    }
+end
+
+---When the pet was tamed, or first seen.
+---@param entry AddonJournalEntry
+---@return number
+local function TamedAt(entry)
+    return entry.first.t
+end
+
+---When the pet was first found gone; nil while the hunter has it.
+---@param entry AddonJournalEntry
+---@return number?
+local function ReleasedAt(entry)
+    return entry.released
+end
+
+---The pets' columns, for the grid and filter text.
+---@return LibDataGridSchema
+local function Schema()
+    return DG:NewSchema({
+        {
+            key = COLUMNS.name,
+            label = L.PETJOURNAL_COLUMN_PET,
+            value = function(row)
+                return M:Pets()[row].name
+            end,
+            -- The pet out in white, the others grey.
+            text = function(row)
+                local name = M:Pets()[row].name or "?"
+                return row == M.current and name or AWAY_CODE:format(name)
+            end,
+        },
+        {
+            key = COLUMNS.family,
+            label = L.PETJOURNAL_COLUMN_FAMILY,
+            value = function(row)
+                return M:Pets()[row].family
+            end,
+        },
+        {
+            key = COLUMNS.level,
+            label = L.PETJOURNAL_COLUMN_LEVEL,
+            type = T.number,
+            align = DG.aligns.right,
+            value = function(row)
+                return M:Pets()[row].level
+            end,
+        },
+        {
+            key = COLUMNS.loyalty,
+            label = L.PETJOURNAL_COLUMN_LOYALTY,
+            type = T.number,
+            align = DG.aligns.right,
+            value = function(row)
+                return M:Pets()[row].loyalty
+            end,
+        },
+        StatColumn(COLUMNS.health, L.PETJOURNAL_COLUMN_HEALTH),
+        StatColumn(COLUMNS.armor, L.PETJOURNAL_COLUMN_ARMOR),
+        StatColumn(COLUMNS.attackPower, L.PETJOURNAL_COLUMN_AP),
+        StatColumn(COLUMNS.dps, L.PETJOURNAL_COLUMN_DPS, "%.1f"),
+        StatColumn(COLUMNS.speed, L.PETJOURNAL_COLUMN_SPEED, "%.1f"),
+        StatColumn(COLUMNS.resistance, L.PETJOURNAL_COLUMN_RESIST),
+        StatColumn(COLUMNS.points, L.PETJOURNAL_COLUMN_TP),
+        DateColumn(COLUMNS.tamed, L.PETJOURNAL_COLUMN_TAMED, TamedAt),
+        DateColumn(COLUMNS.released, L.PETJOURNAL_COLUMN_RELEASED, ReleasedAt),
+        {
+            key = COLUMNS.past,
+            label = L.PETJOURNAL_COLUMN_PAST,
+            type = T.boolean,
+            value = function(row)
+                return M:Pets()[row].past == true
+            end,
+        },
+    })
+end
+
+---The Pets tab's view, made the first time asked, with the filter and sort the profile keeps.
+---@return LibDataGridView
+local function View()
+    if not M.view then
+        local settings = M:Settings().grid
+        M.view = Schema():NewView()
+        M.view:SetFilterModel(settings.filter)
+        M.view:SetSort(settings.sort)
+    end
+    return M.view --[[@as LibDataGridView]]
+end
+
+---The pets the hunter has, in the Pets tab's filter and sort: the Stable tab's order.
+---@return string[]
+function M.PetOrder()
+    return (View():Refresh(Order(owned, false), sorted)) --[[@as string[] ]]
+end
 
 ---Shows the pet's model: the pet out, else its stable model, else the beast it was; none without.
 ---@param model PlayerModel
@@ -106,9 +268,9 @@ end
 ---@param size number
 ---@return FontString
 local function Text(panel, template, size)
-    local text = panel:CreateFontString(nil, "OVERLAY", template)
+    local text = panel.card:CreateFontString(nil, "OVERLAY", template)
     text:SetJustifyH("LEFT")
-    text:SetWidth(Addon.WINDOW_PANEL_WIDTH - LIST_WIDTH - MODEL_SIZE - 30)
+    text:SetWidth(Addon.WINDOW_PANEL_WIDTH - MODEL_SIZE - 20)
     panel.skin.Font(text, size)
     return text
 end
@@ -128,28 +290,72 @@ local function OnAdviceClick(button)
     Addon:RefreshWindow("pets")
 end
 
----Builds the panel: the list's rows, the model and the card's texts.
+---The filter text and the sort changed: kept in the profile, and the Stable tab follows.
+local function OnGridChanged()
+    local settings, view = M:Settings().grid, View()
+    settings.filter, settings.sort = view:GetFilterModel(), view:GetSort()
+    Addon:RefreshWindow("pets")
+end
+
+---Builds the browse part: the filter box over the grid, and the line for an empty journal.
 ---@param panel AddonPetsPanel
 ---@param skin AddonButtonHolderSkin
-local function Create(panel, skin)
-    panel.skin = skin
-    panel.rows = {}
-    for index = 1, ROWS do
-        local row = CreateFrame("Button", nil, panel) --[[@as AddonPetRow]]
-        row:SetSize(LIST_WIDTH, ROW_HEIGHT)
-        row:SetPoint("TOPLEFT", 0, -(index - 1) * ROW_HEIGHT)
-        row.label = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        row.label:SetPoint("LEFT", 6, 0)
-        skin.Font(row.label, 12)
-        row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-        row:SetScript("OnClick", function()
-            if not row.key then return end -- the Past pets heading
-            M.picked = row.key
-            Addon:RefreshWindow("pets")
-        end)
-        panel.rows[index] = row
+local function CreateBrowse(panel, skin)
+    panel.browse = CreateFrame("Frame", nil, panel)
+    panel.browse:SetAllPoints()
+    local gridSkin, view = Addon.GridSkin(skin), View()
+    panel.filterBox = DG:CreateFilterBox(panel.browse, view, gridSkin)
+    panel.filterBox:SetPoint("TOPLEFT")
+    panel.filterBox:SetPoint("TOPRIGHT")
+    ---A click on a line opens the pet's card.
+    ---@type table
+    local opensCard = {}
+    ---@param row LibDataGridRow
+    function opensCard:OnRowClick(row)
+        M.picked = row --[[@as string]]
+        Addon:RefreshWindow("pets")
     end
-    local model = CreateFrame("PlayerModel", nil, panel) --[[@as AddonPetModel]]
+    panel.grid = DG:CreateGrid(panel.browse, view, gridSkin, opensCard)
+    panel.grid:SetPoint("TOPLEFT", 0, -BOX_HEIGHT - 8)
+    panel.grid:SetSize(Addon.WINDOW_PANEL_WIDTH, 20 + ROWS * ROW_HEIGHT)
+    panel.grid:AddFillColumn(COLUMNS.name)
+    panel.grid:AddFixedWidthColumn(COLUMNS.family, 70)
+    panel.grid:AddFixedWidthColumn(COLUMNS.level, 30)
+    panel.grid:AddFixedWidthColumn(COLUMNS.loyalty, 30)
+    panel.grid:AddFixedWidthColumn(COLUMNS.health, 44)
+    panel.grid:AddFixedWidthColumn(COLUMNS.armor, 40)
+    panel.grid:AddFixedWidthColumn(COLUMNS.attackPower, 34)
+    panel.grid:AddFixedWidthColumn(COLUMNS.dps, 36)
+    panel.grid:AddFixedWidthColumn(COLUMNS.speed, 36)
+    panel.grid:AddFixedWidthColumn(COLUMNS.resistance, 40)
+    panel.grid:AddFixedWidthColumn(COLUMNS.points, 28)
+    panel.grid:AddFixedWidthColumn(COLUMNS.tamed, 66)
+    panel.grid:AddFixedWidthColumn(COLUMNS.released, 66)
+    for _, event in pairs(DG.events) do
+        view:RegisterCallback(event, OnGridChanged, panel)
+    end
+    panel.empty = panel.browse:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    panel.empty:SetPoint("TOP", panel.grid, "TOP", 0, -40)
+    skin.Font(panel.empty, 12)
+    panel.empty:SetText(L.PETJOURNAL_NONE)
+end
+
+---Builds the card, in the grid's place: Back, the model and the texts.
+---@param panel AddonPetsPanel
+---@param skin AddonButtonHolderSkin
+local function CreateCard(panel, skin)
+    panel.card = CreateFrame("Frame", nil, panel)
+    panel.card:SetAllPoints()
+    panel.back = CreateFrame("Button", nil, panel.card, "UIPanelButtonTemplate")
+    panel.back:SetSize(BACK_WIDTH, 22)
+    panel.back:SetPoint("TOPLEFT")
+    panel.back:SetText(L.PETJOURNAL_BACK)
+    if skin.Button then skin.Button(panel.back) end
+    panel.back:SetScript("OnClick", function()
+        M.picked = nil
+        Addon:RefreshWindow("pets")
+    end)
+    local model = CreateFrame("PlayerModel", nil, panel.card) --[[@as AddonPetModel]]
     model:SetSize(MODEL_SIZE, MODEL_SIZE)
     model:SetPoint("TOPRIGHT")
     model:EnableMouse(true)
@@ -158,9 +364,10 @@ local function Create(panel, skin)
     model:SetScript("OnUpdate", OnUpdate)
     panel.model = model
     panel.name = Text(panel, "GameFontNormalLarge", 16)
-    panel.name:SetPoint("TOPLEFT", LIST_WIDTH + 16, 0)
+    panel.name:SetWidth(0)
+    panel.name:SetPoint("LEFT", panel.back, "RIGHT", 10, 0)
     panel.level = Text(panel, "GameFontHighlight", 12)
-    panel.level:SetPoint("TOPLEFT", panel.name, "BOTTOMLEFT", 0, -4)
+    panel.level:SetPoint("TOPLEFT", 0, -32)
     panel.spec = Text(panel, "GameFontNormal", 12)
     panel.spec:SetPoint("TOPLEFT", panel.level, "BOTTOMLEFT", 0, -4)
     panel.adviceLabel = Text(panel, "GameFontNormal", 12)
@@ -171,7 +378,7 @@ local function Create(panel, skin)
     ---@type Region
     local before = panel.adviceLabel
     for index, role in ipairs(ADVICE_ORDER) do
-        local button = CreateFrame("Button", nil, panel) --[[@as AddonAdviceButton]]
+        local button = CreateFrame("Button", nil, panel.card) --[[@as AddonAdviceButton]]
         button.role = role
         button.label = button:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         button.label:SetPoint("LEFT")
@@ -192,40 +399,24 @@ local function Create(panel, skin)
     panel.abilities:SetPoint("TOPLEFT", panel.journal, "BOTTOMLEFT", 0, -10)
 end
 
----Fills the list and the chosen pet's card.
+---Builds the panel: the grid, and the card in its place.
 ---@param panel AddonPetsPanel
-local function Refresh(panel)
+---@param skin AddonButtonHolderSkin
+local function Create(panel, skin)
+    panel.skin = skin
+    CreateBrowse(panel, skin)
+    CreateCard(panel, skin)
+end
+
+---Fills the card with the chosen pet: the one picked, else the pet out.
+---@param panel AddonPetsPanel
+local function FillCard(panel)
     local pets = M:Pets()
-    local keys = Order(true)
-    for index, row in ipairs(panel.rows) do
-        local key = keys[index]
-        row.key = key ~= PAST and key or nil
-        row:SetShown(key ~= nil)
-        if key == PAST then
-            row.label:SetText(L.PETJOURNAL_PAST)
-            row.label:SetTextColor(HEADING[1], HEADING[2], HEADING[3])
-        elseif key then
-            local entry = pets[key]
-            row.label:SetText(L.PETJOURNAL_ROW:format(entry.name or "?", entry.level or 0, entry.family or "?"))
-            local colour = key == M.current and OUT or AWAY
-            row.label:SetTextColor(colour[1], colour[2], colour[3])
-        end
-    end
     local key = M:Chosen()
     -- The pet out's abilities as they are now: a rank bought at Beast Training while it is out.
     if key and key == M.current then M:Snapshot() end
     local entry = key and pets[key]
-    panel.adviceLabel:SetShown(entry ~= nil)
-    for _, button in ipairs(panel.advice) do
-        button:SetShown(entry ~= nil)
-    end
     if not key or not entry then
-        panel.name:SetText(L.PETJOURNAL_NONE)
-        panel.level:SetText("")
-        panel.spec:SetText("")
-        panel.adviceText:SetText("")
-        panel.journal:SetText("")
-        panel.abilities:SetText("")
         panel.model:Hide()
         return
     end
@@ -243,6 +434,22 @@ local function Refresh(panel)
     panel.journal:SetText(table.concat(M:JournalLines(key, true, true), "\n"))
     panel.abilities:SetText(M.AbilitiesLine(entry, true) or "")
     ShowModel(panel.model, key, entry)
+end
+
+---Shows the picked pet's card, or else the grid of every pet.
+---@param panel AddonPetsPanel
+local function Refresh(panel)
+    local pets = M:Pets()
+    -- The pet out's stats as they are now: a level gained or gear changed while the tab is shut.
+    if M.current then M:Record() end
+    local open = M.picked ~= nil and pets[M.picked] ~= nil
+    panel.browse:SetShown(not open)
+    panel.card:SetShown(open)
+    FillCard(panel)
+    if open then return end
+    local rows = Order(order, true)
+    panel.empty:SetShown(#rows == 0)
+    panel.grid:SetRows(rows)
 end
 
 Addon:RegisterWindowTab({

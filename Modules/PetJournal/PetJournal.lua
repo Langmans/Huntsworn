@@ -15,7 +15,7 @@ local L = Addon.L
 local M = Addon:NewModule("PetJournal")
 M.title = L.PETJOURNAL_TITLE
 M.description = L.PETJOURNAL_DESC
-M.defaults = { profile = { tooltip = true }, char = { pets = {} } }
+M.defaults = { profile = { tooltip = true, grid = { sort = {} } }, char = { pets = {} } }
 
 ---The settings of the profile in use.
 ---@return AddonPetJournalSettings
@@ -94,8 +94,9 @@ local function Zone()
     if zone ~= "" then return zone end
 end
 
----Notes the pet out's name, family, level and loyalty; a loyalty rise with the time out it took;
----the zone it was first seen in, when that had no name yet.
+---Notes the pet out's name, family, level, combat stats (Huntsworn.PetStats; kept from the last
+---time they could be read) and loyalty; a loyalty rise with the time out it took; the zone it was
+---first seen in, when that had no name yet.
 function M:Record()
     local entry = self.current and self:Pets()[self.current]
     if not entry or not UnitExists("pet") then return end
@@ -104,6 +105,8 @@ function M:Record()
     entry.family = UnitCreatureFamily("pet") or entry.family
     local level = UnitLevel("pet")
     if type(level) == "number" and Addon.Readable(level) then entry.level = level end
+    entry.stats = entry.stats or {}
+    Addon.PetStats(entry.stats)
     local _, total = Addon.PetTrainingPoints()
     local loyalty, name = Addon.PetLoyalty(total or 0, total and level or nil)
     if not loyalty then return end
@@ -294,7 +297,8 @@ end
 ---number, which is not the pet's on Forever) into the stable's entry of the same name and family.
 ---A pet tamed this session (a Creature GUID key) waits for Adopt, and a past pet is never merged:
 ---a new pet may carry a released one's name. A pet neither in the lists nor out is one the hunter
----no longer has (released, or lost): it is marked past, until it is seen again; so is a pet tamed
+---no longer has (released, or lost): it is marked past, with the time it was first found so
+---(`released`), until it is seen again; so is a pet tamed
 ---this session once it is not out (Adopt still finds it after a relog). On the classic clients an
 ---entry under a Creature GUID, a taming quest's beast kept before the journal left those out, goes.
 ---So does an entry without a name that is not out: on WoW: Forever the pet is "Hunter Pet" (165189)
@@ -322,6 +326,7 @@ function M:ReadStable()
             pets[key] = nil
         else
             entry.past = not (stableKeys[key] or out) or nil
+            entry.released = entry.past and (entry.released or GetServerTime()) or nil
         end
     end
 end

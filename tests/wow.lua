@@ -352,6 +352,29 @@ function NewClient(opts)
         if unit ~= "pet" or not client.pet then return 0 end
         return client.pet.max
     end
+    -- The pet's combat stats (client.petStats): armor, attack power with its buffs, melee damage
+    -- and swing time, resistance per school (1-6); client.statsSecret hides the armor, as Forever
+    -- may in combat.
+    client.petStats = { armor = 540, attackPower = 80, plus = 10, minus = -2, low = 20, high = 30, speed = 2 }
+    client.petStats.resist = { 0, 5, 0, 0, 0, 0 }
+    function UnitArmor()
+        if client.statsSecret then return SECRET, SECRET end
+        return client.petStats.armor, client.petStats.armor
+    end
+    function UnitAttackPower()
+        local stats = client.petStats
+        return stats.attackPower, stats.plus, stats.minus
+    end
+    function UnitDamage()
+        return client.petStats.low, client.petStats.high
+    end
+    function UnitAttackSpeed()
+        return client.petStats.speed
+    end
+    function UnitResistance(_, school)
+        local value = client.petStats.resist[school] or 0
+        return value, value, value, 0
+    end
     -- Curves (C_CurveUtil) and UnitHealthPercent with one, as on Forever; neither with
     -- opts.noCurveAPI. Only the Step type is simulated: a point's value holds until the next.
     -- While health is hidden the result is a SECRET_NUMBER.

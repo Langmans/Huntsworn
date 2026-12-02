@@ -236,11 +236,24 @@
 ---@field ranks table<string, string>? each ability's rank text by name ("" without ranks)
 ---@field displayID number? its model, as the stable's lists gave it
 ---@field past true? no longer the hunter's: in neither stable list at the last read, and not out
+---@field released number? GetServerTime() when it was first found past; nil while the hunter has it
+---@field stats AddonPetStats? its combat stats from the last time they could be read while it was out
 ---@field advice string? its training advice, an AbilityLearned adviceRoles value; nil for upgrades
+
+---A pet's combat stats (Huntsworn.PetStats).
+---@class AddonPetStats
+---@field health number? max health
+---@field armor number? effective armor
+---@field attackPower number? attack power with its buffs
+---@field dps number? damage per second of its melee swings
+---@field speed number? seconds between swings
+---@field resistance number? its resistances added up
+---@field points number? its training points total
 
 ---PetJournal's saved settings, its namespace's profile.
 ---@class AddonPetJournalSettings
 ---@field tooltip boolean the journal in the pet's tooltip
+---@field grid AddonBeastsGrid the Pets tab's filter text and sort; none for the newest tame first
 
 ---@class AddonPetJournal: AddonModule, AddonSettingsModule
 ---@field db AceDBObject-3.0 always set: the module has defaults
@@ -253,7 +266,8 @@
 ---@field LevelLine fun(entry: AddonJournalEntry): string
 ---@field AbilitiesLine fun(entry: AddonJournalEntry, highlight: boolean?): string?
 ---@field TeachCount fun(entry: AddonJournalEntry): number
----@field PetOrder fun(): string[] the journal's pets, the pet out first, then by name
+---@field PetOrder fun(): string[] the pets the hunter has, in the Pets tab's sort and filter
+---@field view LibDataGridView? the Pets tab's view: its columns, filter and sort, made the first time asked
 ---@field ShowModel fun(model: PlayerModel, key: string, entry: AddonJournalEntry)
 ---@field ADVICE_NAMES table<string, string> each kind of training advice's name, by its adviceRoles value
 ---@field OnDied fun(self: AddonPetJournal)
@@ -637,7 +651,7 @@
 ---The Beasts tab's grid state (LibDataGrid-1.0's view), kept in the profile.
 ---@class AddonBeastsGrid
 ---@field filter LibDataGridGroup? the filter text as a tree; none for no filter
----@field sort LibDataGridSortKey[] the columns sorted by, first first; none for by level then name
+---@field sort LibDataGridSortKey[] the columns sorted by, first first; none for the tab's own order
 
 ---A map's pins as npc, coord pairs, with the position of each coord's npc.
 ---@class AddonBeastMapPins
@@ -866,7 +880,12 @@
 ---The Pets tab's panel (Modules\PetJournal\Window.lua).
 ---@class AddonPetsPanel: Frame
 ---@field skin AddonButtonHolderSkin
----@field rows AddonPetRow[]
+---@field browse Frame the filter box and the grid
+---@field filterBox LibDataGridFilterBoxMixin the filter text, with its Builder
+---@field grid LibDataGridGridMixin the pets, one per line
+---@field empty FontString over the grid while the journal has no pet
+---@field card Frame the chosen pet's card, in the grid's place
+---@field back Button back to the grid
 ---@field model AddonPetModel
 ---@field name FontString
 ---@field level FontString
@@ -885,10 +904,6 @@
 ---@class AddonAdviceButton: Button
 ---@field label FontString
 ---@field role string the kind of advice, an AbilityLearned adviceRoles value
-
----@class AddonPetRow: Button
----@field label FontString
----@field key string? the pet it shows
 
 ---The Abilities tab's panel (Modules\BeastMap\Abilities.lua).
 ---@class AddonAbilitiesPanel: Frame

@@ -18,13 +18,27 @@ L.PETJOURNAL_OPTION_TOOLTIP_DESC = "Hover your pet or its portrait: when it came
 L.PETJOURNAL_PET = "Pet"
 L.PETJOURNAL_PET_ENTRY = "%s (level %d %s)"
 
--- Huntsworn's window: the tab's name; a pet in its list (%s the name, %d the level, second %s the
--- family); the card when there is no pet in the journal yet.
+-- Huntsworn's window: the tab's name; the text over the empty grid when there is no pet in the
+-- journal yet; the button on a pet's card back to the grid.
 L.PETJOURNAL_TAB = "Pets"
-L.PETJOURNAL_ROW = "%s, %d %s"
--- The Pets tab's list: the heading above the pets the hunter no longer has (released, or lost).
-L.PETJOURNAL_PAST = "Past pets"
 L.PETJOURNAL_NONE = "No pets yet: summon one."
+L.PETJOURNAL_BACK = "Back"
+-- The Pets tab's grid: the column heads, which filter text uses as names too. Short: the grid is narrow.
+L.PETJOURNAL_COLUMN_PET = "Pet"
+L.PETJOURNAL_COLUMN_FAMILY = "Family"
+L.PETJOURNAL_COLUMN_LEVEL = "Lvl"
+L.PETJOURNAL_COLUMN_LOYALTY = "Loy"
+L.PETJOURNAL_COLUMN_HEALTH = "Health"
+L.PETJOURNAL_COLUMN_ARMOR = "Armor"
+L.PETJOURNAL_COLUMN_AP = "AP"
+L.PETJOURNAL_COLUMN_DPS = "DPS"
+L.PETJOURNAL_COLUMN_SPEED = "Speed"
+L.PETJOURNAL_COLUMN_RESIST = "Resist"
+L.PETJOURNAL_COLUMN_TP = "TP"
+L.PETJOURNAL_COLUMN_TAMED = "Tamed"
+L.PETJOURNAL_COLUMN_RELEASED = "Released"
+-- Filter text only: whether the pet is one the hunter no longer has ([Past] = true).
+L.PETJOURNAL_COLUMN_PAST = "Past"
 -- Huntsworn's window, the Stable tab: its name; under a pet's card how many ranks it could still
 -- teach the hunter (%d; |4rank:ranks; is WoW's own plural), or that it has none.
 L.PETJOURNAL_TAB_STABLE = "Stable"

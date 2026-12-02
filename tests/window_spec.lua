@@ -26,15 +26,47 @@ local function pets(client)
     return client.Addon.window.panels.pets
 end
 
----The texts of the list's shown rows.
+---A grid cell's text without colour codes.
+---@param text string
+---@return string
+local function plain(text)
+    return (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+end
+
+---The texts of one column of the grid's shown lines (the pet's name by default).
 ---@param panel table
+---@param key string?
 ---@return string[]
-local function rows(panel)
+local function rows(panel, key)
+    local grid, at = panel.grid, nil
+    for i, entry in ipairs(grid.columns) do
+        if entry.column.key == (key or "name") then at = i end
+    end
     local texts = {}
-    for _, row in ipairs(panel.rows) do
-        if row.shown then texts[#texts + 1] = row.label.text end
+    for _, line in ipairs(grid.lines) do
+        if line.shown then texts[#texts + 1] = plain(line.cells[at].text) end
     end
     return texts
+end
+
+---Clicks the grid's line of the pet named `name`, which opens its card.
+---@param panel table
+---@param name string
+local function pick(panel, name)
+    for index, text in ipairs(rows(panel)) do
+        if text == name then return click(panel.grid.lines[index]) end
+    end
+    error("no line " .. name)
+end
+
+---The grid's head of a column.
+---@param panel table
+---@param key string
+local function head(panel, key)
+    for _, button in ipairs(panel.grid.heads) do
+        if button.key == key then return button end
+    end
+    error("no head " .. key)
 end
 
 ---A client with Fluffy out and Shadow, a level 12 wolf, in the stable, read there once.
@@ -148,22 +180,91 @@ describe("Huntsworn's window", function()
 end)
 
 describe("the Pets tab", function()
-    it("lists every pet, the newest tame first, and shows the chosen one's card", function()
+    it("lists every pet in a grid, the newest tame first, and a click opens its card", function()
         local client = withStable()
         open(client)
         local panel = pets(client)
-        assert.are.same({ "Fluffy, 15 Cat", "Ash, 9 Boar", "Shadow, 12 Wolf" }, rows(panel))
+        assert.are.same({ "Fluffy", "Ash", "Shadow" }, rows(panel))
+        assert.are.same({ "Cat", "Boar", "Wolf" }, rows(panel, "family"))
+        assert.are.same({ "15", "9", "12" }, rows(panel, "level"))
+        assert.is_true(panel.browse.shown)
+        assert.is_false(panel.card.shown, "no card before a click")
+        pick(panel, "Fluffy")
+        assert.is_true(panel.card.shown)
+        assert.is_false(panel.browse.shown, "the card in the grid's place")
         assert.are.equal("Fluffy", panel.name.text)
         assert.are.equal("Level 15 Cat, loyalty 4 (|cff00cc7aDependable|r).", panel.level.text)
         assert.are.equal("Ferocity", panel.spec.text, "the cat's, not the client's \"Default\"")
         assert.is_truthy(panel.journal.text:find("Out together: 0 min.", 1, true), panel.journal.text)
         assert.is_truthy(panel.journal.text:find("Eats: Meat, Fish", 1, true), "the family's diet on the card")
         assert.is_nil(panel.journal.text:find("Abilities", 1, true), "abilities have their own line")
-        click(panel.rows[3])
+        click(panel.back)
+        assert.is_true(panel.browse.shown)
+        assert.is_nil(client.Addon:GetModule("PetJournal").picked)
+        pick(panel, "Shadow")
         assert.are.equal(SHADOW, client.Addon:GetModule("PetJournal").picked)
         assert.are.equal("Shadow", panel.name.text)
         assert.are.equal("Level 12 Wolf, loyalty ?.", panel.level.text)
         assert.are.equal("Ferocity", panel.spec.text)
+    end)
+
+    it("shows each pet's stats as the journal last saw them while it was out", function()
+        local client = withStable()
+        open(client)
+        local panel = pets(client)
+        -- Fluffy is out: 100 health, 540 armor, 88 attack power, 20-30 damage every 2 seconds.
+        assert.are.same({ "100", "", "" }, rows(panel, "health"), "never out since: empty")
+        assert.are.same({ "540", "", "" }, rows(panel, "armor"))
+        assert.are.same({ "88", "", "" }, rows(panel, "attackPower"))
+        assert.are.same({ "12.5", "", "" }, rows(panel, "dps"))
+        assert.are.same({ "2.0", "", "" }, rows(panel, "speed"))
+        assert.are.same({ "5", "", "" }, rows(panel, "resistance"))
+        client.statsSecret, client.petStats.armor = true, 999
+        client.Addon:RefreshWindow("pets")
+        assert.are.same({ "540", "", "" }, rows(panel, "armor"), "hidden in combat: the last seen stays")
+    end)
+
+    it("sorts by a column head, kept in the profile; the Stable tab follows", function()
+        local client = withStable()
+        open(client)
+        local panel = pets(client)
+        click(head(panel, "level"))
+        assert.are.same({ "Ash", "Shadow", "Fluffy" }, rows(panel), "level, low first")
+        local journal = client.Addon:GetModule("PetJournal")
+        assert.are.same({ { key = "level" } }, journal:Settings().grid.sort)
+        client.Addon:OpenWindow("stable")
+        local cards = client.Addon.window.panels.stable.cards
+        assert.are.same({ "Ash", "Shadow", "Fluffy" }, { cards[1].name.text, cards[2].name.text, cards[3].name.text })
+        client.Addon:OpenWindow("pets")
+        click(head(panel, "level"))
+        click(head(panel, "level"))
+        click(head(panel, "name"))
+        assert.are.same({ "Ash", "Fluffy", "Shadow" }, rows(panel), "by name")
+        click(head(panel, "name"))
+        click(head(panel, "name"))
+        click(head(panel, "tamed"))
+        assert.are.same({ "Shadow", "Ash", "Fluffy" }, rows(panel), "by tame, the oldest first")
+        click(head(panel, "tamed"))
+        click(head(panel, "tamed"))
+        click(head(panel, "health"))
+        assert.are.equal("Fluffy", rows(panel)[1], "the one stat seen first, the rest after")
+    end)
+
+    it("filters by filter text, also the Stable tab", function()
+        local client = withStable()
+        open(client)
+        local panel = pets(client)
+        panel.view = client.Addon:GetModule("PetJournal").view
+        assert.is_true(panel.view:SetFilterText("[Lvl] > 10"))
+        assert.are.same({ "Fluffy", "Shadow" }, rows(panel))
+        client.Addon:OpenWindow("stable")
+        local cards = client.Addon.window.panels.stable.cards
+        assert.are.same({ true, true, false }, { cards[1].shown, cards[2].shown, cards[3].shown })
+        client.stable.stabled = { client.stable.stabled[2] } -- Shadow released
+        client:fire("PET_STABLE_UPDATE")
+        client.Addon:OpenWindow("pets")
+        assert.is_true(panel.view:SetFilterText("[Past] = false"))
+        assert.are.same({ "Fluffy", "Ash" }, rows(panel), "the pets the hunter has")
     end)
 
     it("has a training advice choice per pet: Upgrades, Tank or DPS, the chosen one lit", function()
@@ -183,9 +284,10 @@ describe("the Pets tab", function()
         assert.are.equal("tank", journal[FLUFFY].advice)
         assert.are.same(gold, advice[2].label.textColor)
         assert.are.same(grey, advice[1].label.textColor)
-        click(panel.rows[3])
+        pick(panel, "Shadow")
         assert.are.same(gold, advice[1].label.textColor, "Shadow has its own")
-        click(panel.rows[1])
+        click(panel.back)
+        pick(panel, "Fluffy")
         click(advice[1])
         assert.is_nil(journal[FLUFFY].advice, "Upgrades is the default, kept as none")
     end)
@@ -212,7 +314,7 @@ describe("the Pets tab", function()
         assert.is_nil(panel.journal.text:find("Train (", 1, true), "once on the card")
         assert.are.same({ "TOPLEFT", panel.adviceLabel, "BOTTOMLEFT", 10, -4 }, panel.adviceText.points[1])
         assert.are.equal(panel.adviceText, panel.journal.points[1][2], "the journal below it")
-        click(panel.rows[3])
+        pick(panel, "Shadow")
         assert.are.equal("", panel.adviceText.text, "no advice for a pet not out")
     end)
 
@@ -220,36 +322,33 @@ describe("the Pets tab", function()
         local client = withStable()
         local journal = client.Addon:GetModule("PetJournal"):Pets()
         open(client)
-        assert.are.same({ "Fluffy, 15 Cat", "Ash, 9 Boar", "Shadow, 12 Wolf" }, rows(pets(client)))
+        assert.are.same({ "Fluffy", "Ash", "Shadow" }, rows(pets(client)))
         journal[FLUFFY].first.t = 50
         client.Addon:RefreshWindow("pets")
-        assert.are.same(
-            { "Ash, 9 Boar", "Shadow, 12 Wolf", "Fluffy, 15 Cat" },
-            rows(pets(client)),
-            "not the pet out first"
-        )
+        assert.are.same({ "Ash", "Shadow", "Fluffy" }, rows(pets(client)), "not the pet out first")
         journal[FLUFFY].first.t = 200
         client.Addon:RefreshWindow("pets")
-        assert.are.same({ "Ash, 9 Boar", "Fluffy, 15 Cat", "Shadow, 12 Wolf" }, rows(pets(client)), "a tie: by name")
+        assert.are.same({ "Ash", "Fluffy", "Shadow" }, rows(pets(client)), "a tie: by name")
         journal[FLUFFY].first.t = 300
         client.stable.stabled = { client.stable.stabled[2] } -- Shadow released
         client:fire("PET_STABLE_UPDATE")
-        assert.are.same({ "Fluffy, 15 Cat", "Ash, 9 Boar", "Past pets", "Shadow, 12 Wolf" }, rows(pets(client)))
+        assert.are.same({ "Fluffy", "Ash", "Shadow" }, rows(pets(client)), "the past one last")
     end)
 
-    it("puts the pets the stable no longer lists under Past pets, and takes them back", function()
+    it("greys the pets not out, dates the tame and the release, and takes a released pet back", function()
         local client = withStable()
         open(client)
         local panel = pets(client)
+        assert.are.equal("Fluffy", panel.grid.lines[1].cells[1].text, "the pet out in white")
+        assert.are.equal("|cff999999Ash|r", panel.grid.lines[2].cells[1].text)
+        assert.are.same({ date("%Y-%m-%d", 300), date("%Y-%m-%d", 200), date("%Y-%m-%d", 100) }, rows(panel, "tamed"))
         client.stable.stabled = { client.stable.stabled[2] } -- Shadow released
         client:fire("PET_STABLE_UPDATE")
-        assert.are.same({ "Fluffy, 15 Cat", "Ash, 9 Boar", "Past pets", "Shadow, 12 Wolf" }, rows(panel))
-        local heading = panel.rows[3]
-        assert.is_nil(heading.key)
-        click(heading)
-        assert.are_not.equal(SHADOW, client.Addon:GetModule("PetJournal").picked, "the heading picks nothing")
-        click(panel.rows[4])
+        local released = date("%Y-%m-%d", client.serverTime)
+        assert.are.same({ "", "", released }, rows(panel, "released"))
+        pick(panel, "Shadow")
         assert.are.equal("Shadow", panel.name.text, "a past pet's card still shows")
+        click(panel.back)
         client.Addon:OpenWindow("stable")
         local cards = client.Addon.window.panels.stable.cards
         assert.are.same(
@@ -260,7 +359,8 @@ describe("the Pets tab", function()
         client.stable.stabled[2] = { petNumber = 77, name = "Shadow", level = 12, familyName = "Wolf" }
         client:fire("PET_STABLE_UPDATE")
         client.Addon:OpenWindow("pets")
-        assert.are.same({ "Fluffy, 15 Cat", "Ash, 9 Boar", "Shadow, 12 Wolf" }, rows(panel), "back in the stable")
+        assert.are.same({ "Fluffy", "Ash", "Shadow" }, rows(panel), "back in the stable")
+        assert.are.same({ "", "", "" }, rows(panel, "released"))
     end)
 
     it("gives the family's category and modifiers on Classic Era, on the Pets and Stable cards", function()
@@ -275,7 +375,8 @@ describe("the Pets tab", function()
     it("says so while the journal has no pet yet", function()
         local client = NewClient({ noPet = true }):login()
         open(client)
-        assert.are.equal("No pets yet: summon one.", pets(client).name.text)
+        assert.are.equal("No pets yet: summon one.", pets(client).empty.text)
+        assert.is_true(pets(client).empty.shown)
         assert.are.same({}, rows(pets(client)))
         assert.is_false(pets(client).model.shown)
     end)
@@ -326,7 +427,7 @@ describe("the Pets tab", function()
         open(client)
         local model = pets(client).model
         assert.are.same({ unit = "pet" }, model.shownModel)
-        click(pets(client).rows[3])
+        pick(pets(client), "Shadow")
         assert.are.same({ displayID = 903 }, model.shownModel)
         client.Addon:GetModule("PetJournal"):Pets()[SHADOW].displayID = nil
         client.Addon:RefreshWindow("pets")
@@ -358,7 +459,7 @@ describe("the Pets tab", function()
         client.serverTime = client.serverTime + 60 -- seen after Fluffy
         client:summon("Whiskers", {}):advance(1)
         assert.are.equal("Whiskers", pets(client).name.text)
-        assert.are.equal("Whiskers, 15 Cat", rows(pets(client))[1])
+        assert.are.equal("Whiskers", rows(pets(client))[1])
     end)
 
     it("keeps a stabled pet's name, level, family and model, and the beast it was", function()

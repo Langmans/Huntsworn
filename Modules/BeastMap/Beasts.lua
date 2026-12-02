@@ -505,58 +505,6 @@ local function Schema(skin)
     })
 end
 
----LibDataGrid's skin in Huntsworn's: the panel style, fonts, buttons, boxes and fields.
----@param skin AddonButtonHolderSkin
----@return LibDataGridSkinMixin
-local function GridSkin(skin)
-    ---@type LibDataGridSkinMixin
-    local own = CreateFromMixins(DG.SkinMixin)
-
-    ---@param frame Frame
-    function own:Backdrop(frame)
-        skin.Style(frame)
-    end
-
-    ---@param text FontString
-    function own:Font(text)
-        skin.Font(text, 12)
-    end
-
-    -- Where the skin has no look of its own for one, LibDataGrid's plain one stays.
-    local Button, EditBox, Field, ScrollBar, Close = skin.Button, skin.EditBox, skin.Field, skin.ScrollBar, skin.Close
-    if Close then
-        ---@param button Button
-        function own:CloseButton(button)
-            Close(button)
-        end
-    end
-    if ScrollBar then
-        ---@param bar Slider
-        function own:ScrollBar(bar)
-            ScrollBar(bar)
-        end
-    end
-    if Button then
-        ---@param button Button
-        function own:Button(button)
-            Button(button)
-        end
-    end
-    if EditBox then
-        ---@param box EditBox
-        function own:EditBox(box)
-            EditBox(box)
-        end
-    end
-    if Field then
-        ---@param frame Frame
-        function own:Field(frame)
-            Field(frame)
-        end
-    end
-    return own
-end
-
 ---A quick filter changed: back to the top of the list.
 ---@param panel AddonBeastsPanel
 local function Changed(panel)
@@ -681,7 +629,7 @@ local function Create(panel, skin)
     panel.count:SetPoint("TOPRIGHT", 0, -LINE_HEIGHT - 4)
     panel.count:SetTextColor(DIM[1], DIM[2], DIM[3])
 
-    local gridSkin, settings = GridSkin(skin), Filter().grid
+    local gridSkin, settings = Addon.GridSkin(skin), Filter().grid
     panel.view = Schema(skin):NewView()
     panel.view:SetFilterModel(settings.filter)
     panel.view:SetSort(settings.sort)

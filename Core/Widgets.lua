@@ -4,7 +4,8 @@ local _, ns = ...
 -- client (the game's dropdowns differ between Classic Era and WoW: Forever):
 -- - a scrollbar beside a list of rows, which also takes the list's mouse wheel;
 -- - a picker: a button saying "Ability: Claw" that opens the pick list, one list shared by every
---   picker, under it. A choice, a second click on the picker, Escape or the picker hiding closes it.
+--   picker, under it. A choice, a second click on the picker, Escape or the picker hiding closes it;
+-- - LibDataGrid's skin in Huntsworn's look, for the tabs that show a grid.
 
 ---@type Addon
 local Addon = ns
@@ -204,4 +205,58 @@ function Addon.FillPicker(picker, value)
     picker.value = picker.values[at]
     picker.label:SetText(Addon.L.WINDOW_PICKED:format(picker.title, picker.texts[at]))
     return picker.value
+end
+
+---LibDataGrid's skin in Huntsworn's holder skin: the panel style, fonts, buttons, boxes, fields,
+---scroll bars and close buttons. Where the holder skin has no look of its own for one, LibDataGrid's
+---plain one stays.
+---@param skin AddonButtonHolderSkin
+---@return LibDataGridSkinMixin
+function Addon.GridSkin(skin)
+    local DG = LibStub("LibDataGrid-1.0") --[[@as LibDataGrid]]
+    ---@type LibDataGridSkinMixin
+    local own = CreateFromMixins(DG.SkinMixin)
+
+    ---@param frame Frame
+    function own:Backdrop(frame)
+        skin.Style(frame)
+    end
+
+    ---@param text FontString
+    function own:Font(text)
+        skin.Font(text, 12)
+    end
+
+    local Button, EditBox, Field, ScrollBar, Close = skin.Button, skin.EditBox, skin.Field, skin.ScrollBar, skin.Close
+    if Close then
+        ---@param button Button
+        function own:CloseButton(button)
+            Close(button)
+        end
+    end
+    if ScrollBar then
+        ---@param bar Slider
+        function own:ScrollBar(bar)
+            ScrollBar(bar)
+        end
+    end
+    if Button then
+        ---@param button Button
+        function own:Button(button)
+            Button(button)
+        end
+    end
+    if EditBox then
+        ---@param box EditBox
+        function own:EditBox(box)
+            EditBox(box)
+        end
+    end
+    if Field then
+        ---@param frame Frame
+        function own:Field(frame)
+            Field(frame)
+        end
+    end
+    return own
 end

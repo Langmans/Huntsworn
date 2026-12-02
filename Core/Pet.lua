@@ -162,6 +162,49 @@ function Addon.PetTrainingPoints()
     return math.max(0, total - (tonumber(used) or 0)), total
 end
 
+-- The schools UnitResistance counts after armor (0): holy, fire, nature, frost, shadow, arcane.
+local RESIST_SCHOOLS = 6
+
+---The active pet's combat stats, written into `into`: max health, effective armor, attack power,
+---damage per second of its melee swings, seconds between them, its resistances added up and its
+---training points total. Returns false and leaves `into` alone without a pet or when the client
+---hides any of them (WoW: Forever, in combat).
+---@param into AddonPetStats
+---@return boolean
+function Addon.PetStats(into)
+    if not UnitExists("pet") then return false end
+    local health = UnitHealthMax("pet")
+    if not Addon.Readable(health) then return false end
+    local _, armor = UnitArmor("pet")
+    if not Addon.Readable(armor) then return false end
+    -- The sums check each value in the same expression, as the linter follows it there only.
+    local canaccessvalue = canaccessvalue or Addon.Readable
+    local base, plus, minus = UnitAttackPower("pet")
+    ---@type number|false
+    local attackPower = canaccessvalue(base) and canaccessvalue(plus) and canaccessvalue(minus) and base + plus + minus
+    if not attackPower then return false end
+    local low, high = UnitDamage("pet")
+    local speed = UnitAttackSpeed("pet")
+    if not (canaccessvalue(low) and canaccessvalue(high) and canaccessvalue(speed)) then return false end
+    ---@type number?
+    local dps = canaccessvalue(low)
+            and canaccessvalue(high)
+            and canaccessvalue(speed)
+            and speed > 0
+            and (low + high) / 2 / speed
+        or nil
+    local resistance = 0
+    for school = 1, RESIST_SCHOOLS do
+        local _, _, effective = UnitResistance("pet", school)
+        if not Addon.Readable(effective) then return false end
+        resistance = resistance + (effective or 0)
+    end
+    local _, points = Addon.PetTrainingPoints()
+    into.health, into.armor, into.attackPower, into.dps = health, armor, attackPower, dps
+    into.speed, into.resistance, into.points = speed, resistance, points
+    return true
+end
+
 ---The active pet's CreatureFamily ID (1 wolf, 2 cat, ...), the same on every client language;
 ---nil without a pet.
 ---@return number?
