@@ -122,9 +122,13 @@ function M:GetOptions()
             name = L.FEEDEMOTES_OPTION_TEST,
             desc = L.FEEDEMOTES_OPTION_TEST_DESC,
             order = 3,
+            -- Mystery Meat is often not in the client's item cache: wait for it, so the example
+            -- names the food as a real feed does.
             func = function()
-                local text = M:BuildEmote(MYSTERY_MEAT)
-                M:Print(text and EMOTE_COLOR .. UnitName("player") .. " " .. text .. "|r" or L.FEEDEMOTES_NO_PET)
+                Addon.WhenItemLoaded(MYSTERY_MEAT, function()
+                    local text = M:BuildEmote(MYSTERY_MEAT)
+                    M:Print(text and EMOTE_COLOR .. UnitName("player") .. " " .. text .. "|r" or L.FEEDEMOTES_NO_PET)
+                end)
             end,
         },
         own = { type = "header", name = L.FEEDEMOTES_OPTION_OWN, order = 10 },
