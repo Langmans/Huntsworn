@@ -148,6 +148,18 @@ L.BEASTMAP_KNOWN = "Known"
 L.BEASTMAP_COLUMN_RANK = "Rank"
 L.BEASTMAP_COLUMN_LEVEL = "Pet level"
 L.BEASTMAP_COLUMN_TEACHER = "Nearest teacher"
+-- The Abilities tab's grid of abilities: the column heads, which filter text uses as names too
+-- (Ability; how many ranks known; whether one can be learned now; the pet level of the next rank;
+-- that rank's nearest teacher and the distance to it); a fully known ability's teacher cell.
+L.BEASTMAP_COLUMN_ABILITY = "Ability"
+L.BEASTMAP_COLUMN_KNOWN = "Known"
+L.BEASTMAP_COLUMN_NOW = "Now"
+L.BEASTMAP_COLUMN_NEXT = "Next lvl"
+L.BEASTMAP_COLUMN_NEXT_TEACHER = "Nearest teacher of the next rank"
+L.BEASTMAP_COLUMN_DISTANCE = "Distance"
+L.BEASTMAP_ALL_KNOWN = "All ranks known"
+-- The button over an ability's ranks, back to the grid of abilities.
+L.BEASTMAP_BACK = "Back"
 L.BEASTMAP_GO = "Hunt %s: the way there, the tame key, its areas on the map"
 L.BEASTMAP_GO_STOP = "Stop hunting %s"
 -- The hunt (one beast the hunter means to tame for one rank): its start (first %s the beast, second

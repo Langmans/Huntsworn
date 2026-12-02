@@ -1,21 +1,26 @@
 local _, ns = ...
 
--- The Abilities tab of Huntsworn's window (Core\Window.lua): every pet ability beasts teach, with how
--- many of its ranks the hunter knows; for the chosen one every rank with its pet level, and
--- whether the hunter knows it or which beast teaches it, nearest first (BeastMap.lua's Nearest):
--- the beast's place, the travel time when a route addon gives one, and in a column of its own how
--- many more teach it. A rank's button sends the hunter there; its tooltip lists every teacher.
--- Each rank keeps to one line (a long place is cut short; the tooltip has it whole), every other
--- row striped, under column heads; the chosen ability has a bar in the look's accent. An ability
--- with a rank to learn now (above the highest known, from a beast at or below the hunter's level)
--- has a quest giver's "!" in the list; its row's tooltip names the rank known and those to learn.
+-- The Abilities tab of Huntsworn's window (Core\Window.lua): every pet ability beasts teach in
+-- LibDataGrid's grid, by name, with how many of its ranks the hunter knows, a quest giver's "!" when
+-- a rank can be learned now (above the highest known, from a beast at or below the hunter's level),
+-- the pet level of the next rank to learn, and that rank's nearest teacher with the yards to it.
+-- Filter text above the grid narrows it, a click on a head sorts.
+--
+-- A click on a line opens the ability in the grid's place, with Back: every rank with its pet
+-- level, and whether the hunter knows it or which beast teaches it, nearest first (BeastMap.lua's
+-- Nearest): the beast's place, the travel time when a route addon gives one, and in a column of its
+-- own how many more teach it. A rank's button sends the hunter there; its tooltip lists every
+-- teacher. Each rank keeps to one line (a long place is cut short; the tooltip has it whole), every
+-- other row striped, under column heads.
 
 ---@type Addon
 local Addon = ns
 local L = Addon.L
 local M = Addon:GetModule("BeastMap") --[[@as AddonBeastMap]]
+local DG = LibStub("LibDataGrid-1.0") --[[@as LibDataGrid]]
+local T = DG.types
 
-local LIST_WIDTH, ROW_HEIGHT, LIST_ROWS = 170, 18, 21
+local ROW_HEIGHT, GRID_ROWS, BOX_HEIGHT, BACK_WIDTH = 18, 19, 24, 80
 local RANK_ROWS, RANK_HEIGHT, RANK_WIDTH, LEVEL_WIDTH, MORE_WIDTH = 15, 22, 64, 80, 30
 local TOGGLE_SIZE, TEACHER_INDENT = 12, 14
 local PLUS, MINUS = "Interface\\Buttons\\UI-PlusButton-Up", "Interface\\Buttons\\UI-MinusButton-Up"
@@ -25,11 +30,25 @@ local LEVEL_COLUMN = LEVEL_WIDTH - 14
 local GO_ICON = "Interface\\Icons\\INV_Misc_Map_01"
 local KNOWN, MISSING, DIM, ABOVE = { 0.25, 1, 0.25 }, { 1, 1, 1 }, { 0.6, 0.6, 0.6 }, { 1, 0.6, 0.3 }
 local GOLD = { 1, 0.82, 0 }
-local LEARN_ICON, LEARN_SIZE = "Interface\\GossipFrame\\AvailableQuestIcon", 14
+local LEARN_MARK = "|TInterface\\GossipFrame\\AvailableQuestIcon:14|t"
+local KNOWN_CODE, DIM_CODE = "|cff40ff40%s|r", "|cff999999%s|r"
+-- The grid's columns, by key (the names filter text also takes).
+local COLUMNS = {
+    name = "name",
+    known = "known",
+    now = "now",
+    next = "next",
+    teacher = "teacher",
+    distance = "distance",
+}
 
 -- The ranks named in an ability row's tooltip, refilled for each.
 ---@type string[]
 local rankNames = {}
+-- Per ability its next rank to learn and that rank's nearest teacher (false for none), and the
+-- yards to it; refilled for each look of the grid.
+---@type table<number, number|false>, table<number, number|false>, table<number, number>
+local nextOf, bestOf, yardsOf = {}, {}, {}
 
 -- Per ability (its rank 1's spell ID), its rank spells in rank order; built the first time.
 ---@type table<number, number[]>?
@@ -135,9 +154,39 @@ local function AnyLearnable(ability)
     return false
 end
 
----An ability row's tooltip (this tab's, or the Families tab's): the highest rank known, and the
----ranks to learn now.
----@param row AddonAbilityRow|AddonFamilyAbilityRow
+---The next rank of an ability to learn: the first above the highest known, else the first
+---skipped one below it; nil when every rank is known.
+---@param ability number
+---@return number?
+local function NextRank(ability)
+    ---@type number?
+    local gap
+    for _, spellID in ipairs(Groups()[ability]) do
+        local lacking = M.Lacking(spellID)
+        if lacking == "above" then return spellID end
+        gap = gap or (lacking and spellID or nil)
+    end
+    return gap
+end
+
+---Fills, for the grid, each ability's next rank, its nearest teacher and the yards to it.
+---@param abilities number[]
+local function FillNext(abilities)
+    wipe(nextOf)
+    wipe(bestOf)
+    wipe(yardsOf)
+    for _, ability in ipairs(abilities) do
+        local spellID = NextRank(ability)
+        local teachers = spellID and Addon.data.petAbilityRanks[spellID].teachers
+        local best = teachers and #teachers > 0 and M.Nearest(teachers)[1] or false
+        nextOf[ability], bestOf[ability] = spellID or false, best
+        yardsOf[ability] = best and M.YardsTo(best) or math.huge
+    end
+end
+
+---The tooltip over an ability's row in the Families tab: the highest rank known, and the ranks to
+---learn now.
+---@param row AddonFamilyAbilityRow
 local function OnAbilityEnter(row)
     local ranks = Addon.data.petAbilityRanks --[[@as table<number, AddonPetAbilityRank>]]
     local highest = 0
@@ -226,37 +275,140 @@ local function Icon(parent, skin, size)
     return icon
 end
 
----A row of the abilities' list: its icon and name, how many ranks are known, a bar when chosen.
----@param panel AddonAbilitiesPanel
+---The Ability column's cells: the ability's icon, then its name.
 ---@param skin AddonButtonHolderSkin
----@param index number
----@return AddonAbilityRow
-local function AbilityRow(panel, skin, index)
-    local row = CreateFrame("Button", nil, panel) --[[@as AddonAbilityRow]]
-    row:SetSize(LIST_WIDTH, ROW_HEIGHT)
-    row:SetPoint("TOPLEFT", 0, -(index - 1) * ROW_HEIGHT)
-    local accent = skin.Accent and skin.Accent() or GOLD
-    row.selected = row:CreateTexture(nil, "BACKGROUND")
-    row.selected:SetAllPoints()
-    row.selected:SetColorTexture(accent[1], accent[2], accent[3], 0.2)
-    row.icon = Icon(row, skin, ROW_HEIGHT - 4)
-    row.icon:SetPoint("LEFT", 4, 0)
-    row.label = Text(row, skin)
-    row.label:SetPoint("LEFT", row.icon, "RIGHT", 5, 0)
-    row.count = Text(row, skin, "RIGHT")
-    row.count:SetPoint("RIGHT", -6, 0)
-    row.learnable = row:CreateTexture(nil, "OVERLAY")
-    row.learnable:SetSize(LEARN_SIZE, LEARN_SIZE)
-    row.learnable:SetTexture(LEARN_ICON)
-    row.learnable:SetPoint("RIGHT", row.count, "LEFT", -2, 0)
-    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-    row:SetScript("OnClick", function()
-        panel.chosen = row.ability
-        Addon:RefreshWindow("abilities")
-    end)
-    row:SetScript("OnEnter", OnAbilityEnter)
-    row:SetScript("OnLeave", OnLeave)
-    return row
+---@return LibDataGridRenderer
+local function NameCells(skin)
+    ---@type LibDataGridRenderer
+    local renderer = {}
+
+    ---@param line Button
+    ---@return Region
+    function renderer:Create(line)
+        local cell = CreateFrame("Frame", nil, line) --[[@as AddonAbilityNameCell]]
+        cell:SetHeight(ROW_HEIGHT)
+        cell.icon = Icon(cell, skin, ROW_HEIGHT - 2)
+        cell.icon:SetPoint("LEFT", 2, 0)
+        cell.label = Text(cell, skin)
+        cell.label:SetPoint("LEFT", cell.icon, "RIGHT", 4, 0)
+        cell.label:SetPoint("RIGHT", -4, 0)
+        return cell
+    end
+
+    ---@param region Region
+    ---@param row LibDataGridRow
+    function renderer:Fill(region, row)
+        local cell = region --[[@as AddonAbilityNameCell]]
+        local ability = row --[[@as number]]
+        cell.icon:SetTexture(AbilityIcon(ability))
+        cell.label:SetText(AbilityName(ability))
+    end
+
+    return renderer
+end
+
+---The pet level of an ability's next rank; nil when every rank is known.
+---@param ability number
+---@return number?
+local function NextLevel(ability)
+    local spellID = nextOf[ability]
+    return spellID and Addon.data.petAbilityRanks[spellID].level or nil
+end
+
+---The abilities' columns, for the grid and filter text.
+---@param skin AddonButtonHolderSkin
+---@return LibDataGridSchema
+local function Schema(skin)
+    return DG:NewSchema({
+        {
+            key = COLUMNS.name,
+            label = L.BEASTMAP_COLUMN_ABILITY,
+            ---@param ability LibDataGridRow
+            value = function(ability)
+                return AbilityName(ability --[[@as number]])
+            end,
+            renderer = NameCells(skin),
+        },
+        {
+            key = COLUMNS.known,
+            label = L.BEASTMAP_COLUMN_KNOWN,
+            type = T.number,
+            align = DG.aligns.right,
+            ---@param ability LibDataGridRow
+            value = function(ability)
+                return (
+                    Counts(ability --[[@as number]])
+                )
+            end,
+            -- "1/3", green once every rank is known.
+            ---@param ability LibDataGridRow
+            text = function(ability)
+                local known, total = Counts(ability --[[@as number]])
+                local count = L.BEASTMAP_ABILITY_COUNT:format(known, total)
+                return known == total and KNOWN_CODE:format(count) or count
+            end,
+        },
+        {
+            key = COLUMNS.now,
+            label = L.BEASTMAP_COLUMN_NOW,
+            type = T.boolean,
+            align = DG.aligns.center,
+            ---@param ability LibDataGridRow
+            value = function(ability)
+                return AnyLearnable(ability --[[@as number]])
+            end,
+            ---@param ability LibDataGridRow
+            text = function(ability)
+                return AnyLearnable(ability --[[@as number]]) and LEARN_MARK or ""
+            end,
+        },
+        {
+            key = COLUMNS.next,
+            label = L.BEASTMAP_COLUMN_NEXT,
+            type = T.number,
+            align = DG.aligns.right,
+            ---@param ability LibDataGridRow
+            value = function(ability)
+                return NextLevel(ability --[[@as number]])
+            end,
+        },
+        {
+            key = COLUMNS.teacher,
+            label = L.BEASTMAP_COLUMN_NEXT_TEACHER,
+            value = function(ability)
+                local best = bestOf[ability]
+                return best and M.Place(best) or nil
+            end,
+            text = function(ability)
+                local best = bestOf[ability]
+                if best then return M.Place(best) end
+                if nextOf[ability] then return DIM_CODE:format(L.BEASTMAP_NO_TEACHER) end
+                return DIM_CODE:format(L.BEASTMAP_ALL_KNOWN)
+            end,
+        },
+        {
+            key = COLUMNS.distance,
+            label = L.BEASTMAP_COLUMN_DISTANCE,
+            type = T.number,
+            align = DG.aligns.right,
+            -- One it cannot place has no distance, so it sorts last either way.
+            value = function(ability)
+                local yards = yardsOf[ability]
+                return yards ~= math.huge and yards or nil
+            end,
+            text = function(ability)
+                return M.YardsText(yardsOf[ability] or math.huge)
+            end,
+        },
+    })
+end
+
+---The filter text and the sort changed: kept in the profile.
+---@param panel AddonAbilitiesPanel
+local function OnGridChanged(panel)
+    local settings = M:Settings().abilities.grid
+    settings.filter, settings.sort = panel.view:GetFilterModel(), panel.view:GetSort()
+    Addon:RefreshWindow("abilities")
 end
 
 ---The column heads above the ranks.
@@ -264,9 +416,9 @@ end
 ---@param skin AddonButtonHolderSkin
 ---@return AddonRankHeader
 local function Header(panel, skin)
-    local header = CreateFrame("Frame", nil, panel) --[[@as AddonRankHeader]]
+    local header = CreateFrame("Frame", nil, panel.detail) --[[@as AddonRankHeader]]
     header:SetHeight(16)
-    header:SetPoint("TOPLEFT", LIST_WIDTH + 16, -HEADER_TOP)
+    header:SetPoint("TOPLEFT", 0, -HEADER_TOP)
     header:SetPoint("RIGHT")
     ---@param x number
     ---@param label string
@@ -292,9 +444,9 @@ end
 ---@param index number
 ---@return AddonRankRow
 local function RankRow(panel, skin, index)
-    local row = CreateFrame("Button", nil, panel) --[[@as AddonRankRow]]
+    local row = CreateFrame("Button", nil, panel.detail) --[[@as AddonRankRow]]
     row:SetHeight(RANK_HEIGHT)
-    row:SetPoint("TOPLEFT", LIST_WIDTH + 16, -RANKS_TOP - (index - 1) * RANK_HEIGHT)
+    row:SetPoint("TOPLEFT", 0, -RANKS_TOP - (index - 1) * RANK_HEIGHT)
     row:SetPoint("RIGHT")
     row.stripe = row:CreateTexture(nil, "BACKGROUND")
     row.stripe:SetAllPoints()
@@ -359,32 +511,83 @@ local function PlaceText(row, teacher)
     row.text:SetPoint("RIGHT", row.more, "LEFT", -4, 0)
 end
 
----Builds the panel: the abilities' rows, the title, the column heads, the ranks' rows.
+---Builds the browse part: the filter box over the grid of abilities.
 ---@param panel AddonAbilitiesPanel
 ---@param skin AddonButtonHolderSkin
-local function Create(panel, skin)
-    panel.rows, panel.ranks = {}, {}
-    for index = 1, LIST_ROWS do
-        panel.rows[index] = AbilityRow(panel, skin, index)
+local function CreateBrowse(panel, skin)
+    panel.browse = CreateFrame("Frame", nil, panel)
+    panel.browse:SetAllPoints()
+    local settings = M:Settings().abilities.grid
+    panel.view = Schema(skin):NewView()
+    panel.view:SetFilterModel(settings.filter)
+    panel.view:SetSort(settings.sort)
+    local gridSkin = Addon.GridSkin(skin)
+    panel.filterBox = DG:CreateFilterBox(panel.browse, panel.view, gridSkin)
+    panel.filterBox:SetPoint("TOPLEFT")
+    panel.filterBox:SetPoint("TOPRIGHT")
+    ---A click on a line opens the ability's ranks.
+    ---@type table
+    local opensRanks = {}
+    ---@param row LibDataGridRow
+    function opensRanks:OnRowClick(row)
+        panel.chosen = row --[[@as number]]
+        Addon:RefreshWindow("abilities")
     end
-    panel.titleIcon = Icon(panel, skin, 20)
-    panel.titleIcon:SetPoint("TOPLEFT", LIST_WIDTH + 20, 0)
-    panel.title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    panel.grid = DG:CreateGrid(panel.browse, panel.view, gridSkin, opensRanks)
+    panel.grid:SetPoint("TOPLEFT", 0, -BOX_HEIGHT - 8)
+    panel.grid:SetSize(Addon.WINDOW_PANEL_WIDTH, 20 + GRID_ROWS * ROW_HEIGHT)
+    panel.grid:AddFixedWidthColumn(COLUMNS.name, 150)
+    panel.grid:AddFixedWidthColumn(COLUMNS.known, 50)
+    panel.grid:AddFixedWidthColumn(COLUMNS.now, 40)
+    panel.grid:AddFixedWidthColumn(COLUMNS.next, 60)
+    panel.grid:AddFillColumn(COLUMNS.teacher)
+    panel.grid:AddFixedWidthColumn(COLUMNS.distance, 70)
+    for _, event in pairs(DG.events) do
+        panel.view:RegisterCallback(event, OnGridChanged, panel)
+    end
+end
+
+---Builds the ability's part, in the grid's place: Back, the title, the column heads, the ranks' rows.
+---@param panel AddonAbilitiesPanel
+---@param skin AddonButtonHolderSkin
+local function CreateDetail(panel, skin)
+    panel.detail = CreateFrame("Frame", nil, panel)
+    panel.detail:SetAllPoints()
+    panel.back = CreateFrame("Button", nil, panel.detail, "UIPanelButtonTemplate")
+    panel.back:SetSize(BACK_WIDTH, 22)
+    panel.back:SetPoint("TOPLEFT")
+    panel.back:SetText(L.BEASTMAP_BACK)
+    if skin.Button then skin.Button(panel.back) end
+    panel.back:SetScript("OnClick", function()
+        panel.chosen = nil
+        Addon:RefreshWindow("abilities")
+    end)
+    panel.titleIcon = Icon(panel.detail, skin, 20)
+    panel.titleIcon:SetPoint("LEFT", panel.back, "RIGHT", 10, 0)
+    panel.title = panel.detail:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     panel.title:SetPoint("LEFT", panel.titleIcon, "RIGHT", 6, 0)
     skin.Font(panel.title, 16)
     panel.header = Header(panel, skin)
-    panel.expanded, panel.offset, panel.lineSpells, panel.lineBeasts = {}, 0, {}, {}
+    panel.ranks, panel.expanded, panel.offset, panel.lineSpells, panel.lineBeasts = {}, {}, 0, {}, {}
     for index = 1, RANK_ROWS do
         panel.ranks[index] = RankRow(panel, skin, index)
     end
-    panel:EnableMouseWheel(true)
+    panel.detail:EnableMouseWheel(true)
     ---@param _ Frame
     ---@param delta number 1 up, -1 down
-    panel:SetScript("OnMouseWheel", function(_, delta)
+    panel.detail:SetScript("OnMouseWheel", function(_, delta)
         local last = math.max(0, #panel.lineSpells - RANK_ROWS)
         panel.offset = math.min(last, math.max(0, panel.offset - delta))
         Addon:RefreshWindow("abilities")
     end)
+end
+
+---Builds the panel: the grid of abilities, and an ability's ranks in its place.
+---@param panel AddonAbilitiesPanel
+---@param skin AddonButtonHolderSkin
+local function Create(panel, skin)
+    CreateBrowse(panel, skin)
+    CreateDetail(panel, skin)
 end
 
 ---Fills one rank's row.
@@ -471,39 +674,28 @@ local function Lines(panel, spells)
     end
 end
 
----Fills the list and the chosen ability's ranks.
+---Fills the chosen ability's ranks, or else the grid of abilities.
 ---@param panel AddonAbilitiesPanel
 local function Refresh(panel)
     if M.pickAbility then
         panel.chosen, M.pickAbility = M.pickAbility, nil
     end
-    local abilities = Order()
-    if not panel.chosen or not Groups()[panel.chosen] then panel.chosen = abilities[1] end
+    if panel.chosen and not Groups()[panel.chosen] then panel.chosen = nil end
+    panel.browse:SetShown(not panel.chosen)
+    panel.detail:SetShown(panel.chosen ~= nil)
+    if not panel.chosen then
+        local abilities = Order()
+        FillNext(abilities)
+        panel.grid:SetRows(abilities)
+        return
+    end
     if panel.chosen ~= panel.shownAbility then
         panel.shownAbility, panel.offset = panel.chosen, 0
         wipe(panel.expanded)
     end
-    for index, row in ipairs(panel.rows) do
-        local ability = abilities[index]
-        row.ability = ability
-        row:SetShown(ability ~= nil)
-        if ability then
-            local known, total = Counts(ability)
-            row.label:SetText(AbilityName(ability))
-            row.icon:SetTexture(AbilityIcon(ability))
-            row.count:SetText(L.BEASTMAP_ABILITY_COUNT:format(known, total))
-            row.learnable:SetShown(AnyLearnable(ability))
-            local chosen = ability == panel.chosen
-            local colour = chosen and MISSING or DIM
-            row.label:SetTextColor(colour[1], colour[2], colour[3])
-            local count = known == total and KNOWN or DIM
-            row.count:SetTextColor(count[1], count[2], count[3])
-            row.selected:SetShown(chosen)
-        end
-    end
-    local spells = Groups()[panel.chosen] or {}
-    panel.title:SetText(panel.chosen and AbilityName(panel.chosen) or "")
-    panel.titleIcon:SetTexture(panel.chosen and AbilityIcon(panel.chosen))
+    local spells = Groups()[panel.chosen]
+    panel.title:SetText(AbilityName(panel.chosen))
+    panel.titleIcon:SetTexture(AbilityIcon(panel.chosen))
     Lines(panel, spells)
     panel.offset = math.min(panel.offset, math.max(0, #panel.lineSpells - RANK_ROWS))
     for index, row in ipairs(panel.ranks) do

@@ -112,11 +112,11 @@ describe("button skins", function()
         assert.is_true(option.get(), "cropped by default")
         client.Addon:OpenWindow("abilities")
         local panel = client.Addon.window.panels.abilities
-        assert.are.same({ 0.08, 0.92, 0.08, 0.92 }, panel.rows[1].icon.texCoord)
+        assert.are.same({ 0.08, 0.92, 0.08, 0.92 }, panel.grid.lines[1].cells[1].icon.texCoord)
         client = NewClient():login()
         client.Addon:GetButtonOptions().args.crop.set(nil, false)
         client.Addon:OpenWindow("abilities")
-        assert.are.same({ 0, 1, 0, 1 }, client.Addon.window.panels.abilities.rows[1].icon.texCoord)
+        assert.are.same({ 0, 1, 0, 1 }, client.Addon.window.panels.abilities.grid.lines[1].cells[1].icon.texCoord)
     end)
 
     describe("with Masque", function()
@@ -234,13 +234,13 @@ describe("button skins", function()
             assert.is_true(option.disabled(), "ElvUI's setting decides")
             assert.is_true(option.get(), "ElvUI crops by default")
             client.Addon:OpenWindow("abilities")
-            assert.is_true(client.Addon.window.panels.abilities.rows[1].icon.texCoordsSet)
+            assert.is_true(client.Addon.window.panels.abilities.grid.lines[1].cells[1].icon.texCoordsSet)
             client = NewClient({ elvui = true }):login()
             ElvUI[1].db.general.cropIcon = 0
             option = client.Addon:GetButtonOptions().args.crop
             assert.is_false(option.get())
             client.Addon:OpenWindow("abilities")
-            local icon = client.Addon.window.panels.abilities.rows[1].icon
+            local icon = client.Addon.window.panels.abilities.grid.lines[1].cells[1].icon
             assert.is_nil(icon.texCoordsSet)
             assert.are.same({ 0, 1, 0, 1 }, icon.texCoord, "whole")
         end)

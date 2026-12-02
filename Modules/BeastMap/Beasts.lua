@@ -407,14 +407,7 @@ local function DistanceCells(skin)
     function renderer:Fill(region, row)
         local cell = region --[[@as AddonBeastDistanceCell]]
         local npc = row --[[@as number]]
-        local distance = yards[npc]
-        if distance == math.huge then
-            cell.label:SetText("")
-        elseif distance >= 999.5 then
-            cell.label:SetText(L.BEASTS_KILOYARDS:format(distance / 1000))
-        else
-            cell.label:SetText(L.BEASTS_YARDS:format(math.floor(distance + 0.5)))
-        end
+        cell.label:SetText(M.YardsText(yards[npc]))
         cell.go:SetShown(Addon.data.beasts[npc].pins ~= nil)
     end
 

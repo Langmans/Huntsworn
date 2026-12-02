@@ -57,6 +57,9 @@ M.defaults = {
             -- The grid's filter text as a tree, and its sort (LibDataGrid's GetFilterModel, GetSort).
             grid = { sort = {} },
         },
+        -- The Abilities and Families tabs' grids, kept as the Beasts tab's.
+        abilities = { grid = { sort = {} } },
+        families = { grid = { sort = {} } },
     },
 }
 
@@ -574,6 +577,16 @@ end
 function M.YardsTo(npc)
     local _, _, _, yards = NearestPin(npc)
     return yards
+end
+
+---A distance as the window's lists show it: "850 yd", from 1000 on "10.6k yd"; empty for a huge
+---one (M.YardsTo's "cannot tell").
+---@param yards number
+---@return string
+function M.YardsText(yards)
+    if yards == math.huge then return "" end
+    if yards >= 999.5 then return L.BEASTS_KILOYARDS:format(yards / 1000) end
+    return L.BEASTS_YARDS:format(math.floor(yards + 0.5))
 end
 
 ---Seconds to a beast's nearest pin, as the player's route addon works it out (LibGoThere); a huge

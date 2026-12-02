@@ -588,6 +588,7 @@
 ---@field PinSpell fun(npc: number): number? the rank a beast's pin shows
 ---@field AttackSpeed fun(npc: number): number? a tameable beast's attack speed where it is not 2.0 (Tooltip.lua)
 ---@field YardsTo fun(npc: number): number yards in a straight line to its nearest pin, huge where it cannot be placed
+---@field YardsText fun(yards: number): string a distance as the window's lists show it; empty for a huge one
 ---@field StandingText fun(spellID: number): string a rank's text in the colour of the hunter's standing (Beasts.lua)
 ---@field CreateBeastCard fun(panel: AddonBeastsPanel, skin: AddonButtonHolderSkin): AddonBeastCard
 ---@field FillBeastCard fun(card: AddonBeastCard, npc: number)
@@ -635,6 +636,8 @@
 ---@field familyRares boolean a Rares item in each group of that list
 ---@field familySpecNames boolean the classic clients' groups by role named Ferocity, Tenacity, Cunning
 ---@field beasts AddonBeastsFilter the Beasts tab's filters
+---@field abilities {grid: AddonBeastsGrid} the Abilities tab's grid: its filter text and sort
+---@field families {grid: AddonBeastsGrid} the Families tab's grid: its filter text and sort
 
 ---The Beasts tab's filters (Modules\BeastMap\Beasts.lua); "all" for no filter.
 ---@class AddonBeastsFilter
@@ -907,7 +910,12 @@
 
 ---The Abilities tab's panel (Modules\BeastMap\Abilities.lua).
 ---@class AddonAbilitiesPanel: Frame
----@field rows AddonAbilityRow[]
+---@field browse Frame the filter box and the grid; hidden while an ability's ranks show
+---@field view LibDataGridView the grid's filter text and sort
+---@field filterBox LibDataGridFilterBoxMixin the filter text, with its Builder
+---@field grid LibDataGridGridMixin the abilities, one per line
+---@field detail Frame the chosen ability's ranks, in the grid's place
+---@field back Button back to the grid
 ---@field ranks AddonRankRow[]
 ---@field title FontString
 ---@field titleIcon Texture the chosen ability's icon
@@ -930,13 +938,10 @@
 ---@field level FontString
 ---@field text FontString
 
----@class AddonAbilityRow: Button
+---A cell of the Abilities grid's Ability column.
+---@class AddonAbilityNameCell: Frame
 ---@field icon Texture the ability's
----@field label FontString the ability
----@field count FontString how many of its ranks the hunter knows
----@field learnable Texture a quest giver's "!" while a rank can be learned now
----@field selected Texture the bar behind the chosen one
----@field ability number?
+---@field label FontString its name
 
 ---@class AddonRankRow: Button
 ---@field plus string|number the toggle's art while folded, in the look's own art

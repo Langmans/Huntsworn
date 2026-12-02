@@ -528,12 +528,12 @@ describe("Beast Map", function()
     end)
 
     describe("the hunt", function()
-        ---The Abilities tab on `ability`'s row (its index in the list).
+        ---The Abilities tab on `ability`'s ranks (its index in the grid, by name).
         local function abilities(client, index)
             client.Addon:OpenWindow("abilities")
             local panel = client.Addon.window.panels.abilities
-            local row = panel.rows[index]
-            row:GetScript("OnClick")(row, "LeftButton")
+            local line = panel.grid.lines[index]
+            line:GetScript("OnClick")(line, "LeftButton")
             return panel
         end
 
@@ -939,75 +939,119 @@ describe("Beast Map", function()
             return client.Addon.window.panels.abilities
         end
 
-        ---The shown rows' label texts of a list.
-        local function texts(rows, field)
-            local out = {}
-            for _, row in ipairs(rows) do
-                if row.shown then out[#out + 1] = row[field or "label"].text end
-            end
-            return out
-        end
-
         ---Clicks a button by its script.
         local function click(button)
             button:GetScript("OnClick")(button, "LeftButton")
         end
 
-        it("lists every ability with how many of its ranks the hunter knows", function()
-            local client = hunter(10)
-            client:openTrainer({ { "Claw", "used", CLAW } }):closeTrainer()
-            local panel = tab(client)
-            assert.are.same({ "Bite", "Charge", "Claw" }, texts(panel.rows))
-            assert.are.same({ "0/1", "0/1", "1/3" }, texts(panel.rows, "count"))
-            assert.are.equal("Bite", panel.title.text, "the first is chosen")
-            assert.are.equal(BITE_ICON, panel.rows[1].icon.texture, "each with its icon")
-            assert.are.equal(CLAW_ICON, panel.rows[3].icon.texture)
-            assert.are.equal(BITE_ICON, panel.titleIcon.texture)
-        end)
-
-        it("marks with a quest giver's ! an ability with a rank to learn now, its tooltip saying which", function()
-            local client = hunter(10)
-            client:openTrainer({ { "Claw", "used", CLAW } }):closeTrainer()
-            local panel = tab(client)
-            local marks = {}
-            for i = 1, 3 do
-                marks[i] = panel.rows[i].learnable.shown
+        ---The shown rows' texts of a list of rows (the ranks), by field.
+        local function texts(rows, field)
+            local out = {}
+            for _, row in ipairs(rows) do
+                if row.shown then out[#out + 1] = row[field].text end
             end
-            -- Bite from the Spider (5); Charge only from level-12 boars; Claw 2 from Low Cat (5), Claw 3
-            -- from Rare Cat (10).
-            assert.are.same({ true, false, true }, marks)
-            assert.are.equal("Interface\\GossipFrame\\AvailableQuestIcon", panel.rows[1].learnable.texture)
-            ---The tooltip over a row: its title, then its lines.
-            local function hover(row)
-                client.tooltipLines, GameTooltip.text = {}, nil
-                row:GetScript("OnEnter")(row)
-                local lines = { GameTooltip.text }
-                for _, line in ipairs(client.tooltipLines) do
-                    lines[#lines + 1] = line.text
+            return out
+        end
+
+        ---The cell of the grid's line `index` in the column `key`.
+        local function cellOf(panel, index, key)
+            for i, entry in ipairs(panel.grid.columns) do
+                if entry.column.key == key then return panel.grid.lines[index].cells[i] end
+            end
+            error("no column " .. key)
+        end
+
+        ---A column's texts on the grid's shown lines, colour codes left out.
+        local function column(panel, key)
+            local out = {}
+            for index, line in ipairs(panel.grid.lines) do
+                if line.shown then
+                    local cell = cellOf(panel, index, key)
+                    local text = cell.label and cell.label.text or cell.text
+                    out[#out + 1] = (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
                 end
-                return lines
             end
-            assert.are.same({ "Claw", "Known: Rank 1", "Learn now: Rank 2, Rank 3" }, hover(panel.rows[3]))
-            assert.are.same({ "Charge", "Known: none" }, hover(panel.rows[2]))
-            panel.rows[2]:GetScript("OnLeave")(panel.rows[2])
-            assert.is_false(GameTooltip:IsShown())
+            return out
+        end
+
+        ---Opens the ranks of the ability on the grid's line `index` (by name: Bite, Charge, Claw).
+        local function choose(panel, index)
+            click(panel.grid.lines[index])
+        end
+
+        ---The grid's head of a column.
+        local function head(panel, key)
+            for _, button in ipairs(panel.grid.heads) do
+                if button.key == key then return button end
+            end
+            error("no head " .. key)
+        end
+
+        it("lists every ability in a grid with how many of its ranks the hunter knows", function()
+            local client = hunter(10)
+            client:openTrainer({ { "Claw", "used", CLAW } }):closeTrainer()
+            local panel = tab(client)
+            assert.is_true(panel.browse.shown)
+            assert.is_false(panel.detail.shown, "no ability's ranks before a click")
+            assert.are.same({ "Bite", "Charge", "Claw" }, column(panel, "name"))
+            assert.are.same({ "0/1", "0/1", "1/3" }, column(panel, "known"))
+            assert.are.equal(BITE_ICON, cellOf(panel, 1, "name").icon.texture, "each with its icon")
+            assert.are.equal(CLAW_ICON, cellOf(panel, 3, "name").icon.texture)
+            choose(panel, 3)
+            assert.is_true(panel.detail.shown)
+            assert.is_false(panel.browse.shown, "the ranks in the grid's place")
+            assert.are.equal("Claw", panel.title.text)
+            assert.are.equal(CLAW_ICON, panel.titleIcon.texture)
+            click(panel.back)
+            assert.is_true(panel.browse.shown)
+            assert.is_nil(panel.chosen)
         end)
 
-        it("marks the chosen ability with a bar, and a fully known one in green", function()
+        it(
+            "marks with a quest giver's ! an ability with a rank to learn now, with that rank's level and teacher",
+            function()
+                local client = hunter(10)
+                client:openTrainer({ { "Claw", "used", CLAW } }):closeTrainer()
+                local panel = tab(client)
+                -- Bite from the Spider (5); Charge only from level-12 boars; Claw 2 from Low Cat (5), Claw 3
+                -- from Rare Cat (10).
+                local mark = "|TInterface\\GossipFrame\\AvailableQuestIcon:14|t"
+                assert.are.same({ mark, "", mark }, column(panel, "now"))
+                assert.are.same({ "1", "1", "8" }, column(panel, "next"), "the pet level of the next rank")
+                assert.are.same(
+                    { "Spider in Elwynn Forest", "Field Boar in Elwynn Forest", "Low Cat in Elwynn Forest" },
+                    column(panel, "teacher")
+                )
+                local yards = column(panel, "distance")
+                assert.is_truthy(yards[1]:match(" yd$"), yards[1])
+            end
+        )
+
+        it("colours a fully known ability's count green, says so, and sorts by a head", function()
             local client = hunter(10)
             client:openTrainer({ { "Bite", "used", BITE } }):closeTrainer()
             local panel = tab(client)
-            click(panel.rows[3])
-            assert.is_false(panel.rows[1].selected.shown)
-            assert.is_true(panel.rows[3].selected.shown, "Claw")
-            assert.are.same({ 0.25, 1, 0.25 }, panel.rows[1].count.textColor, "Bite: every rank known")
-            assert.are.same({ 0.6, 0.6, 0.6 }, panel.rows[3].count.textColor)
+            assert.are.equal("|cff40ff401/1|r", cellOf(panel, 1, "known").text, "Bite: every rank known")
+            assert.are.equal("All ranks known", column(panel, "teacher")[1])
+            assert.are.same({ "", "1", "1" }, column(panel, "next"))
+            click(head(panel, "next"))
+            assert.are.same(
+                { "Charge", "Claw", "Bite" },
+                column(panel, "name"),
+                "the lowest next level first, none last"
+            )
+            click(head(panel, "known"))
+            click(head(panel, "name"))
+            click(head(panel, "teacher"))
+            click(head(panel, "distance"))
+            click(head(panel, "now"))
+            assert.are.same({ { key = "now" } }, client.Addon:GetModule("BeastMap"):Settings().abilities.grid.sort)
         end)
 
         it("heads the ranks' columns, keeps each rank on one line, and stripes every other row", function()
             local client = hunter(10)
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             assert.are.same(
                 { "Rank", "Pet level", "Nearest teacher" },
                 { panel.header.rank.text, panel.header.level.text, panel.header.text.text }
@@ -1022,7 +1066,7 @@ describe("Beast Map", function()
         it("draws the plus and minus as ElvUI's own with ElvUI loaded", function()
             local client = hunter(10, { elvui = true })
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             local claw3 = panel.ranks[3]
             assert.are.equal(ElvUI[1].Media.Textures.PlusButton, claw3.toggle.texture)
             click(claw3)
@@ -1032,7 +1076,7 @@ describe("Beast Map", function()
         it("unfolds a rank to every beast that teaches it, each with its own hunt button", function()
             local client = hunter(10)
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             local claw3 = panel.ranks[3]
             assert.is_true(claw3.toggle.shown, "three beasts teach Claw 3")
             assert.is_false(panel.ranks[1].toggle.shown, "one teaches Claw 1")
@@ -1069,11 +1113,11 @@ describe("Beast Map", function()
             end
             client.Addon.data.petAbilityRanks[CLAW].teachers = teachers
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             click(panel.ranks[1])
             assert.are.equal("Rank 1", panel.ranks[1].rank.text)
-            local wheel = panel:GetScript("OnMouseWheel")
-            wheel(panel, -1)
+            local wheel = panel.detail:GetScript("OnMouseWheel")
+            wheel(panel.detail, -1)
             assert.are.equal("", panel.ranks[1].rank.text, "one line down: a beast of Claw 1")
             for _ = 1, 30 do
                 wheel(panel, -1)
@@ -1089,7 +1133,7 @@ describe("Beast Map", function()
         it("names a rank's go button in its tooltip", function()
             local client = hunter(10)
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             local go = panel.ranks[3].go
             go:GetScript("OnEnter")(go)
             assert.are.equal("Hunt Rare Cat: the way there, the tame key, its areas on the map", GameTooltip.text)
@@ -1104,7 +1148,7 @@ describe("Beast Map", function()
             local client = hunter(10)
             client:openTrainer({ { "Claw", "used", CLAW } }):closeTrainer()
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             assert.are.equal("Claw", panel.title.text)
             assert.are.same({ "Rank 1", "Rank 2", "Rank 3" }, texts(panel.ranks, "rank"))
             assert.are.same({ "1", "8", "16" }, texts(panel.ranks, "level"))
@@ -1121,7 +1165,7 @@ describe("Beast Map", function()
         it("says so when every teacher is above the hunter's level, or no beast teaches the rank", function()
             local client = hunter(4)
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             assert.are.equal("Low Cat in Elwynn Forest, above your level", panel.ranks[1].text.text)
             client.Addon.data.petAbilityRanks[CLAW_2].teachers = {}
             client.Addon:RefreshWindow("abilities")
@@ -1150,7 +1194,7 @@ describe("Beast Map", function()
                 end,
             })
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             assert.are.equal("High Cat in Elwynn Forest, ~2 min", panel.ranks[3].text.text)
         end)
 
@@ -1172,7 +1216,7 @@ describe("Beast Map", function()
                 end,
             })
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             local first = asked
             assert.is_true(first <= 5, "one per beast at most: " .. first)
             client.Addon:RefreshWindow("abilities")
@@ -1185,7 +1229,7 @@ describe("Beast Map", function()
         it("without travel times puts beasts on the hunter's map first, then the closest in level", function()
             local client = hunter(70)
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             assert.are.equal("High Cat in Elwynn Forest", panel.ranks[3].text.text)
             client.Addon.data.beasts[102].pins = { [TIRISFAL] = { 1, 1 } }
             client.Addon:RefreshWindow("abilities")
@@ -1198,7 +1242,7 @@ describe("Beast Map", function()
             client.worldPos = { -9000, 400 - 0.45 * 3470, 0 }
             client.Addon.data.beasts[106].pins = { [ELWYNN] = { 5, 50 }, [BORDER] = { 10, 50 } }
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             assert.are.equal("Late Cat in Border Valley", panel.ranks[3].text.text)
             click(panel.ranks[3].go)
             assert.is_true(client:printedContains("Border Valley 10.0, 50.0"), "its nearest pin")
@@ -1235,7 +1279,7 @@ describe("Beast Map", function()
                 end,
             })
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             table.sort(asked)
             assert.are.same({ 0.3, 0.4, 0.5, 0.6, 0.7 }, asked, "the 5 nearest the middle")
             assert.are.equal("Cat 5 in Elwynn Forest, ~1 min", panel.ranks[3].text.text)
@@ -1245,7 +1289,7 @@ describe("Beast Map", function()
         it("goes to the nearest of a beast's pins", function()
             local client = hunter(10)
             local panel = tab(client)
-            click(panel.rows[1])
+            choose(panel, 1)
             click(panel.ranks[1].go)
             assert.is_true(client:printedContains("Elwynn Forest 20.0, 20.0"), "Spider's pin at 20/20")
         end)
@@ -1253,7 +1297,7 @@ describe("Beast Map", function()
         it("sends the hunter to the beast on a click, and makes it the tame key's", function()
             local client = hunter(10)
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             click(panel.ranks[3].go)
             assert.is_true(client:printedContains("Tirisfal Glades 30.0, 30.0"), "LibGoThere's spot in chat")
             assert.is_true(client:printedContains("The tame key now targets Rare Cat."))
@@ -1262,7 +1306,7 @@ describe("Beast Map", function()
         it("lists every teacher in the rank's tooltip, in order", function()
             local client = hunter(10)
             local panel = tab(client)
-            click(panel.rows[3])
+            choose(panel, 3)
             client.tooltipLines, GameTooltip.text = {}, nil
             local row = panel.ranks[3]
             row:GetScript("OnEnter")(row)
@@ -1284,7 +1328,7 @@ describe("Beast Map", function()
             local client = hunter(10)
             local panel = tab(client)
             client:openTrainer({ { "Bite", "used", BITE } }):closeTrainer()
-            assert.are.equal("1/1", panel.rows[1].count.text)
+            assert.are.equal("1/1", column(panel, "known")[1])
         end)
 
         it("is a tab only while Beast Map is on", function()
