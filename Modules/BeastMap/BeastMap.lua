@@ -753,6 +753,14 @@ function M.FillTravel(rows, yardsOf, NpcOf, into)
     end
 end
 
+---Shows a grid's Travel column while the page's travel switch is on, hides it while it is off.
+---@param grid LibDataGridGridMixin
+---@param key string the column's key
+function M.ShowTravelColumn(grid, key)
+    local wanted = M:Settings().travel == true
+    if grid:IsColumnShown(key) ~= wanted then grid:SetColumnShown(key, wanted) end
+end
+
 ---A travel time as the window shows it: "~3 min", at least a minute; empty without one.
 ---@param seconds number?
 ---@return string

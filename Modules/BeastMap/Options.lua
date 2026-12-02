@@ -119,6 +119,14 @@ function M:GetOptions()
         Addon:RefreshWindow("abilities")
     end
     args.metric = metric
-    args.travel = Toggle("travel", L.BEASTMAP_OPTION_TRAVEL, L.BEASTMAP_OPTION_TRAVEL_DESC, 9.1)
+    local travel = Toggle("travel", L.BEASTMAP_OPTION_TRAVEL, L.BEASTMAP_OPTION_TRAVEL_DESC, 9.1)
+    ---@param _ table AceConfig's info about the option
+    ---@param value boolean
+    travel.set = function(_, value)
+        M:Settings().travel = value
+        Addon:RefreshWindow("beasts")
+        Addon:RefreshWindow("abilities")
+    end
+    args.travel = travel
     return { args = args }
 end

@@ -670,9 +670,8 @@ local function Create(panel, skin)
     panel.grid:AddFixedWidthColumn(COLUMNS.level, 50)
     panel.grid:AddFillColumn(COLUMNS.teaches)
     panel.grid:AddFixedWidthColumn(COLUMNS.distance, 84)
-    -- Only with the page's travel switch; LibDataGrid cannot add or hide a column later, so a change
-    -- shows after /reload.
-    if M:Settings().travel then panel.grid:AddFixedWidthColumn(COLUMNS.travel, 56) end
+    -- Shown only with the page's travel switch (Refresh).
+    panel.grid:AddFixedWidthColumn(COLUMNS.travel, 56)
     panel.grid:AddFixedWidthColumn(COLUMNS.speed, 44)
     for _, event in pairs(DG.events) do
         panel.view:RegisterCallback(event, OnGridChanged, panel)
@@ -751,6 +750,7 @@ local function Refresh(panel)
     end
     local filter = Filter()
     FillFilters(panel, filter)
+    M.ShowTravelColumn(panel.grid, COLUMNS.travel)
     panel.grid:SetRows(Matching(filter))
     local count = panel.grid.count
     panel.count:SetText(count == 0 and L.BEASTS_NONE or L.BEASTS_COUNT:format(count))

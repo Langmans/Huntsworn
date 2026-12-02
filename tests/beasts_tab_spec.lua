@@ -343,15 +343,10 @@ describe("the Beasts tab", function()
             end,
         })
         local panel = tab(client)
-        assert.has_error(function()
-            head(panel, "travel")
-        end, "no head travel")
+        assert.is_false(panel.grid:IsColumnShown("travel"), "hidden without the switch")
         assert.are.equal(0, asked, "nothing asked without the switch")
         client.Addon:GetModule("BeastMap"):GetOptions().args.travel.set(nil, true)
-        -- A new window, as after /reload: the column comes with it.
-        client.Addon.window = nil
-        _G.HuntswornWindow = nil
-        panel = tab(client)
+        assert.is_true(panel.grid:IsColumnShown("travel"), "at once, without a /reload")
         click(head(panel, "distance"))
         local times = column(panel, "travel")
         assert.are.same({ "~2 min", "~2 min", "~2 min", "" }, { times[1], times[2], times[3], times[5] })
