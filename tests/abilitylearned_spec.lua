@@ -43,6 +43,24 @@ describe("AbilityLearned", function()
             assert.are.same({ file = CAT_CALL, channel = "Master" }, client.sounds[#client.sounds])
         end)
 
+        it("adds what the rank costs at Beast Training, once Beast Training showed it", function()
+            local client = ready()
+            module(client).db.global.costs.Claw = { [2] = { cost = 8, level = 8 } }
+            settle(client:learnLine("Claw (Rank 2)"))
+            assert.are.equal(
+                "Fluffy has 43 training |4point:points; free; this rank costs 8.",
+                client:toast().Hint.text
+            )
+        end)
+
+        it("says only the rank's cost without a pet out to have the points", function()
+            local client = ready()
+            module(client).db.global.costs.Claw = { [2] = { cost = 8, level = 8 } }
+            client.pet = nil
+            settle(client:learnLine("Claw (Rank 2)"))
+            assert.are.equal("This rank costs 8 training |4point:points;.", client:toast().Hint.text)
+        end)
+
         it("counts the Fox's Trickster's Dance, new in WoW: Forever", function()
             local client = ready()
             client.pet = nil

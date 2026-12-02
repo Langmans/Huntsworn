@@ -413,6 +413,7 @@
 
 ---@class AddonAbilityLearned: AddonSettingsModule
 ---@field db AceDBObject-3.0 always set: the module has defaults
+---@field RankNumber fun(rank: string?): number the number in a rank text; 1 without one
 ---@field ready boolean the login wait is over
 ---@field atTrainer boolean a trainer window was opened and not closed
 ---@field Settings fun(self: AddonAbilityLearned): AddonAbilityLearnedSettings

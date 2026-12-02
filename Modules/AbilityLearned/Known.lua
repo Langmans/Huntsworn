@@ -44,6 +44,7 @@ end
 local function RankNumber(rank)
     return tonumber(rank and rank:match("%d+")) or 1
 end
+M.RankNumber = RankNumber
 
 ---Records that this character knows an ability at a rank: in the set of its ranks, and as the
 ---highest when it is. Returns whether that was news; the caller then tells (RanksKnown), once

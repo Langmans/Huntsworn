@@ -75,12 +75,25 @@ function M:Sound(key, petSound)
     return setting == "family" and petSound and Addon.PetSound(petSound) or { kit = LEVEL_UP }
 end
 
+---The toast's hint: the pet's free training points and what the rank costs at Beast Training, as
+---far as either is known (the cost once Beast Training showed that rank, on any character).
+---@param learn AddonLearn
+---@return string?
+local function Hint(learn)
+    local teacher = learn.teacher
+    local points = teacher and Addon.PetTrainingPoints()
+    local known = M:TrainingCost(learn.name, M.RankNumber(learn.rank))
+    local cost = known and known.cost
+    if points and cost then return L.ABILITYLEARNED_POINTS_COST:format(teacher, points, cost) end
+    if points then return L.ABILITYLEARNED_POINTS:format(teacher, points) end
+    if cost then return L.ABILITYLEARNED_COST:format(cost) end
+end
+
 ---The toast for a learn.
 ---@param learn AddonLearn
 ---@return AddonToastInfo
 function M:Toast(learn)
     local teacher = learn.teacher
-    local points = teacher and Addon.PetTrainingPoints()
     local ability = learn.rank and ("%s (%s)"):format(learn.name, learn.rank) or learn.name
     return {
         key = "AbilityLearned:" .. learn.name,
@@ -88,7 +101,7 @@ function M:Toast(learn)
         source = self.title,
         title = L.ABILITYLEARNED_TOAST:format(ability),
         text = teacher and L.ABILITYLEARNED_FROM_PET:format(teacher, learn.name) or L.ABILITYLEARNED_TEACH,
-        hint = points and L.ABILITYLEARNED_POINTS:format(teacher, points) or nil,
+        hint = Hint(learn),
         icon = learn.icon,
         portrait = teacher and "pet" or nil,
         screenshot = self:Settings().screenshot,

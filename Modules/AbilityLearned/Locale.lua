@@ -26,6 +26,11 @@ L.ABILITYLEARNED_TEACH = "Teach it to your pet from the Beast Training window."
 -- Toast hint. %s: the pet's name; %d: its free training points. |4point:points; is WoW's own
 -- plural: the game picks the form after the number (singular:plural, or one:few:many in Russian).
 L.ABILITYLEARNED_POINTS = "%s has %d training |4point:points; free."
+-- The same with what the rank costs at Beast Training. %s: the pet's name; first %d: its free
+-- training points; second %d: the rank's cost.
+L.ABILITYLEARNED_POINTS_COST = "%s has %d training |4point:points; free; this rank costs %d."
+-- Toast hint without a pet out to have points. %d: what the rank costs at Beast Training.
+L.ABILITYLEARNED_COST = "This rank costs %d training |4point:points;."
 
 -- Toast title when the pet got training points for no single reason Huntsworn saw (its level and
 -- loyalty both rose, or it happened while the pet was away). %s: the pet's name; %d: how many.
