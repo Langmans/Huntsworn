@@ -49,6 +49,7 @@ local COLUMNS = {
     level = "level",
     teaches = "teaches",
     distance = "distance",
+    travel = "travel",
     speed = "speed",
     rare = "rare",
 }
@@ -63,9 +64,10 @@ local abilities, families, diets, zones, familyChoices
 -- refilled for each look. The ranks named in a Teaches cell, refilled for each cell.
 ---@type number[], table<number, string>, string[]
 local shown, names, parts = {}, {}, {}
--- The yards to each beast shown, worked out once per look (BeastMap.lua's YardsTo).
----@type table<number, number>
-local yards = {}
+-- The yards to each beast shown, worked out once per look (BeastMap.lua's YardsTo), and the travel
+-- time to the nearest few with the page's travel switch on (BeastMap.lua's FillTravel).
+---@type table<number, number>, table<number, number>
+local yards, travel = {}, {}
 
 ---A zone choice's name: a map's, or an instance's area.
 ---@param zone number
@@ -245,8 +247,15 @@ local function ByLevel(a, b)
     return a < b
 end
 
----The beasts that pass the quick filters, by level then name, with the yards to each in `yards`.
----The grid filters and sorts them further.
+---A line's beast: the line is the beast's NPC ID.
+---@param npc number
+---@return number
+local function BeastOf(npc)
+    return npc
+end
+
+---The beasts that pass the quick filters, by level then name, with the yards to each in `yards`
+---and the travel time to the nearest few in `travel`. The grid filters and sorts them further.
 ---@param filter AddonBeastsFilter
 ---@return number[]
 local function Matching(filter)
@@ -263,6 +272,7 @@ local function Matching(filter)
         end
     end
     table.sort(shown, ByLevel)
+    M.FillTravel(shown, yards, BeastOf, travel)
     return shown
 end
 
@@ -474,6 +484,21 @@ local function Schema(skin)
             renderer = DistanceCells(skin),
         },
         {
+            key = COLUMNS.travel,
+            label = L.BEASTMAP_COLUMN_TRAVEL,
+            type = T.number,
+            align = DG.aligns.right,
+            -- Seconds, for the nearest few only; the rest have none and sort last.
+            ---@param npc LibDataGridRow
+            value = function(npc)
+                return travel[npc]
+            end,
+            ---@param npc LibDataGridRow
+            text = function(npc)
+                return M.TravelText(travel[npc])
+            end,
+        },
+        {
             key = COLUMNS.speed,
             label = L.BEASTS_COLUMN_SPEED,
             type = T.number,
@@ -645,6 +670,9 @@ local function Create(panel, skin)
     panel.grid:AddFixedWidthColumn(COLUMNS.level, 50)
     panel.grid:AddFillColumn(COLUMNS.teaches)
     panel.grid:AddFixedWidthColumn(COLUMNS.distance, 84)
+    -- Only with the page's travel switch; LibDataGrid cannot add or hide a column later, so a change
+    -- shows after /reload.
+    if M:Settings().travel then panel.grid:AddFixedWidthColumn(COLUMNS.travel, 56) end
     panel.grid:AddFixedWidthColumn(COLUMNS.speed, 44)
     for _, event in pairs(DG.events) do
         panel.view:RegisterCallback(event, OnGridChanged, panel)

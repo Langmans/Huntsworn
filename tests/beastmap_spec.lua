@@ -1177,6 +1177,28 @@ describe("Beast Map", function()
             assert.is_false(GameTooltip.shown, "no tooltip without teachers")
         end)
 
+        it("has a Travel column with the page's travel switch, for the nearest teachers", function()
+            local client = hunter(10)
+            LibStub("LibGoThere-1.0"):RegisterProvider({
+                id = "test",
+                order = 1,
+                Usable = function()
+                    return true
+                end,
+                Navigate = function()
+                    return true
+                end,
+                TravelTime = function()
+                    return 300
+                end,
+            })
+            client.Addon:GetModule("BeastMap"):GetOptions().args.travel.set(nil, true)
+            local panel = tab(client)
+            assert.are.same({ "~5 min", "~5 min", "~5 min" }, column(panel, "travel"))
+            click(head(panel, "travel"))
+            assert.are.equal(3, #column(panel, "travel"))
+        end)
+
         it("puts the beast reached first on top, with its travel time, when a route addon knows them", function()
             local client = hunter(70)
             LibStub("LibGoThere-1.0"):RegisterProvider({

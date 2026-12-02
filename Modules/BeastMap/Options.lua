@@ -9,7 +9,7 @@ local Addon = ns
 local L = Addon.L
 local M = Addon:GetModule("BeastMap") --[[@as AddonBeastMap]]
 
----@alias AddonBeastMapSetting "pins"|"mapButton"|"usefulOnly"|"gaps"|"aboveLevel"|"untilTame"|"levelToast"|"levelChat"|"tooltip"|"spellTooltip"|"rareToast"|"trainers"|"stables"|"tameButton"|"huntEndsAtTame"|"familySpecNames"|"metric"
+---@alias AddonBeastMapSetting "pins"|"mapButton"|"usefulOnly"|"gaps"|"aboveLevel"|"untilTame"|"levelToast"|"levelChat"|"tooltip"|"spellTooltip"|"rareToast"|"trainers"|"stables"|"tameButton"|"huntEndsAtTame"|"familySpecNames"|"metric"|"travel"
 
 -- How far a refining option sits in from the one it refines, and how wide it is then (AceConfig's
 -- widths, in units of its column).
@@ -119,5 +119,6 @@ function M:GetOptions()
         Addon:RefreshWindow("abilities")
     end
     args.metric = metric
+    args.travel = Toggle("travel", L.BEASTMAP_OPTION_TRAVEL, L.BEASTMAP_OPTION_TRAVEL_DESC, 9.1)
     return { args = args }
 end

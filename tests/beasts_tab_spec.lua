@@ -325,6 +325,41 @@ describe("the Beasts tab", function()
         assert.is_truthy(near:match("^%d+%.%d km$"), near)
     end)
 
+    it("has a Travel column with the page's travel switch: the route addon's time to the five nearest", function()
+        local client = hunter(10)
+        local asked = 0
+        LibStub("LibGoThere-1.0"):RegisterProvider({
+            id = "test",
+            order = 1,
+            Usable = function()
+                return true
+            end,
+            Navigate = function()
+                return true
+            end,
+            TravelTime = function()
+                asked = asked + 1
+                return 125
+            end,
+        })
+        local panel = tab(client)
+        assert.has_error(function()
+            head(panel, "travel")
+        end, "no head travel")
+        assert.are.equal(0, asked, "nothing asked without the switch")
+        client.Addon:GetModule("BeastMap"):GetOptions().args.travel.set(nil, true)
+        -- A new window, as after /reload: the column comes with it.
+        client.Addon.window = nil
+        _G.HuntswornWindow = nil
+        panel = tab(client)
+        click(head(panel, "distance"))
+        local times = column(panel, "travel")
+        assert.are.same({ "~2 min", "~2 min", "~2 min", "" }, { times[1], times[2], times[3], times[5] })
+        assert.are.equal(4, asked, "Elwynn's four beasts; Tirisfal and the instance cannot be placed")
+        click(head(panel, "travel"))
+        assert.are.equal("", column(panel, "travel")[6], "the ones without a time last")
+    end)
+
     it("sorts by straight-line distance with a click on Distance's head, and back by Level's", function()
         local client = hunter(10)
         local panel = tab(client)

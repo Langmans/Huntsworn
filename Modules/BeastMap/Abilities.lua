@@ -40,15 +40,17 @@ local COLUMNS = {
     next = "next",
     teacher = "teacher",
     distance = "distance",
+    travel = "travel",
 }
 
 -- The ranks named in an ability row's tooltip, refilled for each.
 ---@type string[]
 local rankNames = {}
--- Per ability its next rank to learn and that rank's nearest teacher (false for none), and the
--- yards to it; refilled for each look of the grid.
----@type table<number, number|false>, table<number, number|false>, table<number, number>
-local nextOf, bestOf, yardsOf = {}, {}, {}
+-- Per ability its next rank to learn and that rank's nearest teacher (false for none), the yards to
+-- it, and for the nearest few the travel time (BeastMap.lua's FillTravel); refilled for each look of
+-- the grid.
+---@type table<number, number|false>, table<number, number|false>, table<number, number>, table<number, number>
+local nextOf, bestOf, yardsOf, travelOf = {}, {}, {}, {}
 
 -- Per ability (its rank 1's spell ID), its rank spells in rank order; built the first time.
 ---@type table<number, number[]>?
@@ -169,7 +171,15 @@ local function NextRank(ability)
     return gap
 end
 
----Fills, for the grid, each ability's next rank, its nearest teacher and the yards to it.
+---An ability's line's beast: its next rank's nearest teacher; false without one.
+---@param ability number
+---@return number|false
+local function BestOf(ability)
+    return bestOf[ability]
+end
+
+---Fills, for the grid, each ability's next rank, its nearest teacher, the yards to it, and the
+---travel time to the nearest few.
 ---@param abilities number[]
 local function FillNext(abilities)
     wipe(nextOf)
@@ -182,6 +192,7 @@ local function FillNext(abilities)
         nextOf[ability], bestOf[ability] = spellID or false, best
         yardsOf[ability] = best and M.YardsTo(best) or math.huge
     end
+    M.FillTravel(abilities, yardsOf, BestOf, travelOf)
 end
 
 ---The tooltip over an ability's row in the Families tab: the highest rank known, and the ranks to
@@ -400,6 +411,21 @@ local function Schema(skin)
                 return M.YardsText(yardsOf[ability] or math.huge)
             end,
         },
+        {
+            key = COLUMNS.travel,
+            label = L.BEASTMAP_COLUMN_TRAVEL,
+            type = T.number,
+            align = DG.aligns.right,
+            -- Seconds, for the nearest few only; the rest have none and sort last.
+            ---@param ability LibDataGridRow
+            value = function(ability)
+                return travelOf[ability]
+            end,
+            ---@param ability LibDataGridRow
+            text = function(ability)
+                return M.TravelText(travelOf[ability])
+            end,
+        },
     })
 end
 
@@ -542,6 +568,9 @@ local function CreateBrowse(panel, skin)
     panel.grid:AddFixedWidthColumn(COLUMNS.next, 60)
     panel.grid:AddFillColumn(COLUMNS.teacher)
     panel.grid:AddFixedWidthColumn(COLUMNS.distance, 70)
+    -- Only with the page's travel switch; LibDataGrid cannot add or hide a column later, so a change
+    -- shows after /reload.
+    if M:Settings().travel then panel.grid:AddFixedWidthColumn(COLUMNS.travel, 56) end
     for _, event in pairs(DG.events) do
         panel.view:RegisterCallback(event, OnGridChanged, panel)
     end

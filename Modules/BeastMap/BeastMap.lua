@@ -44,6 +44,7 @@ M.defaults = {
         huntEndsAtTame = true,
         familySpecNames = false,
         metric = false,
+        travel = false,
         beasts = {
             search = "",
             ability = "all",
@@ -715,6 +716,49 @@ function M.TravelTimeTo(npc)
     if not GoThere:HasTravelTimes() then return nil end
     local seconds = TravelSeconds(npc)
     if seconds ~= math.huge then return seconds end
+end
+
+-- The lines a list asks travel times for, nearest in a straight line first, and their yards while
+-- sorting; refilled per list.
+---@type number[], table<number, number>
+local nearestFew, sortYards = {}, {}
+
+---@param a number
+---@param b number
+---@return boolean
+local function NearerLine(a, b)
+    return sortYards[a] < sortYards[b]
+end
+
+---Fills `into` with the route addon's travel time to the TRAVEL_FEW of `rows` nearest in a straight
+---line (their yards in `yardsOf`), as a grid's Travel column shows it: a route addon is too slow to
+---ask for every line. Nothing without a route addon or the page's travel switch.
+---@param rows number[] the lines' keys
+---@param yardsOf table<number, number> each key's yards
+---@param NpcOf fun(key: number): number|false the beast a line is about
+---@param into table<number, number> wiped first
+function M.FillTravel(rows, yardsOf, NpcOf, into)
+    wipe(into)
+    if not M:Settings().travel or not GoThere:HasTravelTimes() then return end
+    wipe(nearestFew)
+    for _, key in ipairs(rows) do
+        if yardsOf[key] and yardsOf[key] ~= math.huge then nearestFew[#nearestFew + 1] = key end
+    end
+    sortYards = yardsOf
+    table.sort(nearestFew, NearerLine)
+    for index = 1, math.min(TRAVEL_FEW, #nearestFew) do
+        local key = nearestFew[index]
+        local npc = NpcOf(key)
+        into[key] = npc and M.TravelTimeTo(npc) or nil
+    end
+end
+
+---A travel time as the window shows it: "~3 min", at least a minute; empty without one.
+---@param seconds number?
+---@return string
+function M.TravelText(seconds)
+    if not seconds then return "" end
+    return L.BEASTMAP_TRAVEL:format(math.max(1, math.floor(seconds / 60 + 0.5)))
 end
 
 ---Whether beast `npc` is the better one to name than `pick`: an ordinary one before a rare, then

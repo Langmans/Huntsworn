@@ -249,6 +249,11 @@ L.BEASTS_KILOYARDS = "%.1fk yd"
 -- The same with the page's metric switch on. %d: metres; %.1f: kilometres, such as 9.7.
 L.BEASTS_METRES = "%d m"
 L.BEASTS_KILOMETRES = "%.1f km"
+-- The page: a Travel column in the Beasts and Abilities tabs, a route addon's travel time to the five nearest.
+L.BEASTMAP_OPTION_TRAVEL = "Show travel times"
+L.BEASTMAP_OPTION_TRAVEL_DESC = "A Travel column in the Beasts and Abilities tabs with the time your route addon (such as Shortest Path) gives to the five nearest in a straight line; asking it for every line would take too long. Needs a route addon. The column comes or goes after /reload."
+-- The Travel column's head in those tabs, which filter text uses as its name too.
+L.BEASTMAP_COLUMN_TRAVEL = "Travel"
 -- The page: show the window's distances in metres instead of yards.
 L.BEASTMAP_OPTION_METRIC = "Distances in metres"
 L.BEASTMAP_OPTION_METRIC_DESC = "The Beasts and Abilities tabs show distances in metres and kilometres instead of yards; filter text such as [Distance] < 500 then counts in metres too."
