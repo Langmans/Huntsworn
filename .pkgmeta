@@ -70,7 +70,7 @@ externals:
   # The route library, Huntsworn's own (github.com/Langmans/LibGoThere-1.0); pinned to a commit.
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git
-    commit: 510d0318645d1a2ce01d159c761d3b5da9567d53
+    commit: 063cbf3403822ad65b02641b34fab0ce2ea3920d
   # The Beasts tab's filter box, Builder and grid, Huntsworn's own
   # (github.com/Langmans/LibDataGrid-1.0, MIT); pinned to a commit.
   Libs/LibDataGrid-1.0:
