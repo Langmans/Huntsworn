@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 490" width="880" height="490" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
+  <title>Huntsworn's nine modules, each switched on or off on its own: Autocast Check, Care Button, Ability Learned, Feed Emotes, Feeding, Ammo, Data Broker, Pet Journal and Beast Map, and which clients run them</title>
+  <defs>
+    <style>
+      .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .card { fill: #23262f; stroke: #3a3e4a; stroke-width: 1; }
+      .name { fill: #ffd100; font-size: 14px; }
+      .desc { fill: #c8c8d0; font-size: 11px; }
+      .all { fill: #2d4a2d; }
+      .allText { fill: #9fe09f; font-size: 10px; }
+      .some { fill: #4a3d22; }
+      .someText { fill: #e0c080; font-size: 10px; }
+      .toggleOn { fill: #3a8a3a; }
+      .toggleOff { fill: #4a4a4a; }
+      .knob { fill: #ffffff; }
+      .mini { fill: #ffffff; font-size: 11px; }
+      .miniDim { fill: #8a8fa3; font-size: 11px; }
+      .chat { fill: #ff8040; font-size: 11px; }
+      .label { fill: #8a8fa3; font-size: 11px; }
+    </style>
+  </defs>
+  <rect width="880" height="490" rx="12" fill="#1b1d26"/>
+
+  <text class="col" x="20" y="36">One addon, nine modules: each one on or off on its own</text>
+
+  <!-- Row 1 -->
+  <g transform="translate(20,56)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Autocast Check</text>
+    <rect class="all" x="200" y="11" width="58" height="17" rx="8"/><text class="allText" x="229" y="23" text-anchor="middle">all clients</text>
+    <text class="desc" x="14" y="44">Growl or Cower on autocast, as fits:</text>
+    <text class="desc" x="14" y="59">in a group, solo or kiting. A toast when not.</text>
+    <rect class="toggleOff" x="14" y="76" width="30" height="16" rx="8"/><circle class="knob" cx="22" cy="84" r="6"/><text class="mini" x="52" y="88">Growl</text>
+    <rect class="toggleOn" x="110" y="76" width="30" height="16" rx="8"/><circle class="knob" cx="132" cy="84" r="6"/><text class="mini" x="148" y="88">Cower</text>
+    <text class="miniDim" x="14" y="112">In a dungeon: the tank holds the mobs</text>
+  </g>
+
+  <g transform="translate(305,56)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Care Button</text>
+    <rect class="all" x="200" y="11" width="58" height="17" rx="8"/><text class="allText" x="229" y="23" text-anchor="middle">all clients</text>
+    <text class="desc" x="14" y="44">One key: Mend, Revive or Call Pet. It</text>
+    <text class="desc" x="14" y="59">remembers that your pet died.</text>
+    <rect x="14" y="74" width="22" height="22" fill="#3a9a3a" stroke="#000000"/><text class="mini" x="42" y="89">Mend</text>
+    <rect x="92" y="74" width="22" height="22" fill="#c03030" stroke="#000000"/><text class="mini" x="120" y="89">Revive</text>
+    <rect x="178" y="74" width="22" height="22" fill="#d8b030" stroke="#000000"/><text class="mini" x="206" y="89">Call</text>
+    <text class="miniDim" x="14" y="112">Toasts: died, no pet, Passive, low health</text>
+  </g>
+
+  <g transform="translate(590,56)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Ability Learned</text>
+    <rect class="some" x="166" y="11" width="92" height="17" rx="8"/><text class="someText" x="212" y="23" text-anchor="middle">Forever, Era, BC</text>
+    <text class="desc" x="14" y="44">A toast when a tamed beast teaches you</text>
+    <text class="desc" x="14" y="59">a pet ability, and on training points.</text>
+    <rect x="14" y="72" width="26" height="26" fill="#7a5a2a" stroke="#000000"/>
+    <text class="mini" x="48" y="84">Claw (Rank 2)</text>
+    <text class="miniDim" x="48" y="98">from Nightstalker</text>
+    <text class="miniDim" x="14" y="116">Fluffy reached level 16: +5 TP</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(20,192)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Feed Emotes</text>
+    <rect class="some" x="166" y="11" width="92" height="17" rx="8"/><text class="someText" x="212" y="23" text-anchor="middle">Forever, Era, BC</text>
+    <text class="desc" x="14" y="44">A random /emote each time you feed</text>
+    <text class="desc" x="14" y="59">your pet. Off until you switch it on.</text>
+    <text class="chat" x="14" y="84">Aldric feeds Fluffy some Mystery</text>
+    <text class="chat" x="14" y="99">Meat. Tastes like well-aged gnome.</text>
+  </g>
+
+  <g transform="translate(305,192)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Feeding</text>
+    <rect class="some" x="166" y="11" width="92" height="17" rx="8"/><text class="someText" x="212" y="23" text-anchor="middle">Forever, Era, BC</text>
+    <text class="desc" x="14" y="44">A button by your pet's portrait while it</text>
+    <text class="desc" x="14" y="59">is not happy: the next food, best first.</text>
+    <rect x="14" y="72" width="40" height="40" fill="#3a3f4a" stroke="#000000"/>
+    <rect x="58" y="80" width="24" height="24" fill="#8a4a2a" stroke="#ffd100"/>
+    <text class="mini" x="92" y="90">Click: Tough Jerky</text>
+    <text class="miniDim" x="92" y="105">then Haunch of Meat</text>
+  </g>
+
+  <g transform="translate(590,192)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Ammo</text>
+    <rect class="some" x="166" y="11" width="92" height="17" rx="8"/><text class="someText" x="212" y="23" text-anchor="middle">Forever, Era, BC</text>
+    <text class="desc" x="14" y="44">Your ammo count in data broker bars,</text>
+    <text class="desc" x="14" y="59">a toast when it runs low.</text>
+    <text class="mini" x="14" y="88">Huntsworn Ammo: <tspan fill="#ff9933">487</tspan></text>
+    <text class="miniDim" x="14" y="108">~17 min of Auto Shot; the nearest vendor</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g transform="translate(20,328)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Data Broker</text>
+    <rect class="all" x="200" y="11" width="58" height="17" rx="8"/><text class="allText" x="229" y="23" text-anchor="middle">all clients</text>
+    <text class="desc" x="14" y="44">Your pet in Titan Panel, ElvUI's datatexts</text>
+    <text class="desc" x="14" y="59">and the like, and a minimap button.</text>
+    <rect x="14" y="74" width="242" height="22" fill="#111111" stroke="#3a3e4a"/>
+    <text class="mini" x="22" y="89">Fluffy: <tspan fill="#40ff40">Happy</tspan>, 43 TP</text>
+    <text class="miniDim" x="14" y="114">Click: Huntsworn's window</text>
+  </g>
+
+  <g transform="translate(305,328)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Pet Journal</text>
+    <rect class="all" x="200" y="11" width="58" height="17" rx="8"/><text class="allText" x="229" y="23" text-anchor="middle">all clients</text>
+    <text class="desc" x="14" y="44">A page per pet you had out: where you</text>
+    <text class="desc" x="14" y="59">tamed it, level, loyalty, what it eats.</text>
+    <text class="mini" x="14" y="86">Fluffy, Cat, level 22</text>
+    <text class="miniDim" x="14" y="102">Tamed in Duskwood · Eats: Meat, Fish</text>
+    <text class="miniDim" x="14" y="117">Pets, Stable, Abilities, Beasts, Families</text>
+  </g>
+
+  <g transform="translate(590,328)">
+    <rect class="card" width="270" height="124" rx="6"/>
+    <text class="name" x="14" y="24">Beast Map</text>
+    <rect class="some" x="166" y="11" width="92" height="17" rx="8"/><text class="someText" x="212" y="23" text-anchor="middle">Forever, Era, BC</text>
+    <text class="desc" x="14" y="44">With HandyNotes: a pin for every beast</text>
+    <text class="desc" x="14" y="59">that can teach you an ability rank.</text>
+    <circle cx="26" cy="88" r="10" fill="#3d2a14" stroke="#000000"/><rect x="20" y="82" width="12" height="12" fill="#c08040"/>
+    <text class="mini" x="44" y="86">Bite (Rank 3) · level 24</text>
+    <text class="miniDim" x="44" y="101">Click: go there</text>
+  </g>
+
+  <text class="label" x="20" y="474">Mists of Pandaria Classic, retail and other clients run the four modules marked "all clients".</text>
+</svg>

@@ -14,6 +14,8 @@ off on its own, in the game's settings window under **AddOns → Huntsworn**.
 Huntsworn is being put together from separate addons by the same author; the
 modules move in one at a time.
 
+![The nine modules, each a card with what it does and a small example: Autocast Check, Care Button, Ability Learned, Feed Emotes, Feeding, Ammo, Data Broker, Pet Journal and Beast Map; four of them run on every client, the rest on WoW: Forever, Classic Era and Burning Crusade Classic.](docs/images/modules.svg)
+
 ## Clients
 
 | Client | What runs |
