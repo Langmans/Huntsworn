@@ -121,6 +121,11 @@ A toast is about to show, or to wait for the one that is up.
 | `module` | string? | the part of the toast's key before the colon |
 | `toast` | table | Huntsworn's own toast: `key`, `type` (`"<Module>:<kind>"`), `source`, `title`, `text`, `hint`, `icon`, `accent`, `sound`, `portrait`, `screenshot`. Change it and the toast shows the change. |
 
+To draw toasts in a look of your own, register a skin with
+[LibCheers](https://github.com/Langmans/LibCheers-1.0/blob/main/docs/02-skins.md)
+(`Huntsworn:RegisterToastSkin(id, skin)` passes it on): the player then finds it on
+Huntsworn's page.
+
 ### `HUNTSWORN_PRINT`
 
 Huntsworn printed a line in chat.

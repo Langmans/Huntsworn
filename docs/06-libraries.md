@@ -40,9 +40,8 @@ every button made with any of them.
 
 LibCheers-1.0 is Huntsworn's own toast library
 ([github.com/Langmans/LibCheers-1.0](https://github.com/Langmans/LibCheers-1.0), MIT):
-the queue, the clock and the looks of every toast
-([05-toast-skins.md](05-toast-skins.md)). An external pinned to a commit, like
-LibGoThere.
+the queue, the clock and the looks of every toast. An external pinned to a
+commit, like LibGoThere.
 
 LibGoThere-1.0 is Huntsworn's own route library, in a repository of its own
 ([github.com/Langmans/LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0)),

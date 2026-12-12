@@ -17,7 +17,7 @@ Addon.L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 -- The names the game and other addons see, all made from the folder's name: frames, macros and
 -- other addons' registries start with NAME, the slash command is NAME in lower case (and
 -- SLASH_ALIAS), messages start with NAME in upper case. What cannot be made from it is the
--- folder, the .tocs and Bindings.xml (docs\10-renaming.md).
+-- folder, the .tocs and Bindings.xml (docs\05-renaming.md).
 Addon.NAME = addonName
 Addon.SLASH_ALIAS = "hs"
 

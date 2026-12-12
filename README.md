@@ -354,8 +354,8 @@ How Huntsworn is built, how to add to it, and how other addons can hook into it:
    `Huntsworn:Listen`, a flowchart of who sends what, an example addon
    and [their types](https://github.com/Langmans/Huntsworn/blob/main/docs/AddonMessages.lua)
    for a language server.
-5. [Toast skins](https://github.com/Langmans/Huntsworn/blob/main/docs/05-toast-skins.md):
-   drawing Huntsworn's toast in your own look.
+5. [Renaming](https://github.com/Langmans/Huntsworn/blob/main/docs/05-renaming.md):
+   what follows the folder's name, and what to change by hand.
 6. [Libraries](https://github.com/Langmans/Huntsworn/blob/main/docs/06-libraries.md):
    Ace3, LibSink, LibCheers, LibGoThere and the rest, pinned through `.pkgmeta`.
 7. [Development](https://github.com/Langmans/Huntsworn/blob/main/docs/07-development.md):
@@ -364,8 +364,6 @@ How Huntsworn is built, how to add to it, and how other addons can hook into it:
    the workflows, the packager, and playing the repository's copy.
 9. [Button skins](https://github.com/Langmans/Huntsworn/blob/main/docs/09-button-skins.md):
    Huntsworn's buttons and lists in your own look; Masque, ElvUI, EllesmereUI.
-10. [Renaming](https://github.com/Langmans/Huntsworn/blob/main/docs/10-renaming.md):
-   what follows the folder's name, and what to change by hand.
 
 ## License
 

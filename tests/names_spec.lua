@@ -1,5 +1,5 @@
 -- Every name the game and other addons see is made from the addon's folder name, so a rename is the
--- folder, the .tocs and Bindings.xml (docs\10-renaming.md). Loaded here as "Tester" to prove it.
+-- folder, the .tocs and Bindings.xml (docs\05-renaming.md). Loaded here as "Tester" to prove it.
 
 local sh = require("tests.sh")
 

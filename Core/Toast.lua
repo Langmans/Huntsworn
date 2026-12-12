@@ -1,8 +1,8 @@
 local _, ns = ...
 
 -- The toast every module shows, through LibCheers-1.0: it queues, times and draws them, in the look
--- the player picks (docs\05-toast-skins.md). Huntsworn adds its saved settings, HUNTSWORN_TOAST and
--- the kinds of toast its modules have.
+-- the player picks. Huntsworn adds its saved settings, HUNTSWORN_TOAST and the kinds of toast its
+-- modules have.
 
 ---@type Addon
 local Addon = ns

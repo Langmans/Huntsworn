@@ -15,20 +15,15 @@
 - **What the game has** (`Core\Features.lua`): `Huntsworn.features` (happiness,
   ammo, beast training, beast data). A module that needs one names it in
   `requires`; without it, it stays off and off the settings page.
-- **Toast** (`Core\Toast.lua`): `Huntsworn:ShowToast(info)` with a key, kind,
-  source, title, text, hint, icon, accent colour and sound
-  (`AddonToastInfo`). One toast per key is up or waiting; toasts for
-  different keys show one after the other. Keys are `"<Module>:<what>"`:
+- **Toast** (`Core\Toast.lua`): `Huntsworn:ShowToast(info)` shows a toast
+  through [LibCheers](https://github.com/Langmans/LibCheers-1.0), whose docs list
+  the fields and how it runs. Keys are `"<Module>:<what>"`:
   `Huntsworn:DropToast(key)` takes one away when it is solved,
   `Huntsworn:DropToasts("<Module>:")` all of a module's when it is switched off.
   A module lists its kinds of toast in `toastTypes` (`{ problem = L.X }`) and
   sets `type = "<Module>:problem"` on each toast, so the player can give that
   kind a look of its own; `toastSkins` (`{ problem = "splash" }`) gives a kind
-  the look it starts on. Duration, size, position and looks are core
-  settings. A toast can also bring `portrait` (a unit such as `"pet"`, drawn
-  as a round badge on the icon while the unit exists) and `screenshot = true`
-  (one screenshot once it has faded in). How it is drawn:
-  [05-toast-skins.md](05-toast-skins.md).
+  the look it starts on. Duration, size, position and looks are core settings.
 - **Buttons**: `Huntsworn:StyleButton` and `Huntsworn:StyleButtonHolder` give a
   button or a list the chosen skin's look; see
   [09-button-skins.md](09-button-skins.md).

@@ -1,7 +1,7 @@
 # Button skins
 
 Huntsworn's buttons (Feeding's feed button) and what holds buttons (its food
-list) take their look from a skin, registered like a toast skin
+list) take their look from a skin, registered by id
 (`Core\Buttons.lua`). Huntsworn brings its own, `huntsworn`; the integrations add
 EllesmereUI's, ElvUI's and Masque's when those are loaded. On Huntsworn's page,
 "Buttons" has a choice for each: a skin, or Automatic, which takes the
