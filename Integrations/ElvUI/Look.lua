@@ -1,9 +1,9 @@
 local _, ns = ...
 
--- Huntsworn's toasts, buttons and lists in ElvUI's look, through the methods ElvUI's Toolkit gives
+-- Huntsworn's buttons, lists and window in ElvUI's look, through the methods ElvUI's Toolkit gives
 -- every frame: SetTemplate for the backdrop and border, StyleButton for hover and press,
--- FontTemplate for text, SetTexCoords for its icon crop; its value colour as the toast's accent.
--- The window's close button, push buttons and text boxes go through ElvUI's Skins module.
+-- FontTemplate for text, SetTexCoords for its icon crop; its value colour as the accent. The toast
+-- in its look is LibCheers'. The window's close button, push buttons and text boxes go through ElvUI's Skins module.
 -- Only when ElvUI is loaded; it is in Huntsworn's OptionalDeps, so its Toolkit has run.
 
 if type(ElvUI) ~= "table" then return end
@@ -12,14 +12,11 @@ if type(ElvUI) ~= "table" then return end
 local Addon = ns
 local E = (ElvUI --[[@as ElvUIEngine[] ]])[1]
 
--- ElvUI draws the panel with its backdrop (SetTemplate); the card's own panel stays clear.
-local CLEAR = { 0, 0, 0, 0 }
-
----ElvUI's value colour (its "value color" setting), for a toast that brings no accent.
+---ElvUI's value colour (its "value color" setting), else the toasts' accent.
 ---@return number[]
 local function Accent()
     local color = E.media and E.media.rgbvaluecolor
-    return color and { color[1], color[2], color[3] } or Addon.TOAST_ACCENT
+    return color and { color[1], color[2], color[3] } or Addon.toasts.accent
 end
 
 ---Whether ElvUI crops icons: its Crop Icons setting (0 none, 1 or 2 more), on by default.
@@ -121,18 +118,6 @@ local function Field(frame)
     (frame --[[@as ElvUIFrame]]):SetTemplate("Default")
 end
 
----The look of a toast, for a frame of this name: ElvUI's transparent backdrop is its panel.
----@param frameName string
----@return AddonSkinStyle
-local function ToastStyle(frameName)
-    return { frameName = frameName, panel = CLEAR, Border = StyleHolder, accent = Accent, Font = Font }
-end
-
-Addon:RegisterToastSkin("elvui", Addon:NewCardSkin("ElvUI", ToastStyle(Addon.Global("ToastElvUI"))))
-Addon:RegisterToastSkin(
-    "elvuisplash",
-    Addon:NewSplashSkin("ElvUI (splash)", ToastStyle(Addon.Global("ToastElvUISplash")))
-)
 Addon:RegisterButtonSkin("elvui", { name = "ElvUI", priority = 20, Style = StyleButton })
 Addon:RegisterButtonHolderSkin("elvui", {
     name = "ElvUI",

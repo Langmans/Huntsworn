@@ -89,7 +89,6 @@ end
 ---@field noTextureAPI boolean? C_Spell without GetSpellTexture
 ---@field noPetBarAPI boolean? no GetPetActionInfo
 ---@field noCurveAPI boolean? no C_CurveUtil and UnitHealthPercent
----@field oldRaidWarning boolean? RaidNotice_AddMessage instead of Forever's RaidWarningFrame:AddMessage
 ---@field noSpellBookAPI boolean? no C_SpellBook
 ---@field noPetSpellCount boolean? C_SpellBook without HasPetSpells
 ---@field noMacroConsts boolean? no Constants.MacroConsts (the addon's own limits apply)
@@ -98,8 +97,6 @@ end
 ---@field eltruism table? Eltruism loaded too, with these shadow settings ({ enable, length })
 ---@field masque boolean? Masque loaded before Addon
 ---@field messageQueue boolean? MessageQueue loaded before Addon
----@field lsToasts "classic"|"retail"|nil LS: Toasts loaded before Addon, as ls_Toasts_Classic or ls_Toasts
----@field lsToastColors boolean? LS: Toasts colours borders by the toast (its Colors settings); true by default
 ---@field handyNotes boolean? HandyNotes loaded before Addon
 ---@field noPet boolean? no pet unit at the start
 ---@field petLate boolean? the pet out sends no UNIT_PET at login: the test sends it, as the client does some seconds later
@@ -1636,24 +1633,6 @@ function NewClient(opts)
     ClassTrainerFrame = newRegion()
     ClassTrainerFrame.shown = false
     PetFrame = newRegion()
-    -- The raid warning: client.raidWarnings records each message as { text, color }. Forever's
-    -- frame takes it through its AddMessage; opts.oldRaidWarning: the older global instead.
-    client.raidWarnings = {}
-    RaidWarningFrame = newRegion()
-    local function warn(text, color)
-        client.raidWarnings[#client.raidWarnings + 1] = { text = text, color = { color.r, color.g, color.b } }
-    end
-    RaidNotice_AddMessage = nil
-    if opts.oldRaidWarning then
-        function RaidNotice_AddMessage(frame, text, color)
-            assert(frame == RaidWarningFrame)
-            warn(text, color)
-        end
-    else
-        function RaidWarningFrame:AddMessage(text, color)
-            warn(text, color)
-        end
-    end
     -- The world map; its canvas container is what Blizzard anchors the map's corner buttons to,
     -- its canvas (1000 by 667) what zooms with the map. client:showWorldMap shows a map, which
     -- runs OnMapChanged as the client does.
@@ -1836,45 +1815,6 @@ function NewClient(opts)
                 client.enqueued[#client.enqueued + 1] = fn
             end,
         }
-    end
-
-    -- LS: Toasts, when opts.lsToasts says it is loaded: its global { E, C, L } under the addon's
-    -- name (ls_Toasts_Classic on the classic clients, ls_Toasts on retail). client.lsToasts
-    -- records each toast spawned: what was set on it, the anchor and do-not-disturb flag.
-    ls_Toasts, ls_Toasts_Classic = nil, nil
-    client.lsToasts = {}
-    if opts.lsToasts then
-        local function part(toast, name)
-            return {
-                SetText = function(_, text)
-                    toast[name] = text
-                end,
-                SetTexture = function(_, texture)
-                    toast[name] = texture
-                end,
-                SetVertexColor = function(_, r, g, b)
-                    toast[name] = { r, g, b }
-                end,
-                Show = function()
-                    toast[name .. "Shown"] = true
-                end,
-            }
-        end
-        local lsE = {
-            GetToast = function(_, event, dataType, dataValue)
-                local toast = { _data = {}, asked = { event, dataType, dataValue } }
-                toast.Title, toast.Text, toast.Icon = part(toast, "title"), part(toast, "text"), part(toast, "icon")
-                toast.Border, toast.IconBorder = part(toast, "border"), part(toast, "iconBorder")
-                function toast:Spawn(anchor, dnd)
-                    self.anchor, self.dnd = anchor, dnd
-                    client.lsToasts[#client.lsToasts + 1] = self
-                end
-                return toast, true, false
-            end,
-        }
-        local colors = opts.lsToastColors ~= false
-        local lsC = { db = { profile = { colors = { border = colors, icon_border = colors } } } }
-        _G[opts.lsToasts == "retail" and "ls_Toasts" or "ls_Toasts_Classic"] = { lsE, lsC, {} }
     end
 
     -- HandyNotes, when opts.handyNotes says it is loaded: its plugin registry and coordinate
@@ -2499,9 +2439,14 @@ function NewClient(opts)
         return self:advance(0.2)
     end
 
-    ---The toast frame, once a toast has shown.
+    -- LibCheers' engine: the skin drawing the toast that is up, and the frame that drives the clock.
+    local toastEngine = LibStub("LibCheers-1.0").engine
+
+    ---The frame of the toast that is up; when none is, the last one this returned.
     function client:toast()
-        return self.Addon:ToastFrame()
+        local skin = toastEngine.skin
+        if skin then self.lastToast = skin.frame end
+        return self.lastToast
     end
 
     ---The title of the toast that is up, or nil.
@@ -2514,7 +2459,8 @@ function NewClient(opts)
     ---hidden frame gets no more updates.
     function client:animate(seconds, step)
         step = step or 0.05
-        local driver, elapsed = self.Addon:ToastDriver(), 0
+        self:toast() -- noted before it goes
+        local driver, elapsed = toastEngine.driver, 0
         while driver and elapsed < seconds - 1e-9 and driver.shown do
             driver.scripts.OnUpdate(driver, step)
             elapsed = elapsed + step

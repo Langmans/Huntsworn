@@ -7,7 +7,7 @@ Every name the game and other addons see is made from the addon's folder name,
 - the slash command (`/<name>` in lower case, plus `SLASH_ALIAS`);
 - the messages (`Huntsworn.messages`, `<NAME>_TOAST` and so on);
 - the locale, the binding header, Masque's group, the data broker objects,
-  LibGoThere's owner, LibSink's sink and LS: Toasts' key.
+  LibGoThere's owner, LibCheers' toaster and LibSink's sink.
 
 `tests\names_spec.lua` loads the addon as "Tester" and checks that all of these
 follow.

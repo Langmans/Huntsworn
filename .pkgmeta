@@ -67,6 +67,10 @@ externals:
     url: https://github.com/Myrroddin/libaboutpanel-2.0.git
     commit: 38ec916c1b035a327d2856fa81d4a09fb99e89bc
     path: LibAboutPanel-2.0
+  # The toasts, Huntsworn's own (github.com/Langmans/LibCheers-1.0, MIT); pinned to a commit.
+  Libs/LibCheers-1.0:
+    url: https://github.com/Langmans/LibCheers-1.0.git
+    commit: 91285eaaa751fddbac6c45e97e8b325769e628eb
   # The route library, Huntsworn's own (github.com/Langmans/LibGoThere-1.0); pinned to a commit.
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git

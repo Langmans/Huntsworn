@@ -49,6 +49,8 @@
 - A look that shows toasts as the game's raid warning, and one that sends
   them through LibSink: Blizzard's floating text, chat, raid warning, MikSBT
   and the other outputs LibSink knows.
+- The toasts come from LibCheers-1.0, a library of its own: a look registered
+  there shows in every addon that uses it.
 
 ### Modules
 

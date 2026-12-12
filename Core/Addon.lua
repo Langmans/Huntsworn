@@ -112,9 +112,9 @@ function Addon:OnInitialize()
     self.db = LibStub("AceDB-3.0"):New(Addon.Global("DB"), {
         profile = {
             modules = switches,
-            -- The toast every module shows (Core\Toast\): the skin for every toast, a skin per
+            -- The toast every module shows (Core\Toast.lua): the skin for every toast, a skin per
             -- kind of toast where chosen or where its module gives one; pos is set once it is
-            -- dragged. sink: LibSink's output choice (Integrations\LibSink\).
+            -- dragged. sink: LibSink's output choice.
             toast = { duration = 6, scale = 1, skin = "card", skins = kindSkins, sink = {} },
             -- The look of Huntsworn's buttons and their holders (Core\Buttons.lua): a skin id or "auto".
             buttons = { skin = "auto", holder = "auto", crop = true },

@@ -17,13 +17,12 @@ describe("the addon's names", function()
         assert.are.equal("TESTER_PET_GROWTH", addon.messages.petGrowth)
     end)
 
-    it("name the saved settings, the window, the toast frames and the secure buttons", function()
+    it("name the saved settings, the window, the toasts and the secure buttons", function()
         local client = tester()
         assert.is_table(_G.TesterDB)
         client.Addon:OpenWindow()
         assert.is_table(_G.TesterWindow)
-        client.Addon:ShowToast({ key = "a", title = "t" })
-        assert.is_table(_G.TesterToastCard)
+        assert.are.equal("Tester", client.Addon.toasts.name)
         for _, button in ipairs({ "TesterWindowButton", "TesterAutocastButton", "TesterTameButton" }) do
             assert.is_table(_G[button], button)
         end

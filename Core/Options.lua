@@ -77,8 +77,17 @@ end
 
 -- What a per-kind skin choice stores for "the same as every toast". It is kept as it is, not as
 -- no entry, so it can override the look a module gives that kind (AddonModule.toastSkins); being
--- no skin, ToastSkinFor passes it on to the choice for every toast.
+-- no skin, LibCheers passes it on to the choice for every toast.
 local SAME = "same"
+
+-- The looks LibCheers brings, in the client's language: its string in Addon.L by skin id. The rest
+-- keep the name they were registered with, the other addon's own.
+local SKIN_NAMES = {
+    card = "TOAST_SKIN_CARD",
+    splash = "TOAST_SKIN_SPLASH",
+    raidwarning = "TOAST_SKIN_RAIDWARNING",
+    libsink = "TOAST_SKIN_LIBSINK",
+}
 
 ---The skin choices: a select for every toast, one per kind of toast the modules show (from order
 ---10), and the options of skins that have their own (GetOptions, from order 50, by skin id).
@@ -87,10 +96,11 @@ local SAME = "same"
 function Addon:AddSkinOptions(settings, args)
     ---@type table<string, string>
     local names = {}
-    for id, skin in pairs(self:ToastSkins()) do
-        names[id] = skin.name
+    local Cheers = LibStub("LibCheers-1.0") --[[@as LibCheers]]
+    for id, skin in pairs(Cheers:Skins()) do
+        names[id] = SKIN_NAMES[id] and L[SKIN_NAMES[id]] or skin.name
         if skin.GetOptions then
-            args[id] = skin:GetOptions()
+            args[id] = skin:GetOptions(self.toasts)
             args[id].order = 50
         end
     end
@@ -101,7 +111,7 @@ function Addon:AddSkinOptions(settings, args)
         order = 0.5,
         values = names,
         get = function()
-            return self:ToastSkinFor(nil)
+            return self.toasts:SkinFor()
         end,
         ---@param _ table AceConfig's info about the option
         ---@param value string
@@ -191,7 +201,7 @@ function Addon:GetToastOptions()
                 name = L.TOAST_RESET,
                 order = 3,
                 func = function()
-                    self:ResetToastPosition()
+                    self.toasts:ResetPosition()
                 end,
             },
             test = {

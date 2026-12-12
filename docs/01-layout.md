@@ -27,11 +27,8 @@ Core\Core.xml     the core, in this order:
   Tooltip.lua     lines in unit and spell tooltips, the same way on every client
   Combat.lua      what waits for combat to end
   Chat.lua        chat sent on the player's next key press or click
-  Toast\          the toast (Toast.xml):
-    Skins.lua     the skin register, its contract, which skin draws which kind
-    Frame.lua     what every skin's frame does alike; NewToastFrame, NewToastSkin
-    Engine.lua    queue, clock, sound, the card taking over from a failing skin
-    Skins\        the card, the splash and the raid warning
+  Toast.lua       the toast, through LibCheers-1.0: settings, HUNTSWORN_TOAST, the
+                  modules' kinds of toast
   Buttons.lua     button and holder skins: register, choice, Huntsworn's own
   Macro.lua       macros a module makes for the player
   Options.lua     the AceConfig options and the pages in the settings window
@@ -43,12 +40,9 @@ Data\<Client>\    generated, per client (Forever, Era); the pet ability ranks, t
   Ammo.lua        arrows and bullets, and the vendors that sell them
 Integrations\     what Huntsworn does with other addons, a folder per addon; each
                   file does nothing unless its addon is loaded (OptionalDeps)
-  EllesmereUI\Look.lua    the card, the splash, button and holder skins in
-                          EllesmereUI's look
-  ElvUI\Look.lua          the card, the splash, button and holder skins in
-                          ElvUI's look
+  EllesmereUI\Look.lua    button and holder skins in EllesmereUI's look
+  ElvUI\Look.lua          button and holder skins in ElvUI's look
   Masque\Button.lua       a button skin putting Huntsworn's buttons in Masque
-  LibSink\Toast.lua       a look that hands toasts to LibSink's outputs
   MessageQueue\Sink.lua   a LibSink output that says toasts in a chat channel
                           through MessageQueue (Forever sends say, yell and
                           channels only on the player's next input)

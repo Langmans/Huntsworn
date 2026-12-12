@@ -1,63 +1,38 @@
 # Toast skins
 
-The toast is an engine and a skin. The engine (`Core\Toast\Engine.lua`) keeps
-the queue, the clock (intro, stay, fade; the stay stands still while the mouse
-is over the toast), the sound and the settings. A skin draws: Huntsworn brings
-`card` and `splash` (`Core\Toast\Skins\`), and another addon can register its own,
-either to draw in its own style (an ElvUI look, say) or as an adapter that
-hands the toast to something else.
+[LibCheers-1.0](https://github.com/Langmans/LibCheers-1.0) queues, times and
+draws Huntsworn's toasts; it is embedded like Huntsworn's other libraries
+([06-libraries.md](06-libraries.md)). `Core\Toast.lua` adds what is Huntsworn's:
 
-A skin is a table with a localized `name` and four methods
-(`AddonToastSkin` in `annotations\Addon.lua`). The engine calls `Show` once,
-`Update` every frame until the fade is done, then `Hide`:
+- `Huntsworn.toasts`, its toaster, with the settings in `profile.toast`
+  (`AddonToastSettings`);
+- `Huntsworn:ShowToast(info)`, which sends `HUNTSWORN_TOAST` before the toast
+  shows or waits, `DropToast(key)` and `DropToasts(prefix)`;
+- the kinds of toast the modules have (`toastTypes`), each with a look of its
+  own when the player picks one on Huntsworn's page.
+
+The looks are the library's: the card, the splash, the raid warning, and those
+for ElvUI, EllesmereUI, LibSink and LS: Toasts, which are offered while that addon
+is loaded. Huntsworn starts on the card. A saved choice whose skin is gone gives
+the library's default.
+
+## A look of your own
+
+Register it with LibCheers, and every addon that uses the library offers it. Its
+[docs](https://github.com/Langmans/LibCheers-1.0/blob/main/docs/02-skins.md) say how
+a skin draws, hands a toast on, or restyles the card and the splash:
 
 ```lua
-local Huntsworn = LibStub("AceAddon-3.0"):GetAddon("Huntsworn", true)
-if Huntsworn then
-    -- A skin drawing in one frame (self.frame): Hide, IsMouseOver and Frame come with it.
-    local skin = Huntsworn:NewToastSkin("My look")
-    function skin:Show(info, settings)
-        -- info: key, type, source, title, text, hint, icon, accent, portrait; settings: scale, pos, ...
-        self.frame = self.frame or Huntsworn:NewToastFrame("MyAddonToast") -- drags and closes like Huntsworn's
-        -- fill in self.frame from info
-        Huntsworn:PlaceToast(self.frame, "TOP", 0, -150) -- or where the player dragged the toast
-        self.frame:Show()
-        -- For info.portrait: Huntsworn:AddToastPortrait(frame, icon, size) once when building,
-        -- then Huntsworn:ShowToastPortrait(frame, info.portrait, accent) here.
-    end
-    function skin:Update(intro, fade, left) -- each 0 to 1
-        self.frame:SetAlpha(intro * (1 - fade))
-    end
-    Huntsworn:RegisterToastSkin("mylook", skin)
+local Cheers = LibStub("LibCheers-1.0", true)
+if Cheers then
+    local skin = Cheers:NewFrameSkin("My look")
+    -- add skin:Show(info, settings, toaster) and skin:Update(intro, fade, left)
+    Cheers:RegisterSkin("mylook", skin)
 end
 ```
 
-An adapter that hands toasts to something else sets `instant = true` and
-needs only `name` and `Show`: the engine plays the sound and moves on to the
-next toast at once. A skin with settings of its own adds `GetOptions()`,
-returning an AceConfig group that appears in the toast box under its id.
-`Integrations\LibSink\Toast.lua` is such an adapter: it pours the toast as one
-line through LibSink, where the player picks the output (Blizzard's floating
-text by default, chat, raid warning, MikSBT, ...).
-
-To restyle the card or the splash rather than draw anew,
-`Huntsworn:NewCardSkin(name, style)` and `Huntsworn:NewSplashSkin(name, style)` take
-a `AddonSkinStyle`: the frame's name, a panel colour, an edge colour or a
-`Border(frame)` function, an `accent()` function and a `Font(text, size)`
-function. `Integrations\EllesmereUI\Look.lua` does exactly that with
-EllesmereUI's font, border, panel and theme colour, registering "EllesmereUI"
-and "EllesmereUI (splash)" only when EllesmereUI is loaded;
-`Integrations\ElvUI\Look.lua` the same for ElvUI, its backdrop as the panel.
-
-The player then picks "My look" on Huntsworn's page. A saved choice whose skin
-is gone (its addon disabled) falls back to the card.
-
-The contract is enforced in the game, not only in the editor types:
-`RegisterToastSkin` raises an error naming what is missing (an id, a `name`
-string, or one of the four methods) and does not register the skin. When a
-registered skin errors while it draws, the error goes to the error handler
-(BugSack shows it) and the card takes over that toast, so a broken skin
-cannot stop Huntsworn's toasts. An error in `Hide` only lets the toast go.
+`Huntsworn:RegisterToastSkin(id, skin)` does the same, for an addon that already
+has Huntsworn at hand.
 
 To change a toast rather than draw it, listen to `HUNTSWORN_TOAST`
 ([04-hooking.md](04-hooking.md)).

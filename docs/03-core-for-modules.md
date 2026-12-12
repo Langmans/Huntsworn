@@ -15,7 +15,7 @@
 - **What the game has** (`Core\Features.lua`): `Huntsworn.features` (happiness,
   ammo, beast training, beast data). A module that needs one names it in
   `requires`; without it, it stays off and off the settings page.
-- **Toast** (`Core\Toast\`): `Huntsworn:ShowToast(info)` with a key, kind,
+- **Toast** (`Core\Toast.lua`): `Huntsworn:ShowToast(info)` with a key, kind,
   source, title, text, hint, icon, accent colour and sound
   (`AddonToastInfo`). One toast per key is up or waiting; toasts for
   different keys show one after the other. Keys are `"<Module>:<what>"`:

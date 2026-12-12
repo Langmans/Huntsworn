@@ -357,7 +357,7 @@ How Huntsworn is built, how to add to it, and how other addons can hook into it:
 5. [Toast skins](https://github.com/Langmans/Huntsworn/blob/main/docs/05-toast-skins.md):
    drawing Huntsworn's toast in your own look.
 6. [Libraries](https://github.com/Langmans/Huntsworn/blob/main/docs/06-libraries.md):
-   Ace3, LibSink and LibGoThere, pinned through `.pkgmeta`.
+   Ace3, LibSink, LibCheers, LibGoThere and the rest, pinned through `.pkgmeta`.
 7. [Development](https://github.com/Langmans/Huntsworn/blob/main/docs/07-development.md):
    tests, lint, coverage, and screenshots while testing in game.
 8. [CI and releases](https://github.com/Langmans/Huntsworn/blob/main/docs/08-ci-and-releases.md):

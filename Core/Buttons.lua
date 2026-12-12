@@ -1,7 +1,7 @@
 local _, ns = ...
 
--- Button skins: the look of Huntsworn's buttons and of what holds them, registered like toast skins
--- (Core\Toast\Skins.lua). A button skin styles one button (AddonButtonSkin) and gives back how
+-- Button skins: the look of Huntsworn's buttons and of what holds them, registered by id as
+-- LibCheers' toast skins are. A button skin styles one button (AddonButtonSkin) and gives back how
 -- to colour its border; a holder skin styles a panel of buttons and the text and icons in its
 -- rows (AddonButtonHolderSkin). Huntsworn brings its own of both; integrations add another UI's
 -- (Integrations\). The choice on Huntsworn's page is a skin, or "auto": the registered one with the

@@ -2,13 +2,7 @@
 -- Editor-only types for the part of EllesmereUI that Integrations\EllesmereUI\ uses, as its own
 -- code defines it (EllesmereUI.lua, EllesmereUI_Fonts.lua). Not listed in the .toc.
 
----@class EllesmereUIColor
----@field r number
----@field g number
----@field b number
-
 ---@class EllesmereUIApi
----@field ELLESMERE_GREEN EllesmereUIColor? the theme colour the player chose
 ---@field GetFontPath fun(addonKey: string?): string the global font without a key
 ---@field GetFontOutlineFlag fun(addonKey: string?): string
 ---@field GetFontUseShadow fun(addonKey: string?): boolean

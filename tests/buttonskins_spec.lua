@@ -146,24 +146,6 @@ describe("button skins", function()
             assert.is_true(_G.HuntswornFeedChoice1.icon.texCoordsSet)
         end)
 
-        it("draw the toast in ElvUI's look too: its backdrop, font and value colour", function()
-            local client = NewClient({ elvui = true, noPet = true }):login()
-            for _, id in ipairs({ "elvui", "elvuisplash" }) do
-                client.Addon:ToastSettings().skin = id
-                client.Addon:ShowToast({ key = id .. ":a", title = "Title", text = "Text" })
-                local frame = client:toast()
-                assert.are.equal("Transparent", frame.template)
-                assert.is_true(frame.Title.fontTemplate)
-                assert.is_true(frame.Title.fontSize > frame.Text.fontSize, "the title is bigger")
-                assert.are.equal("Title", client:toastTitle())
-                client.Addon:HideToast()
-            end
-            assert.are.equal("ElvUI", client.Addon:ToastSkins().elvui.name)
-            client.Addon:ToastSettings().skin = "elvui"
-            client.Addon:ShowToast({ key = "b", title = "t" })
-            assert.are.same({ 0.1, 0.7, 1, 1 }, client:toast().Accent.color)
-        end)
-
         it("draw Huntsworn's window in ElvUI's look: its backdrop, close button and value colour", function()
             local client = NewClient({ elvui = true }):login()
             client:slash("")
@@ -209,15 +191,12 @@ describe("button skins", function()
             assert.is_nil(panel.grid.bar.elvSkinned)
         end)
 
-        it("with Eltruism's shadows on, put its shadow around the window and the toast", function()
+        it("with Eltruism's shadows on, put its shadow around the window", function()
             local client = NewClient({ elvui = true, eltruism = { enable = true, length = 4 } }):login()
             client:slash("")
             local shadow = _G.HuntswornWindow.shadow
             assert.are.equal(4, shadow.length)
             assert.is_true(shadow.eltruismColoured, "in Eltruism's shadow colour")
-            client.Addon:ToastSettings().skin = "elvui"
-            client.Addon:ShowToast({ key = "a", title = "t" })
-            assert.is_not_nil(client:toast().shadow)
         end)
 
         it("without Eltruism, or with its shadows off, put no shadow", function()

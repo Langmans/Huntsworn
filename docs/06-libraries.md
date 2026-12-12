@@ -1,7 +1,8 @@
 # Libraries
 
 Ace3, LibSink-2.0, LibDataBroker-1.1, LibDBIcon-1.0, LibAboutPanel-2.0,
-Krowi_WorldMapButtons-1.4, LibGoThere-1.0, LibDataGrid-1.0 and LibTameable-1.0.
+Krowi_WorldMapButtons-1.4, LibCheers-1.0, LibGoThere-1.0, LibDataGrid-1.0 and
+LibTameable-1.0.
 
 Ace3 is not committed. `.pkgmeta` lists each library as an external, pinned
 to a commit of the Ace3 GitHub mirror. The packager fetches them for a
@@ -36,6 +37,12 @@ those of other addons that embed it (MapNotes, RareScanner, Questie), so no
 button covers another. Its external is pinned to the commit of a release tag.
 LibStub keeps the highest MINOR of all copies loaded, and each copy places
 every button made with any of them.
+
+LibCheers-1.0 is Huntsworn's own toast library
+([github.com/Langmans/LibCheers-1.0](https://github.com/Langmans/LibCheers-1.0), MIT):
+the queue, the clock and the looks of every toast
+([05-toast-skins.md](05-toast-skins.md)). An external pinned to a commit, like
+LibGoThere.
 
 LibGoThere-1.0 is Huntsworn's own route library, in a repository of its own
 ([github.com/Langmans/LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0)),
