@@ -11,6 +11,11 @@
 Hunter pet tools in one addon. Each tool is a module that can be turned on or
 off on its own, in the game's settings window under **AddOns → Huntsworn**.
 
+> [!NOTE]
+> **Inspiration:** hunter addons I wrote one at a time, now in one. The feeding emotes are there
+> because I missed the funny ones from Fizzwidget's Feed-O-Matic, back in 2006. The pet ability
+> toast came from not wanting to watch chat to see whether my pet had learned Claw rank 2.
+
 Huntsworn is being put together from separate addons by the same author; the
 modules move in one at a time.
 
