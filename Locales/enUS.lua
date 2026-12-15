@@ -79,13 +79,6 @@ L.TOAST_RESET = "Reset position"
 -- Select: the look of every toast. Its choices are skin names, such as "Card" and "Splash".
 L.TOAST_SKIN = "Look"
 L.TOAST_SKIN_DESC = "How toasts look. Below it, each kind of toast can have a look of its own."
--- The looks Huntsworn brings: a small card near the top, or a large splash in the middle.
-L.TOAST_SKIN_CARD = "Card: small, near the top"
-L.TOAST_SKIN_SPLASH = "Splash: large, in the middle"
--- The look that shows a toast as the game's raid warning: one line of big text in the middle.
-L.TOAST_SKIN_RAIDWARNING = "Raid warning: big text in the middle"
--- The look that sends a toast as one line of text where LibSink sends it (floating combat text, chat, raid warning, ...). "LibSink" is a library's name and stays as it is.
-L.TOAST_SKIN_LIBSINK = "Floating text and more (LibSink)"
 -- An output in LibSink's list (with the MessageQueue addon): say the toast in a chat channel. "MessageQueue" is an addon's name and stays as it is.
 L.SINK_MESSAGEQUEUE = "Chat channel (MessageQueue)"
 L.SINK_MESSAGEQUEUE_DESC = "Says it in a chat channel. Say, yell and channels are sent on your next key press or click, as WoW: Forever requires."

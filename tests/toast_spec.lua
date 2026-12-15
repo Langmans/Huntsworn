@@ -138,9 +138,11 @@ describe("the look choice", function()
         assert.are.equal("splash", Addon.db.profile.toast.skin)
     end)
 
-    it("names the looks in the client's language", function()
-        Addon.L.TOAST_SKIN_CARD = "Karte"
-        assert.are.equal("Karte", Addon:GetToastOptions().args.skin.values.card)
+    it("names the looks as LibCheers does, in the client's language", function()
+        local Cheers = LibStub("LibCheers-1.0")
+        for id, name in pairs(args.skin.values) do
+            assert.are.equal(Cheers.skins[id].name, name)
+        end
     end)
 
     it("offers another addon's look while that addon is loaded, the card staying the choice", function()

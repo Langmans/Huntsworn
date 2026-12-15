@@ -40,16 +40,15 @@ every button made with any of them.
 
 LibCheers-1.0 is Huntsworn's own toast library
 ([github.com/Langmans/LibCheers-1.0](https://github.com/Langmans/LibCheers-1.0), MIT):
-the queue, the clock and the looks of every toast. An external pinned to a
-commit, like LibGoThere.
+the queue, the clock and the looks of every toast, the looks named in the
+client's language. An external pinned to a release tag, like LibGoThere.
 
 LibGoThere-1.0 is Huntsworn's own route library, in a repository of its own
 ([github.com/Langmans/LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0)),
-an external pinned to a commit like Ace3. Beast Map sends the hunter to a
-beast through it. To move to a newer version, change the commit in `.pkgmeta`.
-ReagentRecipeVendorTooltips embeds it too: until the library's first release
-every copy has MINOR 1 and LibStub keeps whichever loads first, so both
-addons must pin the same commit.
+an external pinned to a release tag (`tag:` in `.pkgmeta`, which
+`tests/libs.lua` fetches as well). Beast Map sends the hunter to a beast
+through it. To move to a newer version, change the tag. Each tag is a MINOR of
+its own, so LibStub keeps the newest of the copies other addons embed.
 
 LibDataGrid-1.0 is Huntsworn's own grid library
 ([github.com/Langmans/LibDataGrid-1.0](https://github.com/Langmans/LibDataGrid-1.0)):

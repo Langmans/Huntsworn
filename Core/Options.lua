@@ -80,15 +80,6 @@ end
 -- no skin, LibCheers passes it on to the choice for every toast.
 local SAME = "same"
 
--- The looks LibCheers brings, in the client's language: its string in Addon.L by skin id. The rest
--- keep the name they were registered with, the other addon's own.
-local SKIN_NAMES = {
-    card = "TOAST_SKIN_CARD",
-    splash = "TOAST_SKIN_SPLASH",
-    raidwarning = "TOAST_SKIN_RAIDWARNING",
-    libsink = "TOAST_SKIN_LIBSINK",
-}
-
 ---The skin choices: a select for every toast, one per kind of toast the modules show (from order
 ---10), and the options of skins that have their own (GetOptions, from order 50, by skin id).
 ---@param settings AddonToastSettings
@@ -98,7 +89,7 @@ function Addon:AddSkinOptions(settings, args)
     local names = {}
     local Cheers = LibStub("LibCheers-1.0") --[[@as LibCheers]]
     for id, skin in pairs(Cheers:Skins()) do
-        names[id] = SKIN_NAMES[id] and L[SKIN_NAMES[id]] or skin.name
+        names[id] = skin.name -- LibCheers names its own looks in the client's language
         if skin.GetOptions then
             args[id] = skin:GetOptions(self.toasts)
             args[id].order = 50
