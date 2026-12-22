@@ -122,6 +122,8 @@
   add theirs with Huntsworn:RegisterButtonSkin and RegisterButtonHolderSkin.
 - With EllesmereUI loaded: the card and the splash in EllesmereUI's look;
   with ElvUI loaded, in ElvUI's.
+- With ElvUI and Eltruism's or WindTools' shadows on: that shadow round
+  Huntsworn's window (LibElvLook-1.0).
 - With MessageQueue loaded: a LibSink output that says toasts in a chat
   channel (say, party, group, a custom channel); say, yell and channels go out
   on your next key press or click, as WoW: Forever requires.

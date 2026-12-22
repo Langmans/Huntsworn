@@ -95,6 +95,7 @@ end
 ---@field ellesmere boolean|table? EllesmereUI loaded before Addon (a table: fields to leave out, set to false)
 ---@field elvui boolean? ElvUI loaded before Addon
 ---@field eltruism table? Eltruism loaded too, with these shadow settings ({ enable, length })
+---@field windtools table? WindTools loaded too, with these skin settings ({ enable, shadow })
 ---@field masque boolean? Masque loaded before Addon
 ---@field messageQueue boolean? MessageQueue loaded before Addon
 ---@field handyNotes boolean? HandyNotes loaded before Addon
@@ -1940,6 +1941,17 @@ function NewClient(opts)
                 shadow.eltruismColoured = true
             end,
         }
+    end
+    -- WindTools, an ElvUI plugin, when opts.windtools gives its skin settings ({ enable, shadow }):
+    -- its settings in ElvUI's private settings, and its Skins module making a marked shadow.
+    WindTools = nil
+    if opts.elvui and opts.windtools then
+        ElvUI[1].private = { WT = { skins = opts.windtools } }
+        local skins = {}
+        function skins:CreateShadow(frame)
+            frame.shadow = newRegion({ windToolsMade = true })
+        end
+        WindTools = { { Modules = { Skins = skins } } }
     end
 
     -- Masque, when opts.masque says it is loaded: a LibStub library whose groups record the

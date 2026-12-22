@@ -7,8 +7,6 @@
 ---@field SetTemplate fun(self: ElvUIFrame, template: "Default"|"Transparent"?)
 ---@field SetBackdropBorderColor fun(self: ElvUIFrame, r: number, g: number, b: number, a: number?)
 ---@field StyleButton fun(self: ElvUIFrame, noHover: boolean?, noPushed: boolean?, noChecked: boolean?)
----@field CreateShadow fun(self: ElvUIFrame, length: number?) a shadow frame in .shadow
----@field shadow Frame? the frame's shadow, once made
 
 ---@class ElvUITexture: Texture
 ---@field SetTexCoords fun(self: ElvUITexture) ElvUI's icon crop
@@ -34,17 +32,9 @@
 ---@field HandleEditBox (fun(self: ElvUISkins, box: EditBox))?
 ---@field HandleSliderFrame (fun(self: ElvUISkins, slider: Slider))?
 
----ElvUI's profile (E.db), as far as Huntsworn reads it: Eltruism's shadow settings.
+---ElvUI's profile (E.db), as far as Huntsworn reads it.
 ---@class ElvUIProfile
 ---@field general {cropIcon: number?}? its Crop Icons setting: 0 none, 1 or 2 more and more
----@field ElvUI_EltreumUI {skins: {shadow: {enable: boolean, length: number}?}?}?
-
----Eltruism, the ElvUI plugin; nil when it is not loaded.
----@class EltruismAddon
----@field ShadowColor fun(self: EltruismAddon, shadow: Frame) colours a shadow as Eltruism's own
-
----@type EltruismAddon?
-ElvUI_EltreumUI = nil
 
 ---ElvUI's global: its engine in [1]; nil when it is not loaded.
 ---@type ElvUIEngine[]?

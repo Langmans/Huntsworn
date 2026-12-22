@@ -1,7 +1,7 @@
 # Libraries
 
 Ace3, LibSink-2.0, LibDataBroker-1.1, LibDBIcon-1.0, LibAboutPanel-2.0,
-Krowi_WorldMapButtons-1.4, LibCheers-1.0, LibGoThere-1.0, LibDataGrid-1.0 and
+Krowi_WorldMapButtons-1.4, LibCheers-1.0, LibElvLook-1.0, LibGoThere-1.0, LibDataGrid-1.0 and
 LibTameable-1.0.
 
 Ace3 is not committed. `.pkgmeta` lists each library as an external, pinned
@@ -42,6 +42,11 @@ LibCheers-1.0 is Huntsworn's own toast library
 ([github.com/Langmans/LibCheers-1.0](https://github.com/Langmans/LibCheers-1.0), MIT):
 the queue, the clock and the looks of every toast, the looks named in the
 client's language. An external pinned to a release tag, like LibGoThere.
+
+LibElvLook-1.0 is Huntsworn's own too
+([github.com/Langmans/LibElvLook-1.0](https://github.com/Langmans/LibElvLook-1.0), MIT):
+it puts Eltruism's or WindTools' shadow round the window, the one the player
+has on in ElvUI. Pinned to a release tag.
 
 LibGoThere-1.0 is Huntsworn's own route library, in a repository of its own
 ([github.com/Langmans/LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0)),

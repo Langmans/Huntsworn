@@ -199,9 +199,21 @@ describe("button skins", function()
             assert.is_true(shadow.eltruismColoured, "in Eltruism's shadow colour")
         end)
 
-        it("without Eltruism, or with its shadows off, put no shadow", function()
-            for _, eltruism in ipairs({ false, { enable = false, length = 4 } }) do
-                local client = NewClient({ elvui = true, eltruism = eltruism or nil }):login()
+        it("with WindTools' shadows on, put its shadow around the window", function()
+            local client = NewClient({ elvui = true, windtools = { enable = true, shadow = true } }):login()
+            client:slash("")
+            assert.is_true(_G.HuntswornWindow.shadow.windToolsMade, "made by WindTools' skins")
+        end)
+
+        it("without Eltruism or WindTools, or with their shadows off, put no shadow", function()
+            for _, opts in ipairs({
+                {},
+                { eltruism = { enable = false, length = 4 } },
+                { windtools = { enable = true, shadow = false } },
+                { windtools = { enable = false, shadow = true } },
+            }) do
+                opts.elvui = true
+                local client = NewClient(opts):login()
                 client:slash("")
                 assert.is_nil(rawget(_G.HuntswornWindow, "shadow"))
             end

@@ -71,6 +71,11 @@ externals:
   Libs/LibCheers-1.0:
     url: https://github.com/Langmans/LibCheers-1.0.git
     tag: 3
+  # Eltruism's or WindTools' shadow as the player has it on, Huntsworn's own
+  # (github.com/Langmans/LibElvLook-1.0, MIT); pinned to a release tag.
+  Libs/LibElvLook-1.0:
+    url: https://github.com/Langmans/LibElvLook-1.0.git
+    tag: 1
   # The route library, Huntsworn's own (github.com/Langmans/LibGoThere-1.0); pinned to a release tag.
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git

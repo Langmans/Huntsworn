@@ -45,8 +45,8 @@ the colour that marks what is chosen (the window's tab, the chosen row; the
 game's gold without it), `CropsIcons()` when the UI has its own setting for
 cropping icons (Huntsworn's switch then follows it, greyed; ElvUI's Crop Icons)
 and `Close(button)` for a close button
-(`AddonButtonHolderSkin`). ElvUI's adds Eltruism's shadow to a panel when
-Eltruism is loaded with its shadows on. Register it with
+(`AddonButtonHolderSkin`). ElvUI's adds Eltruism's or WindTools' shadow to a
+panel while the player has it on, through LibElvLook-1.0. Register it with
 `Huntsworn:RegisterButtonHolderSkin(id, skin)`. Masque skins buttons only, so it
 has no holder skin; with Masque the list takes the next one.
 

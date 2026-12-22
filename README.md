@@ -59,7 +59,7 @@ those two clients from the CMaNGOS databases).
   the top, or a large **splash** in the middle. Every kind of toast (such as
   Autocast Check's) can have a look of its own; other addons can add looks.
   With EllesmereUI or ElvUI loaded, both also come in that UI's look (its
-  font, border and theme colour; with Eltruism's shadows on, its shadow too).
+  font, border and theme colour; with Eltruism's or WindTools' shadows on, that shadow too).
   Or as the game's raid warning: one line of
   big text in the middle of the screen.
 
