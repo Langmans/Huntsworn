@@ -92,9 +92,8 @@ end
 ---The tooltip: the pet's happiness, then every food in feeding order.
 ---@param self Button
 local function OnEnter(self)
-    local pet = UnitName("pet") or ""
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetText(L.FEEDING_TOOLTIP:format(pet))
+    GameTooltip:SetText(M.NamePet(L.FEEDING_TOOLTIP))
     local happiness = HAPPINESS[M.Happiness() or H.happy]
     GameTooltip:AddLine(happiness.name, happiness.color[1], happiness.color[2], happiness.color[3])
     local foods = M:Foods()
@@ -102,7 +101,7 @@ local function OnEnter(self)
         local text = L.FEEDING_FOOD:format(M.FoodName(food), food.count)
         GameTooltip:AddLine(food.wellFed and text .. L.FEEDING_WELL_FED or text, M.FoodColor(food))
     end
-    if #foods == 0 then GameTooltip:AddLine(L.FEEDING_NO_FOOD:format(pet), 1, 1, 1) end
+    if #foods == 0 then GameTooltip:AddLine(M.NamePet(L.FEEDING_NO_FOOD), 1, 1, 1) end
     GameTooltip:AddLine(L.FEEDING_CLICK, HINT_COLOR[1], HINT_COLOR[2], HINT_COLOR[3])
     GameTooltip:Show()
 end

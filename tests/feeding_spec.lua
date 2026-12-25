@@ -306,6 +306,18 @@ describe("Feeding", function()
             assert.are.equal(2, #seen, "not again while it stays down")
         end)
 
+        it("say your pet while the game gives a pet just tamed no name", function()
+            for _, name in ipairs({ "", UNKNOWNOBJECT }) do
+                local client = NewClient():login()
+                client.pet.name = name
+                local seen = toasts(client)
+                client:setHappiness(1)
+                assert.are.equal("Your pet is unhappy", toastFor(seen, "Feeding:unhappy").title)
+                assert.are.equal("Feed your pet", (hover(client)))
+                assert.are.equal("Nothing for your pet to eat", client.Addon:GetModule("Feeding"):Toast("nofood").title)
+            end
+        end)
+
         it("wait while the hunter casts Revive Pet or tames, and come once the pet is back", function()
             local client = NewClient():login():stock(MUTTON, 5)
             local seen = toasts(client)

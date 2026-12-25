@@ -21,6 +21,8 @@ L.FEEDING_HAPPY = "Happy"
 L.FEEDING_CONTENT = "Content"
 L.FEEDING_UNHAPPY = "Unhappy"
 
+-- In place of the pet's name while the game does not give it yet; gets a capital at the start of a line.
+L.FEEDING_YOUR_PET = "your pet"
 -- Button tooltip. Title, %s: the pet's name.
 L.FEEDING_TOOLTIP = "Feed %s"
 -- One line per food. %s: its name; %d: how many you carry.

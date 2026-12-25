@@ -689,6 +689,8 @@ function NewClient(opts)
     end
     -- The client's "Your pet is dead" error, under the name the addon checks first.
     ERR_PET_SPELL_DEAD, PETTAME_DEAD = "Your pet is dead.", nil
+    -- What the client calls a unit whose name it does not have yet.
+    UNKNOWNOBJECT = "Unknown"
 
     -- Macro conditions, as far as Huntsworn uses them: [@pet], dead, exists, pet, nopet,
     -- mod:shift, mod:ctrl, mod:alt. Brackets are alternatives, commas inside one all have to hold.

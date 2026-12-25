@@ -239,6 +239,7 @@
 ---@field Bite fun(level: number, petLevel: number): number
 ---@field MakesWellFed fun(itemID: number): boolean
 ---@field BuyFood fun(self: AddonFeeding)
+---@field NamePet fun(text: string): string
 ---@field MERCHANT_SHOW fun(self: AddonFeeding)
 ---@field MERCHANT_CLOSED fun(self: AddonFeeding)
 ---@field FeedMacro fun(food: AddonFood): string

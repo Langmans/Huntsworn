@@ -179,6 +179,16 @@ end
 local Happiness = Addon.PetHappiness
 M.Happiness = Happiness
 
+---A text with the pet's name in it; "your pet" while the client has no name for it, as right after a
+---tame.
+---@param text string with a %s
+---@return string
+function M.NamePet(text)
+    local name = UnitName("pet")
+    if name and name ~= "" and name ~= UNKNOWNOBJECT then return (text:format(name)) end
+    return (text:format(L.FEEDING_YOUR_PET):gsub("^%l", string.upper))
+end
+
 -- Per toast: its title (%s: the pet's name) and text.
 ---@type table<string, {title: string, text: string}>
 local TOASTS = {
@@ -198,7 +208,7 @@ function M:Toast(kind)
         key = "Feeding:" .. kind,
         type = "Feeding:" .. kind,
         source = self.title,
-        title = TOASTS[kind].title:format(UnitName("pet") or ""),
+        title = M.NamePet(TOASTS[kind].title),
         text = TOASTS[kind].text,
         hint = kind ~= "nofood" and hint or nil,
         icon = first and C_Item.GetItemIconByID(first.itemID) or feedIcon or FEED_PET_ICON,
