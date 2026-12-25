@@ -269,13 +269,18 @@
 
 ---Aspect Check's saved settings, its namespace's profile.
 ---@class AddonAspectsSettings
----@field daze boolean toast when combat starts in a running aspect
+---@field daze boolean toast in a running aspect once a mob is about to hit
+---@field dazeAtPull boolean that toast as soon as combat starts
 ---@field missing boolean toast when combat starts without an aspect
 
 ---@class AddonAspects: AddonMacroModule, AddonSettingsModule
 ---@field db AceDBObject-3.0 always set: the module has defaults
 ---@field aspect? string|false the hunter's aspect that is on, a key of RANKS; false for none, nil while not read yet
 ---@field toldMissing? number when the last toast about a missing aspect came
+---@field toldDaze? boolean the toast about a running aspect came this fight
+---@field watch? table the ticker that looks at the mobs
+---@field StopWatch fun(self: AddonAspects)
+---@field Watch fun(self: AddonAspects)
 ---@field Settings fun(self: AddonAspects): AddonAspectsSettings
 ---@field Read fun(self: AddonAspects)
 ---@field Settle fun(self: AddonAspects)

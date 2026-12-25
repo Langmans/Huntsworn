@@ -309,17 +309,40 @@ function NewClient(opts)
     -- The spell the player channels (client.channel, a spell ID), as UnitChannelInfo gives it: the
     -- spell ID is its eighth return. The spell the player casts (client.cast), as UnitCastingInfo
     -- gives it: the spell ID is its ninth.
+    -- client.mobs: enemies by unit (target, nameplateN): yards away, threat (UnitThreatSituation's
+    -- 0 to 3, SECRET when hidden), casting and channelling (true or SECRET), idle (not fighting),
+    -- friend, on (the group member it is after). client.party: who of party1 to party4 fights.
+    client.mobs, client.party = {}, {}
+    local function mob(unit)
+        return client.mobs[unit] or {}
+    end
+    function UnitAffectingCombat(unit)
+        return client.party[unit] == true or (client.mobs[unit] ~= nil and not mob(unit).idle)
+    end
+    function UnitCanAttack(_, unit)
+        return client.mobs[unit] ~= nil and not mob(unit).friend
+    end
+    function UnitThreatSituation(who, unit)
+        if who ~= "player" then return mob(unit).on == who and 3 or nil end
+        return mob(unit).threat
+    end
+    function CheckInteractDistance(unit, index)
+        assert(index == 2, "only the trade distance is simulated")
+        return mob(unit).yards ~= nil and mob(unit).yards <= 11
+    end
     function UnitChannelInfo(unit)
+        if mob(unit).channelling then return mob(unit).channelling end
         if unit ~= "player" or not client.channel then return nil end
         return "Channel", "Channel", 136000, 0, 20000, false, false, client.channel
     end
     function UnitCastingInfo(unit)
+        if mob(unit).casting then return mob(unit).casting end
         if unit ~= "player" or not client.cast then return nil end
         return "Cast", "Cast", 136000, 0, 20000, false, "Cast-1", false, client.cast
     end
     function UnitExists(unit)
         if unit == "npc" then return client.trainer ~= nil and client.trainer.npc == true end
-        return unit == "player" or (unit == "pet" and client.pet ~= nil)
+        return unit == "player" or (unit == "pet" and client.pet ~= nil) or client.mobs[unit] ~= nil
     end
     -- client.petGUID: the pet's GUID, its spawn UID's low 32 bits being the stable's petNumber
     -- (3069428 here, in client.stable).
@@ -719,6 +742,20 @@ function NewClient(opts)
             )
             client.timers[#client.timers + 1] = { at = client.time + seconds, callback = callback }
         end,
+        -- At most one tick per client:advance.
+        NewTicker = function(seconds, callback)
+            local ticker = {}
+            local function tick()
+                if ticker.cancelled then return end
+                callback(ticker)
+                C_Timer.After(seconds, tick)
+            end
+            C_Timer.After(seconds, tick)
+            function ticker:Cancel()
+                self.cancelled = true
+            end
+            return ticker
+        end,
     }
 
     -- The player, as AceDB reads it for its char/realm/class/faction keys; the pet is client.pet.name.
@@ -1009,6 +1046,13 @@ function NewClient(opts)
         end,
     }
     C_Item = {
+        RequestLoadItemDataByID = function() end,
+        -- Nil for an item the client has not loaded; 4559 reaches 15 yards.
+        IsItemInRange = function(itemID, unit)
+            assert(itemID == 4559, "only the 15 yard item is simulated")
+            if client.unloadedItems[itemID] then return nil end
+            return client.mobs[unit].yards <= 15
+        end,
         GetItemInfo = function(itemID)
             if client.unloadedItems[itemID] then return nil end
             if ITEM_NAMES[itemID] then

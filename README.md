@@ -240,10 +240,14 @@ gun or crossbow only.
 
 ### Aspect Check
 
-A toast when combat starts while you still run in Aspect of the Cheetah or the
-Pack, where every hit dazes you, or without any aspect (at most every 5
-minutes). It goes once you cast another aspect. The page has a switch for each,
-and makes a macro for your action bar: Aspect of the Hawk in combat, Aspect of
+A toast when a mob is about to hit you while you still run in Aspect of the
+Cheetah or the Pack, where every hit dazes: it is after you and within 15 yards
+(about two seconds of running), or casts. The Pack dazes your party too, so
+there a mob after someone in your party counts as well, also before you fight.
+It sees the mobs with a nameplate and your target. Another toast when combat
+starts without any aspect (at most every 5 minutes). Both go once you cast
+another aspect. The page has a switch for each, one to hear of the Cheetah and
+the Pack as soon as combat starts, and makes a macro for your action bar: Aspect of the Hawk in combat, Aspect of
 the Cheetah out of it.
 
 ### Aim Mark

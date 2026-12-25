@@ -166,8 +166,9 @@
 - Aim Mark, a new module for WoW: Forever: the last half second before each Auto
   Shot, when you must stand still, marked on the game's own ranged swing timer;
   red while you move.
-- Aspect Check, a new module: a toast when combat starts in Aspect of the
-  Cheetah or the Pack, or without an aspect, and a macro that has the hawk in
+- Aspect Check, a new module: a toast when a mob is about to hit you in Aspect
+  of the Cheetah or the Pack (in the Pack, your party too), or when combat
+  starts without an aspect, and a macro that has the hawk in
   combat and the cheetah out of it. HUNTSWORN_ASPECT_AT_PULL for other addons.
 - Feeding: at a vendor that sells food your pet eats, buys the cheapest that
   gives the most happiness, up to a set number in your bags (20 by default). A
