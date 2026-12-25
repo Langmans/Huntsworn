@@ -9,6 +9,7 @@
 ## IconTexture: Interface\Icons\Ability_Hunter_BeastCall
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/Huntsworn
+## X-Recommended-Addons: Chugalug, Shuckster
 
 embeds.xml
 Locales\Locales.xml
