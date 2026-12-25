@@ -1,0 +1,112 @@
+[
+    {
+        "out": "docs/images/options/ability-learned.svg",
+        "path": [
+            "AbilityLearned"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/ammo.svg",
+        "path": [
+            "Ammo"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/aspect-check.svg",
+        "path": [
+            "Aspects"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/autocast-check.svg",
+        "path": [
+            "AutocastCheck"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/beast-map.svg",
+        "path": [
+            "BeastMap"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/care-button.svg",
+        "path": [
+            "CareButton"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/data-broker.svg",
+        "path": [
+            "Broker"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/feed-emotes.svg",
+        "path": [
+            "FeedEmotes"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/feeding.svg",
+        "path": [
+            "Feeding"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    },
+    {
+        "out": "docs/images/options/pet-journal.svg",
+        "path": [
+            "PetJournal"
+        ],
+        "leave": [
+            "history",
+            "historyTitle",
+            "journal"
+        ]
+    }
+]

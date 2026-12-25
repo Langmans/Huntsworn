@@ -11,3 +11,7 @@ the Pack as soon as combat starts, and makes a macro for your action bar: Aspect
 the Cheetah out of it.
 
 ![A mob after you within 15 yards while you run in Aspect of the Cheetah, and the toast that says every hit dazes you](../images/modules/aspect-check.svg)
+
+## Options
+
+![The options of Huntsworn: Aspect Check: Toast when a mob is about to hit you in Aspect of the Cheetah or the Pack; As soon as combat starts, wherever the mob is; Toast when combat starts without an aspect; Make the macro](../images/options/aspect-check.svg)

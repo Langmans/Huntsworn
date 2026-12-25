@@ -14,3 +14,7 @@ the stacks set on its page without one (1 by default). Hunters with a bow,
 gun or crossbow only.
 
 ![The ammo count in a data bar: white, orange below 500 and red below 250, and its tooltip with how long it lasts and the nearest vendor](../images/modules/ammo.svg)
+
+## Options
+
+![The options of Huntsworn: Ammo: Count only the ammo in the ammo slot; Low below; Critically low below; Toast when ammo gets low; Buy ammo at a vendor; Buy only what fits in the quiver or ammo pouch; Stacks without an ammo bag](../images/options/ammo.svg)

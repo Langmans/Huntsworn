@@ -17,7 +17,7 @@ M.description = L.BROKER_DESC
 -- minimap: LibDBIcon's own table for the minimap button (hide, and minimapPos once dragged).
 M.defaults = { profile = { minimap = { hide = false } } }
 
-local ICON = "Interface\\Icons\\Ability_Hunter_BeastCall"
+local ICON = C_AddOns.GetAddOnMetadata(Addon.NAME, "IconTexture") --[[@as string]]
 local HINT_COLOR = { 0.5, 0.5, 0.5 }
 local JOURNAL_COLOR = { 0.6, 0.6, 0.6 }
 -- The happiness levels by number, as Feeding names them.

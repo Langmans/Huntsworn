@@ -2,7 +2,7 @@
 -- with it, sends its own HUNTSWORN_* messages to its log (each with its table), copies its chat lines
 -- and counts and times what the chosen level asks for. Without it nothing is sent.
 
-local ICON = "Interface\\Icons\\Ability_Hunter_BeastCall"
+local ICON = "Interface\\Icons\\INV_Weapon_Bow_07"
 
 ---A stand-in for OAP Debug's global table: every call in `calls`, as { name, ... }.
 ---@return table api

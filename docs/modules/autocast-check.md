@@ -31,3 +31,7 @@ Deleted ones stay gone; **Make the macros** on the module's page makes them
 again. The page also has which of Growl and Cower are watched, the combat
 reminder, the sound, and a button for an example toast. On other classes it
 does nothing.
+
+## Options
+
+![The options of Huntsworn: Autocast Check: Watch Growl; Watch Cower; Cower on while learning it from your pet; Remind me when combat starts; At most every (minutes); Sound; Show a toast; Make the macros](../images/options/autocast-check.svg)

@@ -205,8 +205,7 @@ function Addon:GetToastOptions()
                         source = addonName,
                         title = L.TOAST_TEST_TITLE,
                         text = L.TOAST_TEST_TEXT,
-                        -- The icon of Huntsworn's entry in the addon list.
-                        icon = "Interface\\Icons\\Ability_Hunter_BeastCall",
+                        icon = C_AddOns.GetAddOnMetadata(addonName, "IconTexture"),
                     })
                 end,
             },

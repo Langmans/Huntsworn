@@ -8,18 +8,17 @@
 ![Ace3](https://img.shields.io/badge/Ace3-yes-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/Huntsworn/blob/main/LICENSE)
 
-Hunter pet tools in one addon. Each tool is a module that can be turned on or
-off on its own, in the game's settings window under **AddOns → Huntsworn**.
+What a hunter keeps an eye on, in one addon: your pet's health, food and
+abilities, the beasts that teach new ones, your ammo, your aspect, and the
+moment of your next shot. Each part is a module that can be turned on or off on
+its own, in the game's settings window under **AddOns → Huntsworn**.
 
 > [!NOTE]
 > **Inspiration:** hunter addons I wrote one at a time, now in one. The feeding emotes are there
 > because I missed the funny ones from Fizzwidget's Feed-O-Matic, back in 2006. The pet ability
 > toast came from not wanting to watch chat to see whether my pet had learned Claw rank 2.
 
-Huntsworn is being put together from separate addons by the same author; the
-modules move in one at a time.
-
-![Nine of the modules, each a card with what it does and a small example: Autocast Check, Care Button, Ability Learned, Feed Emotes, Feeding, Ammo, Data Broker, Pet Journal and Beast Map; four of them run on every client, the rest on WoW: Forever, Classic Era and Burning Crusade Classic.](docs/images/modules.svg)
+![Huntsworn's eleven modules, each switched on or off on its own: Autocast Check, Care Button, Ability Learned, Feed Emotes, Feeding, Ammo, Data Broker, Pet Journal, Beast Map, Aspect Check and Aim Mark, and which clients run them](docs/images/modules.svg)
 
 ## Clients
 

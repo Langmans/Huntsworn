@@ -7,3 +7,7 @@ brief; click for Huntsworn's window, right-click for the settings. The same as
 a button on the minimap, which the module's page can hide.
 
 ![Huntsworn in a data bar: Fluffy: Happy, 43 TP; and the tooltip with level, loyalty and training points](../images/modules/data-broker.svg)
+
+## Options
+
+![The options of Huntsworn: Data Broker: Show a button on the minimap](../images/options/data-broker.svg)

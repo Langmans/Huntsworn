@@ -80,3 +80,7 @@ Forever, Move Fast, TomTom, the game's own map pin, or a map pin link in chat).
   your game, in its language, once it knows the beast; English before that.
   Beasts in a dungeon share one pin at its entrance; hover it for which
   beasts are inside.
+
+## Options
+
+![The options of Huntsworn: Beast Map: Show the pins; Button on the world map; Only beasts that teach a rank I lack; Also a missing lower rank; Also beasts above my level; No beasts before I can tame; Pet trainers; Stable masters; Toast at a level-up; Also in chat; Say on a beast's tooltip what it teaches; Say on a pet ability's tooltip where to learn it; and more](../images/options/beast-map.svg)

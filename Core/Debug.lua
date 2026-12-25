@@ -20,7 +20,7 @@ local Addon = ns
 local L = Addon.L
 
 local SOURCE = Addon.NAME
-local ICON = "Interface\\Icons\\Ability_Hunter_BeastCall"
+local ICON = C_AddOns.GetAddOnMetadata(Addon.NAME, "IconTexture") --[[@as string]]
 local ERRORS, NORMAL, METRICS, DETAILED = 1, 2, 3, 4
 local LEVELS = { errors = ERRORS, normal = NORMAL, metrics = METRICS, detailed = DETAILED }
 -- What a log line of each kind needs.

@@ -40,3 +40,7 @@ does not.
   simulated learn (the game's own chat line through the detection, kept out of
   the history), a "What can my pet teach?" button and the history. On other
   classes it does nothing.
+
+## Options
+
+![The options of Huntsworn: Ability Learned: Sound when an ability is learned; Take a screenshot of each toast; Say what a new pet can teach; Toast when my pet gains training points; Sound when training points are gained; Toast when my pet's loyalty drops; Sound when loyalty drops; Show a toast; Simulate a learn; What can my pet teach?; Learns Beast Map does not know](../images/options/ability-learned.svg)

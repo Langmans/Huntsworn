@@ -1,12 +1,12 @@
 ## Interface: 11509
 ## Title: Huntsworn
 ## Category: Hunter
-## Notes: Hunter pet tools in one addon. Each module can be turned on or off in the options.
+## Notes: For hunters: care and food for your pet, what it can learn and where, your ammo, your aspect, and a mark for your next shot. Each part can be turned on or off.
 ## Author: Langmans
 ## Version: @project-version@
 ## SavedVariables: HuntswornDB
 ## OptionalDeps: Ace3, LibStub, EllesmereUI, ElvUI, Masque, MessageQueue, HandyNotes, OAPDebug, _DebugLog, ls_Toasts, ls_Toasts_Classic
-## IconTexture: Interface\Icons\Ability_Hunter_BeastCall
+## IconTexture: Interface\Icons\INV_Weapon_Bow_07
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/Huntsworn
 ## X-Recommended-Addons: Chugalug, Shuckster

@@ -20,3 +20,7 @@ pets side by side, with how many ranks each could still teach you.
 ![The Pets tab: a boar's card with its loyalty, family modifiers, training advice choice, journal and abilities](../images/pets-tab.webp)
 
 ![The Stable tab: each pet you have, with its model, loyalty and abilities](../images/stable-tab.webp)
+
+## Options
+
+![The options of Huntsworn: Pet Journal: Show the journal in my pet's tooltip; Pet](../images/options/pet-journal.svg)

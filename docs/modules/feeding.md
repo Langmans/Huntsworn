@@ -22,3 +22,7 @@ it to feed the next food from your bags.
   the most happiness, until you carry 20 (the page sets the number, or switches
   it off). Food in your bags that is as good counts; food that makes you Well
   Fed is never bought.
+
+## Options
+
+![The options of Huntsworn: Feeding: Toast when my pet is content; Toast when my pet is unhappy; Toast when the last food it eats is gone; Buy pet food at a vendor; Food to carry; Put the button back beside the pet](../images/options/feeding.svg)

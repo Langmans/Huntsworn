@@ -28,3 +28,7 @@ A random `/emote` every time you feed your pet, the way Feed-O-Matic did in
   food, the family, small scenes, varied first sentences): untick what you do
   not want said, or all of them to use only your own.
 - An example button prints an emote only to you.
+
+## Options
+
+![The options of Huntsworn: Feed Emotes: Always use the pet's name; Sex of Fluffy; Show an example; Built-in lines; Chance of an own line (0: even); Use a built-in line when none of mine fits; Share my lines with all characters; Only for; Only with; Only for these families; New line](../images/options/feed-emotes.svg)
