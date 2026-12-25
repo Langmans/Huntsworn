@@ -108,6 +108,7 @@ describe("the settings window", function()
             "Huntsworn > About",
             "Huntsworn > Alpha Title",
             "Huntsworn > Ammo",
+            "Huntsworn > Aspect Check",
             "Huntsworn > Autocast Check",
             "Huntsworn > Beast Map",
             "Huntsworn > Beta Page",
@@ -134,7 +135,7 @@ describe("the settings window", function()
             onShow(category.frame)
             shown = shown + 1
         end
-        assert.are.equal(14, shown)
+        assert.are.equal(15, shown)
         assert.are.same({}, client.errors)
     end)
 

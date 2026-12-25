@@ -140,6 +140,10 @@ local SPELLS = {
         [5149] = { "Beast Training", 132162, "" },
         [1539] = { "Feed Pet Effect", 132165, "" },
         [1515] = { "Tame Beast", 132164, "" },
+        [13165] = { "Aspect of the Hawk", 136076, "Rank 1" },
+        [13163] = { "Aspect of the Monkey", 132159, "" },
+        [5118] = { "Aspect of the Cheetah", 132242, "" },
+        [13159] = { "Aspect of the Pack", 132267, "" },
     },
     deDE = {
         [5149] = { "Tierausbildung", 132162, "" },
@@ -462,9 +466,22 @@ function NewClient(opts)
         }
     end
     -- The pet's buffs by name (client:petAura), as C_UnitAuras finds them.
-    client.petAuras = {}
+    -- client.playerAuras: the hunter's own buffs by name, with who cast them (client:playerAura);
+    -- in Aspect of the Hawk by default. client.aurasSecret: the client hides them, as Forever does
+    -- in combat.
+    client.petAuras, client.playerAuras, client.aurasSecret = {}, { ["Aspect of the Hawk"] = "player" }, false
+    C_Secrets = not opts.era
+            and {
+                ShouldAurasBeSecret = function()
+                    return client.aurasSecret
+                end,
+            }
+        or nil
     C_UnitAuras = {
         GetAuraDataBySpellName = function(unit, name, filter)
+            if unit == "player" and filter == "HELPFUL" and client.playerAuras[name] and not client.aurasSecret then
+                return { name = name, sourceUnit = client.playerAuras[name] }
+            end
             if unit == "pet" and filter == "HELPFUL" and client.petAuras[name] then return { name = name } end
         end,
     }
@@ -2150,6 +2167,15 @@ function NewClient(opts)
     function client:gainPoints(count)
         self.trainingPoints[1] = self.trainingPoints[1] + count
         return self:fire("UNIT_PET_TRAINING_POINTS", "pet")
+    end
+
+    ---A buff on the hunter comes from `source` (the hunter by default) or goes.
+    ---@param spellID number
+    ---@param on boolean
+    ---@param source string?
+    function client:playerAura(spellID, on, source)
+        self.playerAuras[C_Spell.GetSpellName(spellID)] = on and (source or "player") or nil
+        return self:fire("UNIT_AURA", "player")
     end
 
     ---The mouse over a unit with this GUID: the client fills `tooltip` (GameTooltip by default) and

@@ -161,6 +161,9 @@
   belongs on beside Growl (you learn it only once the pet uses it): the toast
   says so, the key and the HuntswornAutocast macro put both on, and once
   learned Cower goes off again. A switch on its page, on by default.
+- Aspect Check, a new module: a toast when combat starts in Aspect of the
+  Cheetah or the Pack, or without an aspect, and a macro that has the hawk in
+  combat and the cheetah out of it. HUNTSWORN_ASPECT_AT_PULL for other addons.
 - Feeding: at a vendor that sells food your pet eats, buys the cheapest that
   gives the most happiness, up to a set number in your bags (20 by default). A
   switch on Feeding's page, on by default.

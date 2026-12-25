@@ -234,6 +234,14 @@ the best ammo for your level: enough to fill your quiver or ammo pouch, or
 the stacks set on its page without one (1 by default). Hunters with a bow,
 gun or crossbow only.
 
+### Aspect Check
+
+A toast when combat starts while you still run in Aspect of the Cheetah or the
+Pack, where every hit dazes you, or without any aspect (at most every 5
+minutes). It goes once you cast another aspect. The page has a switch for each,
+and makes a macro for your action bar: Aspect of the Hawk in combat, Aspect of
+the Cheetah out of it.
+
 ### Data Broker
 
 Huntsworn in Titan Panel, ChocolateBar, ElvUI's datatexts or any other data

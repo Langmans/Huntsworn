@@ -82,6 +82,11 @@
 ---@field module string "CareButton"
 ---@field state "missing"|"dead"|"passive" none out, dead (its body gone), or on Passive
 
+---HUNTSWORN_ASPECT_AT_PULL: combat started in an aspect that does not suit it.
+---@class AddonAspectAtPullEvent
+---@field module string "Aspects"
+---@field state "daze"|"missing" the Cheetah or the Pack is on, or no aspect at all
+
 ---HUNTSWORN_PET_HAPPINESS (core, through Huntsworn:Listen): the pet out's happiness changed.
 ---@class AddonPetHappinessEvent
 ---@field happiness number Addon.happiness.unhappy (1), .content (2) or .happy (3)

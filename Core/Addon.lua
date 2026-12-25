@@ -40,6 +40,7 @@ for _, key in ipairs({
     "petTamed",
     "ammo",
     "petAtPull",
+    "aspectAtPull",
 }) do
     Addon.messages[key] = addonName:upper() .. "_" .. key:gsub("%u", "_%0"):upper()
 end

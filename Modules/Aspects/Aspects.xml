@@ -1,0 +1,6 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <!-- The module object first (Aspects.lua); the page adds to it. -->
+    <Script file="Locale.lua"/>
+    <Script file="Aspects.lua"/>
+    <Script file="Options.lua"/>
+</Ui>

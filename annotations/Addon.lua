@@ -92,6 +92,8 @@
 ---@class AddonFeedingSettings
 ---@field content boolean toast when the pet becomes content
 ---@field unhappy boolean toast when the pet becomes unhappy
+---@field buy boolean buy food at a vendor
+---@field keep number how much food to have in the bags after a vendor
 ---@field noFood boolean toast when the last food the pet eats leaves the bags
 ---@field position [string, string, number, number]? the button's point, UIParent's point, x, y; nil beside the pet frame
 
@@ -255,6 +257,21 @@
 ---@field PlaceButton fun(self: AddonFeeding)
 ---@field ApplyButton fun(self: AddonFeeding)
 ---@field GetOptions fun(self: AddonFeeding): table
+
+---Aspect Check's saved settings, its namespace's profile.
+---@class AddonAspectsSettings
+---@field daze boolean toast when combat starts in a running aspect
+---@field missing boolean toast when combat starts without an aspect
+
+---@class AddonAspects: AddonMacroModule, AddonSettingsModule
+---@field db AceDBObject-3.0 always set: the module has defaults
+---@field aspect? string|false the hunter's aspect that is on, a key of RANKS; false for none, nil while not read yet
+---@field toldMissing? number when the last toast about a missing aspect came
+---@field Settings fun(self: AddonAspects): AddonAspectsSettings
+---@field Read fun(self: AddonAspects)
+---@field Settle fun(self: AddonAspects)
+---@field Toast fun(self: AddonAspects, kind: "daze"|"missing", better: string?): AddonToastInfo
+---@field GetOptions fun(self: AddonAspects): table
 
 ---CareButton's saved settings, its namespace's profile.
 ---@class AddonCareButtonSettings
@@ -1061,6 +1078,7 @@
 ---@field petTamed string
 ---@field ammo string
 ---@field petAtPull string
+---@field aspectAtPull string
 
 ---Any value the game hands over, before the addon checks its type.
 ---@alias GameValue string|number|boolean|table|nil

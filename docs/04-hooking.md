@@ -60,6 +60,7 @@ flowchart LR
         tk[Beast Map: tame key]
         dev[Dev Screenshots]
         am[Ammo]
+        as[Aspect Check]
     end
 
     other([Other addons])
@@ -80,8 +81,9 @@ flowchart LR
     bm -- HUNTSWORN_RARE_SEEN --> tk & other
     bm -- HUNTSWORN_HUNT_STARTED / ENDED --> other
     am -- HUNTSWORN_AMMO --> other
+    as -- HUNTSWORN_ASPECT_AT_PULL --> other
 
-    al & ac & bm & fd & am --> toast
+    al & ac & bm & fd & am & as --> toast
     toast -- HUNTSWORN_TOAST --> dev & other
     print -- HUNTSWORN_PRINT --> dev & other
 ```
@@ -246,6 +248,17 @@ hunter tames a beast, revives the pet or calls it.
 |---|---|---|
 | `module` | string | `"CareButton"` |
 | `state` | string | `"missing"` (no pet out), `"dead"` (it died and its body is gone) or `"passive"` (out, on Passive) |
+
+### `HUNTSWORN_ASPECT_AT_PULL`
+
+Combat started while the hunter runs in Aspect of the Cheetah or the Pack, or
+has no aspect on (and knows one to fight in). Sent by Aspect Check, also with
+its toasts off.
+
+| Field | Type | |
+|---|---|---|
+| `module` | string | `"Aspects"` |
+| `state` | string | `"daze"` (the Cheetah or the Pack) or `"missing"` (none) |
 
 ### `HUNTSWORN_PET_HAPPINESS` (core)
 

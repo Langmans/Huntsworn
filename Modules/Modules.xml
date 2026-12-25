@@ -9,6 +9,7 @@
     <Include file="PetJournal\PetJournal.xml"/>
     <Include file="Broker\Broker.xml"/>
     <Include file="Ammo\Ammo.xml"/>
+    <Include file="Aspects\Aspects.xml"/>
     <Include file="DevScreenshots\DevScreenshots.xml"/>
     <Include file="DevProbe\DevProbe.xml"/>
 </Ui>
