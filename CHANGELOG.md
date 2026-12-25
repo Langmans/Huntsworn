@@ -161,6 +161,9 @@
   belongs on beside Growl (you learn it only once the pet uses it): the toast
   says so, the key and the HuntswornAutocast macro put both on, and once
   learned Cower goes off again. A switch on its page, on by default.
+- Feeding: at a vendor that sells food your pet eats, buys the cheapest that
+  gives the most happiness, up to a set number in your bags (20 by default). A
+  switch on Feeding's page, on by default.
 - Ammo at a vendor: passes over ammo you cannot buy for gold, the reputation
   ammo your standing does not reach and ammo paid in tokens; never buys ammo
   worse than the ammo slot's (no Rough Arrows while you shoot Sharp ones);

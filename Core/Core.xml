@@ -10,6 +10,7 @@
     <Script file="World.lua"/>
     <Script file="Tooltip.lua"/>
     <Script file="Combat.lua"/>
+    <Script file="Vendor.lua"/>
     <Script file="Listen.lua"/>
     <Script file="Debug.lua"/>
     <Script file="Chat.lua"/>

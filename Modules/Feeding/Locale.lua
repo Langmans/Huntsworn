@@ -43,10 +43,17 @@ L.FEEDING_REASON_NOFOOD = "Your bags hold no food it eats. Buy some before you g
 L.FEEDING_NEXT = "Next: %s"
 L.FEEDING_HINT_NO_FOOD = "Your bags hold nothing it eats."
 
+-- Chat, after buying at a vendor. %d: how many; %s: the food.
+L.FEEDING_BOUGHT = "Bought %d %s for your pet."
+
 -- Settings page.
 L.FEEDING_OPTION_CONTENT = "Toast when my pet is content"
 L.FEEDING_OPTION_UNHAPPY = "Toast when my pet is unhappy"
 L.FEEDING_OPTION_NOFOOD = "Toast when the last food it eats is gone"
+L.FEEDING_OPTION_BUY = "Buy pet food at a vendor"
+L.FEEDING_OPTION_BUY_DESC = "At a vendor that sells food your pet eats, buy the cheapest that gives it the most happiness, never food that makes you Well Fed."
+L.FEEDING_OPTION_KEEP = "Food to carry"
+L.FEEDING_OPTION_KEEP_DESC = "How much food for your pet to have in your bags after a visit to a vendor. Food in your bags that is as good counts."
 L.FEEDING_OPTION_RESET = "Put the button back beside the pet"
 
 -- stylua: ignore end

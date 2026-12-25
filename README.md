@@ -214,6 +214,10 @@ it to feed the next food from your bags.
   and sits beside EllesmereUI's pet frame.
 - **Toasts** when your pet becomes content or unhappy, with the food that is
   next, and when the last food it eats leaves your bags. Each has a switch.
+- **At a vendor** that sells food your pet eats, it buys the cheapest that gives
+  the most happiness, until you carry 20 (the page sets the number, or switches
+  it off). Food in your bags that is as good counts; food that makes you Well
+  Fed is never bought.
 
 ### Ammo
 

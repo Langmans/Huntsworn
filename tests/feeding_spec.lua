@@ -394,4 +394,85 @@ describe("Feeding", function()
             assert.are.same({}, seen)
         end)
     end)
+
+    describe("buying at a vendor", function()
+        ---A logged-in hunter with a level 30 pet at a vendor with `sells`, bundles of 5 for 100 copper.
+        ---@param sells number[]
+        ---@param opts TestClientOptions?
+        ---@return table client
+        local function shopping(sells, opts)
+            local client = NewClient(opts):login()
+            client.petLevel, client.merchant = 30, sells
+            for _, itemID in ipairs(sells) do
+                client.merchantOffer[itemID] = { 100, 5 }
+            end
+            return client
+        end
+
+        it("takes the food with the most happiness, the lowest level of it, up to 20", function()
+            for _, era in ipairs({ false, true }) do
+                local client = shopping({ BREAD, JERKY, MYSTERY, MUTTON, WOLF }, { era = era })
+                client:fire("MERCHANT_SHOW")
+                assert.are.same({ { MUTTON, 20 } }, client.bought)
+                assert.is_true(client:printedContains("Bought 20 Mutton Chop for your pet."))
+            end
+        end)
+
+        it("counts the food in the bags that is as good, in whole bundles", function()
+            local client = shopping({ MUTTON })
+            client:stock(MYSTERY, 7):stock(JERKY, 20):fire("MERCHANT_SHOW")
+            assert.are.same({ { MUTTON, 15 } }, client.bought, "7 as good, the jerky is not")
+            client:fire("MERCHANT_SHOW")
+            assert.are.equal(1, #client.bought, "enough now")
+        end)
+
+        it("splits what the page asks into stacks", function()
+            local client = shopping({ MUTTON })
+            client.Addon:GetModule("Feeding"):GetOptions().args.keep.set(nil, 50)
+            client:fire("MERCHANT_SHOW")
+            assert.are.same({ { MUTTON, 20 }, { MUTTON, 20 }, { MUTTON, 10 } }, client.bought)
+        end)
+
+        it("stops at the hunter's money, the vendor's supply and the free slots", function()
+            local client = shopping({ MUTTON })
+            client.money = 250
+            client:fire("MERCHANT_SHOW")
+            assert.are.same({ { MUTTON, 10 } }, client.bought)
+            client = shopping({ MUTTON })
+            client.merchantOffer[MUTTON] = { 0, 1, 3 }
+            client:fire("MERCHANT_SHOW")
+            assert.are.same({ { MUTTON, 3 } }, client.bought)
+            client = shopping({ MUTTON })
+            client.freeSlots = 0
+            client:fire("MERCHANT_SHOW")
+            assert.are.same({}, client.bought)
+        end)
+
+        it("waits for food the client still has to load, while the vendor is open", function()
+            local client = shopping({ JERKY, MUTTON })
+            client.unloadedItems[MUTTON] = true
+            client:fire("MERCHANT_SHOW"):fire("MERCHANT_SHOW")
+            assert.are.same({}, client.bought)
+            client:loadItem(MUTTON)
+            assert.are.same({ { MUTTON, 20 } }, client.bought)
+            client = shopping({ JERKY, MUTTON })
+            client.unloadedItems[MUTTON] = true
+            client:fire("MERCHANT_SHOW"):fire("MERCHANT_CLOSED"):loadItem(MUTTON)
+            assert.are.same({}, client.bought)
+        end)
+
+        it("buys nothing the pet does not eat or the hunter cannot buy, without a pet, or switched off", function()
+            local client = shopping({ BREAD, WOLF, MUTTON })
+            client.merchantTokens[MUTTON] = true
+            client:fire("MERCHANT_SHOW")
+            assert.are.same({}, client.bought)
+            client = shopping({ MUTTON }, { noPet = true })
+            client:fire("MERCHANT_SHOW")
+            assert.are.same({}, client.bought)
+            client = shopping({ MUTTON })
+            client.Addon:GetModule("Feeding"):GetOptions().args.buy.set(nil, false)
+            client:fire("MERCHANT_SHOW")
+            assert.are.same({}, client.bought)
+        end)
+    end)
 end)

@@ -1,7 +1,8 @@
 local _, ns = ...
 
 -- Feeding the pet: the food in the bags it eats, in the order the button (Button.lua) feeds it,
--- and toasts when its happiness drops or the bags run out of food it eats.
+-- toasts when its happiness drops or the bags run out of food it eats, and more of it bought at a
+-- vendor (Buy.lua).
 --
 -- A feeding gives the pet 8, 17 or 35 happiness a bite, by how far the food's item level lies
 -- below the pet's (BITES); food further below gives nothing and is left out. The order: the most
@@ -25,7 +26,7 @@ M.toastTypes = {
     unhappy = L.FEEDING_TOASTTYPE_UNHAPPY,
     nofood = L.FEEDING_TOASTTYPE_NOFOOD,
 }
-M.defaults = { profile = { content = true, unhappy = true, noFood = true } }
+M.defaults = { profile = { content = true, unhappy = true, noFood = true, buy = true, keep = 20 } }
 
 M.FEED_PET = Addon.FEED_PET
 -- The buff on the pet while it eats (the same ID on Classic Era and WoW: Forever).
@@ -53,7 +54,7 @@ end
 ---@param level number
 ---@param petLevel number
 ---@return number
-local function Bite(level, petLevel)
+function M.Bite(level, petLevel)
     for _, step in ipairs(BITES) do
         if petLevel - level <= step.below then return step.bite end
     end
@@ -69,7 +70,7 @@ local wellFed = {}
 ---has not.
 ---@param itemID number
 ---@return boolean
-local function MakesWellFed(itemID)
+function M.MakesWellFed(itemID)
     if wellFed[itemID] ~= nil then return wellFed[itemID] end
     local buff = (Addon.SpellInfo(WELL_FED) or "Well Fed"):lower()
     local found = false
@@ -119,12 +120,12 @@ local function AddSlot(bag, slot, petLevel)
             if M:IsEnabled() then M:Update() end
         end)
     end
-    local bite = level and Bite(level, petLevel) or 0
+    local bite = level and M.Bite(level, petLevel) or 0
     if bite == 0 then return end
     local food = pool[#foods + 1] or {}
     pool[#foods + 1] = food
     food.bag, food.slot, food.itemID, food.count = bag, slot, item.itemID, item.stackCount
-    food.level, food.bite, food.wellFed = level, bite, MakesWellFed(item.itemID)
+    food.level, food.bite, food.wellFed = level, bite, M.MakesWellFed(item.itemID)
     foods[#foods + 1] = food
 end
 
@@ -292,7 +293,15 @@ function M:OnPetState()
 end
 
 -- Not every client has every one; a missing one is skipped.
-local EVENTS = { "BAG_UPDATE_DELAYED", "UNIT_PET", "UNIT_LEVEL", "SPELLS_CHANGED", "UNIT_AURA" }
+local EVENTS = {
+    "BAG_UPDATE_DELAYED",
+    "UNIT_PET",
+    "UNIT_LEVEL",
+    "SPELLS_CHANGED",
+    "UNIT_AURA",
+    "MERCHANT_SHOW",
+    "MERCHANT_CLOSED",
+}
 
 ---Feed Pet learned (or the spellbook changed otherwise): the button again when that changed.
 function M:SPELLS_CHANGED()

@@ -4,5 +4,6 @@
     <Script file="Feeding.lua"/>
     <Script file="Button.lua"/>
     <Script file="FoodList.lua"/>
+    <Script file="Buy.lua"/>
     <Script file="Options.lua"/>
 </Ui>

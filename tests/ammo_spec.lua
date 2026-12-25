@@ -415,7 +415,7 @@ describe("Ammo", function()
         it("buys the best ammo for the level the vendor has, a stack without an ammo bag", function()
             local client = hunter(0)
             client.playerLevel = 12
-            client.merchant = { 117, ROUGH, SHARP, LIGHT_SHOT }
+            client.merchant = { 4540, ROUGH, SHARP, LIGHT_SHOT }
             client:fire("MERCHANT_SHOW")
             assert.are.same({ { SHARP, 200 } }, client.bought)
             assert.is_true(client:printedContains("Bought 200 Sharp Arrow."))
@@ -505,7 +505,7 @@ describe("Ammo", function()
             client:stock(ROUGH, 250)
             client.merchant = { ROUGH }
             client:fire("MERCHANT_SHOW")
-            client.merchant = { 117 }
+            client.merchant = { 4540 }
             client:fire("MERCHANT_SHOW")
             client.merchant, client.ranged = { ROUGH }, SWORD
             client:fire("MERCHANT_SHOW")

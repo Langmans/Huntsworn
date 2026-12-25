@@ -964,7 +964,8 @@ function NewClient(opts)
 
     -- Bag 0 only (client.bag: slot -> { itemID, count }); client.targeting: a spell waits for an
     -- item target; client.cursorItem: the item held on the cursor.
-    client.bag, client.targeting = {}, false
+    -- client.freeSlots: the free slots of bag 0.
+    client.bag, client.targeting, client.freeSlots = {}, false, 10
     function SpellIsTargeting()
         return client.targeting
     end
@@ -992,7 +993,9 @@ function NewClient(opts)
     C_Item = {
         GetItemInfo = function(itemID)
             if client.unloadedItems[itemID] then return nil end
-            if ITEM_NAMES[itemID] then return ITEM_NAMES[itemID], ItemLink(itemID), 1, ITEM_LEVELS[itemID] end
+            if ITEM_NAMES[itemID] then
+                return ITEM_NAMES[itemID], ItemLink(itemID), 1, ITEM_LEVELS[itemID], 0, "", "", 20
+            end
         end,
         IsItemDataCachedByID = function(itemID)
             return not client.unloadedItems[itemID]
@@ -1051,6 +1054,16 @@ function NewClient(opts)
         return client.merchant and client.merchant[index]
     end
     client.merchantLocked, client.merchantTokens = {}, {}
+    -- client.money: the hunter's copper. client.merchantOffer[itemID]: { price, bundle, available };
+    -- 10 copper for 200 without a limit by default.
+    client.money, client.merchantOffer = 1000000, {}
+    function GetMoney()
+        return client.money
+    end
+    local function offer(index)
+        local own = client.merchantOffer[client.merchant and client.merchant[index]] or {}
+        return own[1] or 10, own[2] or 200, own[3] or -1
+    end
     -- A vendor's item as the classic clients give it (Blizzard's MerchantFrame reads name, texture,
     -- price, stackCount, numAvailable, isPurchasable, isUsable, extendedCost), and as WoW: Forever
     -- gives it instead: C_MerchantFrame.GetItemInfo's MerchantItemInfo table.
@@ -1062,14 +1075,24 @@ function NewClient(opts)
     GetMerchantItemInfo = opts.era
             and function(index)
                 local purchasable, tokens = merchantItem(index)
-                return "Item", 133000, 10, 200, -1, purchasable, purchasable, tokens
+                local price, bundle, available = offer(index)
+                return "Item", 133000, price, bundle, available, purchasable, purchasable, tokens
             end
         or nil
     C_MerchantFrame = not opts.era
             and {
                 GetItemInfo = function(index)
                     local purchasable, tokens = merchantItem(index)
-                    return { isPurchasable = purchasable, isUsable = purchasable, hasExtendedCost = tokens }
+                    if purchasable == nil then return nil end
+                    local price, bundle, available = offer(index)
+                    return {
+                        price = price,
+                        stackCount = bundle,
+                        numAvailable = available,
+                        isPurchasable = purchasable,
+                        isUsable = purchasable,
+                        hasExtendedCost = tokens,
+                    }
                 end,
             }
         or nil
@@ -1089,7 +1112,7 @@ function NewClient(opts)
             if bag == 1 and client.ammoBag then
                 return client.ammoBag.free or client.ammoBag.slots, client.ammoBag.type
             end
-            return 0, 0
+            return bag == 0 and client.freeSlots or 0, 0
         end,
         GetContainerItemID = function(bag, slot)
             local item = bag == 0 and client.bag[slot]

@@ -234,6 +234,11 @@
 ---@field OnPetState fun(self: AddonFeeding)
 ---@field button Button the feed button (HuntswornFeedButton)
 ---@field FEED_PET number
+---@field Bite fun(level: number, petLevel: number): number
+---@field MakesWellFed fun(itemID: number): boolean
+---@field BuyFood fun(self: AddonFeeding)
+---@field MERCHANT_SHOW fun(self: AddonFeeding)
+---@field MERCHANT_CLOSED fun(self: AddonFeeding)
 ---@field FeedMacro fun(food: AddonFood): string
 ---@field FoodColor fun(food: AddonFood): number, number, number
 ---@field ToggleFoodList fun(self: AddonFeeding)
