@@ -541,6 +541,7 @@ function NewClient(opts)
         return spellName(entry[1]), entry[2] ~= nil, entry[2] == true
     end
     Enum = {
+        PlayerSwingType = { MainHand = 0, OffHand = 1, Ranged = 2 },
         SpellBookSpellBank = { Player = 0, Pet = 1 },
         LuaCurveType = { Linear = 0, Step = 1, Cosine = 2, Cubic = 3 },
         TooltipDataType = { Item = 0, Spell = 1, Unit = 2, PetAction = 11 },
@@ -1674,6 +1675,8 @@ function NewClient(opts)
     ClassTrainerFrame = newRegion()
     ClassTrainerFrame.shown = false
     PetFrame = newRegion()
+    -- The game's own swing timer for the ranged weapon, WoW: Forever's.
+    SwingTimerRangedFrame = not opts.era and newRegion({ StatusBar = newRegion({ width = 200 }) }) or nil
     -- The world map; its canvas container is what Blizzard anchors the map's corner buttons to,
     -- its canvas (1000 by 667) what zooms with the map. client:showWorldMap shows a map, which
     -- runs OnMapChanged as the client does.

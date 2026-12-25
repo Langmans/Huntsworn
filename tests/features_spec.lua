@@ -11,7 +11,13 @@ describe("Features", function()
     it("are all there on WoW: Forever and Classic Era", function()
         for _, opts in ipairs({ {}, { era = true } }) do
             local features = NewClient(opts):login().Addon.features
-            assert.are.same({ happiness = true, ammo = true, beastTraining = true, beastData = true }, features)
+            assert.are.same({
+                happiness = true,
+                ammo = true,
+                beastTraining = true,
+                beastData = true,
+                swingTimer = not opts.era,
+            }, features)
         end
     end)
 
@@ -29,7 +35,10 @@ describe("Features", function()
     it("keep a module whose game part is missing off and off the settings page", function()
         local client = NewClient({ noHappinessAPI = true, noAmmoSlot = true, noTrainingAPI = true }):login()
         local Addon = client.Addon
-        assert.are.same({ happiness = false, ammo = false, beastTraining = false, beastData = true }, Addon.features)
+        assert.are.same(
+            { happiness = false, ammo = false, beastTraining = false, beastData = true, swingTimer = true },
+            Addon.features
+        )
         for _, name in ipairs({ "Feeding", "FeedEmotes", "Ammo", "AbilityLearned", "BeastMap" }) do
             assert.is_false(Addon:GetModule(name):IsEnabled(), name)
             assert.is_false(Addon:IsModuleOn(name), name)

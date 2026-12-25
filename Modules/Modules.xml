@@ -10,6 +10,7 @@
     <Include file="Broker\Broker.xml"/>
     <Include file="Ammo\Ammo.xml"/>
     <Include file="Aspects\Aspects.xml"/>
+    <Include file="AimMark\AimMark.xml"/>
     <Include file="DevScreenshots\DevScreenshots.xml"/>
     <Include file="DevProbe\DevProbe.xml"/>
 </Ui>

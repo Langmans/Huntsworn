@@ -19,7 +19,7 @@ off on its own, in the game's settings window under **AddOns → Huntsworn**.
 Huntsworn is being put together from separate addons by the same author; the
 modules move in one at a time.
 
-![The nine modules, each a card with what it does and a small example: Autocast Check, Care Button, Ability Learned, Feed Emotes, Feeding, Ammo, Data Broker, Pet Journal and Beast Map; four of them run on every client, the rest on WoW: Forever, Classic Era and Burning Crusade Classic.](docs/images/modules.svg)
+![Nine of the modules, each a card with what it does and a small example: Autocast Check, Care Button, Ability Learned, Feed Emotes, Feeding, Ammo, Data Broker, Pet Journal and Beast Map; four of them run on every client, the rest on WoW: Forever, Classic Era and Burning Crusade Classic.](docs/images/modules.svg)
 
 ## Clients
 
@@ -241,6 +241,13 @@ Pack, where every hit dazes you, or without any aspect (at most every 5
 minutes). It goes once you cast another aspect. The page has a switch for each,
 and makes a macro for your action bar: Aspect of the Hawk in combat, Aspect of
 the Cheetah out of it.
+
+### Aim Mark
+
+WoW: Forever has a swing timer for your bow or gun (Edit Mode, Swing Timer). Aim
+Mark adds what that bar does not say: the last half second before each Auto Shot,
+when you must stand still. Orange, and red while you move. It is part of the
+game's bar, so it takes that bar's place, size and ElvUI look.
 
 ### Data Broker
 

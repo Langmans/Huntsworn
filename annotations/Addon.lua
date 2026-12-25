@@ -258,6 +258,15 @@
 ---@field ApplyButton fun(self: AddonFeeding)
 ---@field GetOptions fun(self: AddonFeeding): table
 
+---The game's swing timer bar for the ranged weapon (WoW: Forever).
+---@class SwingTimerRangedFrameType
+---@field StatusBar StatusBar
+
+---@class AddonAimMark: AddonModule
+---@field mark? Texture on the game's bar, made for a hunter on the first enable
+---@field PLAYER_STARTED_MOVING fun(self: AddonAimMark)
+---@field PLAYER_STOPPED_MOVING fun(self: AddonAimMark)
+
 ---Aspect Check's saved settings, its namespace's profile.
 ---@class AddonAspectsSettings
 ---@field daze boolean toast when combat starts in a running aspect
@@ -1092,7 +1101,7 @@
 ---@field L table<string, string> the AceLocale strings
 ---@field db AceDBObject-3.0 HuntswornDB; profile.modules[name] holds each module's switch
 ---@field modules table<string, AddonModule> AceAddon's own module table, by name
----@field features {happiness: boolean, ammo: boolean, beastTraining: boolean, beastData: boolean} what the client's game has (Core\Features.lua)
+---@field features {happiness: boolean, ammo: boolean, swingTimer: boolean, beastTraining: boolean, beastData: boolean} what the client's game has (Core\Features.lua)
 ---@field C AddonCompat the modern pet, spellbook and tooltip API on every client (Core\Compat.lua)
 ---@field optionsCategoryID string|number the settings page, for Settings.OpenToCategory
 ---@field moduleCategoryIDs table<string, string|number> each module's page, by module name
