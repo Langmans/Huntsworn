@@ -9,3 +9,5 @@ starts without any aspect (at most every 5 minutes). Both go once you cast
 another aspect. The page has a switch for each, one to hear of the Cheetah and
 the Pack as soon as combat starts, and makes a macro for your action bar: Aspect of the Hawk in combat, Aspect of
 the Cheetah out of it.
+
+![A mob after you within 15 yards while you run in Aspect of the Cheetah, and the toast that says every hit dazes you](../images/modules/aspect-check.svg)

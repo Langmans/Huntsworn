@@ -12,3 +12,5 @@ map pin), right-click for its page. At a vendor that sells your kind, it buys
 the best ammo for your level: enough to fill your quiver or ammo pouch, or
 the stacks set on its page without one (1 by default). Hunters with a bow,
 gun or crossbow only.
+
+![The ammo count in a data bar: white, orange below 500 and red below 250, and its tooltip with how long it lasts and the nearest vendor](../images/modules/ammo.svg)

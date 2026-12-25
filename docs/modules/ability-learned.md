@@ -10,6 +10,8 @@ Dust Cloud, Mine!, Pinch, Savage Rend, Sonic Blast, Swipe, Tendon Rip and Web.
 What a pet trainer sells, and anything learned while a trainer window is open,
 does not.
 
+![Three toasts: a new pet ability learned from a pet, training points for a level, and a loyalty level lost](../images/modules/ability-learned.svg)
+
 - **Training points**: a toast when your pet gains training points, naming
   why: "Fluffy reached level 16" or "Fluffy now has loyalty level 5
   (Faithful)", with the points gained and how many are free for Beast

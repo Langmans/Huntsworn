@@ -2,6 +2,8 @@
 
 Growl or Cower on autocast, as fits what you are doing:
 
+![On your own Growl is on and Cower off, in a dungeon group the other way round; a toast says what does not fit and which key sets it right](../images/modules/autocast-check.svg)
+
 | When | Growl | Cower |
 | --- | --- | --- |
 | In a dungeon or raid group: the tank holds the mobs | off | on |

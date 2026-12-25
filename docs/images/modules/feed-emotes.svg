@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 132" width="720" height="132" font-family="Verdana, Segoe UI, Arial, sans-serif">
+<title>Chat with two emotes: Aldric feeds Fluffy some Mystery Meat, with a line about it</title>
+<rect width="720" height="132" rx="10" fill="#1b1d26"/>
+<rect x="20" y="18" width="680" height="96" fill="#0c0d12" stroke="#000"/><g transform="translate(34 34) scale(0.625)"><rect width="48" height="48" fill="#191c22" stroke="#000" stroke-width="2.4"/><path d="M10 30Q8 14 24 11t15 13-15 15-14-9z" fill="#b84a34"/><path d="M15 29q0-11 11-13" stroke="#ffb8a0" stroke-width="3" fill="none"/><circle cx="29" cy="27" r="4" fill="#fff"/></g><text x="78" y="46" font-size="13" fill="#ff8040" >Aldric feeds Fluffy some [Mystery Meat]. Tastes like well-aged gnome.</text><text x="34" y="88" font-size="11.5" fill="#8a90a2" >Another line each time: for the food, the family, a male or a female, or one of your own.</text>
+</svg>

@@ -8,6 +8,8 @@ pet and the macro picks Call Pet. The button remembers that the pet died, in
 combat too and across a relog, and casts Revive Pet until the pet lives again.
 Shift still forces Revive Pet and Ctrl Call Pet.
 
+![One key: Mend Pet while your pet lives, Revive Pet when it is dead, Call Pet when it is not out; and a toast when your pet dies](../images/modules/care-button.svg)
+
 - Press it with the key binding (Esc > Options > Keybindings > AddOns >
   Huntsworn > "Care Button: mend, revive or call pet"), with the **HuntswornCare**
   macro Huntsworn makes for each hunter the first time, or click it **on

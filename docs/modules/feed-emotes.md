@@ -4,6 +4,8 @@ A random `/emote` every time you feed your pet, the way Feed-O-Matic did in
 2008: "Langmans feeds Fluffy some Mystery Meat. Tastes like well-aged gnome."
 **Off until you switch it on**: others in range see the emotes.
 
+![Chat with two emotes: Aldric feeds Fluffy some Mystery Meat, with a line about it](../images/modules/feed-emotes.svg)
+
 - It works with any way of feeding (Feed Pet: Forever's button, a macro, the
   spellbook and a click on food, dragging food onto the pet) and names the
   food as a clickable item link.

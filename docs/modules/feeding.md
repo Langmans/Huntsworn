@@ -3,6 +3,8 @@
 A button beside your pet's portrait, there while your pet is not happy: click
 it to feed the next food from your bags.
 
+![A pet frame with a food button beside it in a yellow border, and the list of food a right-click opens, best first](../images/modules/feeding.svg)
+
 - **The order**, in its tooltip: food that gives the most happiness first
   (food far below your pet's level gives less, or nothing, and is left out),
   then the lowest level, so the better food lasts; then the smallest stack.
