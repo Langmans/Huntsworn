@@ -194,7 +194,11 @@ A random `/emote` every time you feed your pet, the way Feed-O-Matic did in
   language's own (`{he}`, `{boy}`, `{his}` in English), conditions in front
   (`[cat,fish] Good hunter!`, or the boxes above the new line), a chance of an
   own line, a fallback when none fits, and one list shared by all characters
-  if you want. An example button prints an emote only to you.
+  if you want. A tick switches a line off without losing it.
+- The built-in lines have a tick per kind (every pet, males or females, the
+  food, the family, small scenes, varied first sentences): untick what you do
+  not want said, or all of them to use only your own.
+- An example button prints an emote only to you.
 
 ### Feeding
 

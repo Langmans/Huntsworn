@@ -425,11 +425,13 @@
 ---@field petName boolean always the pet's name, never he/she
 ---@field customChance number 0: every fitting line counts the same; else the share of emotes that wants an own line
 ---@field customFallback boolean a built-in line when an own one is wanted but none fits
+---@field builtIn table<string, boolean> the kinds of built-in lines in use: any, sex, food, family, whole, openings
 
 ---FeedEmotes' per-character data, its namespace's char.
 ---@class AddonFeedEmotesChar
 ---@field sharedLines boolean use the account-wide own lines (global.customLines)
 ---@field customLines string[] this character's own lines
+---@field linesOff table<string, true> the ones switched off, by their text (global.linesOff for the shared ones)
 ---@field petSex table<number, number> pet number -> 2 male or 3 female
 
 ---What a pronoun placeholder becomes: by the pet's sex, and with the sex unknown a format with %s
@@ -491,6 +493,7 @@
 ---@field Char fun(self: AddonFeedEmotes): AddonFeedEmotesChar
 ---@field LinesInUse fun(self: AddonFeedEmotes): AddonEmoteLines
 ---@field CustomLines fun(self: AddonFeedEmotes): string[]
+---@field LinesOff fun(self: AddonFeedEmotes): table<string, true>
 ---@field PetSex fun(self: AddonFeedEmotes): number?
 ---@field ChoosePetSex fun(self: AddonFeedEmotes, sex: number?): boolean
 ---@field PrunePetSex fun(self: AddonFeedEmotes)

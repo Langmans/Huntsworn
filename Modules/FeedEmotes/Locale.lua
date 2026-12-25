@@ -15,7 +15,8 @@ L.FEEDEMOTES_DESC = "Sends a silly /emote every time you feed your pet, Feed-O-M
 L.FEEDEMOTES_OPTION_PET_NAME = "Always use the pet's name"
 L.FEEDEMOTES_OPTION_PET_NAME_DESC = "Name the pet instead of saying he or she."
 L.FEEDEMOTES_OPTION_TEST = "Show an example"
-L.FEEDEMOTES_OPTION_TEST_DESC = "Prints an emote about Mystery Meat in your own chat window only; nothing is sent."-- The pet's sex: the game does not tell it for a hunter pet, so the player picks it per pet.
+L.FEEDEMOTES_OPTION_TEST_DESC = "Prints an emote about Mystery Meat in your own chat window only; nothing is sent."
+-- The pet's sex: the game does not tell it for a hunter pet, so the player picks it per pet.
 L.FEEDEMOTES_OPTION_SEX = "Your pet's sex"
 -- %s: the summoned pet's name.
 L.FEEDEMOTES_OPTION_SEX_FOR = "Sex of %s"
@@ -24,6 +25,18 @@ L.FEEDEMOTES_OPTION_SEX_NONE = "Summon your pet to choose its sex."
 L.FEEDEMOTES_OPTION_SEX_GAME = "From the game"
 L.FEEDEMOTES_OPTION_SEX_MALE = "Male"
 L.FEEDEMOTES_OPTION_SEX_FEMALE = "Female"
+
+-- The kinds of built-in lines, one tick each.
+L.FEEDEMOTES_OPTION_BUILTIN = "Built-in lines"
+L.FEEDEMOTES_OPTION_BUILTIN_DESC = "Which of Huntsworn's lines may be said. With all of them off, an emote is the plain first sentence and one of your own lines, if one fits."
+L.FEEDEMOTES_BUILTIN_ANY = "For every pet"
+L.FEEDEMOTES_BUILTIN_SEX = "For males or females"
+L.FEEDEMOTES_BUILTIN_FOOD = "About the food"
+L.FEEDEMOTES_BUILTIN_FAMILY = "For the pet's family"
+-- An emote that is one small scene, without "feeds Fluffy some Mystery Meat." in front.
+L.FEEDEMOTES_BUILTIN_WHOLE = "Small scenes"
+-- Other first sentences than "feeds Fluffy some Mystery Meat."
+L.FEEDEMOTES_BUILTIN_OPENINGS = "Varied first sentence"
 
 -- Your own lines.
 L.FEEDEMOTES_OPTION_OWN = "Your own lines"
@@ -45,6 +58,9 @@ L.FEEDEMOTES_OPTION_COND_FAMILY = "Only for these families"
 -- Above the list. %d: the number of lines in it.
 L.FEEDEMOTES_OPTION_LIST_OWN = "Lines for this character (%d)"
 L.FEEDEMOTES_OPTION_LIST_SHARED = "Lines shared by all characters (%d)"
+-- The tick in front of a line in the list.
+L.FEEDEMOTES_OPTION_ON = "On"
+L.FEEDEMOTES_OPTION_ON_DESC = "Unticked, the line stays in the list but is not said."
 -- One line in the list, edited in place. %d: its number.
 L.FEEDEMOTES_OPTION_LINE = "Line %d"
 L.FEEDEMOTES_OPTION_REMOVE = "Remove"

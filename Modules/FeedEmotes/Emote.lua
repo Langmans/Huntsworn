@@ -30,36 +30,36 @@ local function SituationOf(itemID)
     }
 end
 
----The lines that fit feeding the current pet this item: the player's own whose conditions hold
----(without their conditions), and the built-in ones. A line with {food} needs the food's name; so
----do the whole sentences (emotes.whole, emotes.wholeFamily), which join only when it is known.
+---The lines that fit feeding the current pet this item: the player's own that are on and whose
+---conditions hold (without their conditions), and the built-in ones of the kinds in use.
+---A line with {food} needs the food's name; so do the whole sentences (emotes.whole,
+---emotes.wholeFamily), which join only when it is known.
 ---@param itemID number?
 ---@param foodName string?
 ---@return string[] own
 ---@return string[] builtIn
 function M:LinePools(itemID, foodName)
-    local emotes = self:LinesInUse().emotes
+    local emotes, use, off = self:LinesInUse().emotes, self:Settings().builtIn, self:LinesOff()
     ---@type string[], string[]
     local own, builtIn = {}, {}
     local situation = SituationOf(itemID)
     for _, line in ipairs(self:CustomLines()) do
         -- A saved line with a tag this version does not know is skipped.
         local tags, text = self.ParseCustomLine(line)
-        if tags and self.ConditionsHold(tags, situation) and (foodName or not text:find("{food}", 1, true)) then
-            own[#own + 1] = text
-        end
+        local fits = tags and not off[line] and self.ConditionsHold(tags, situation)
+        if fits and (foodName or not text:find("{food}", 1, true)) then own[#own + 1] = text end
     end
-    Append(builtIn, emotes.any)
-    if situation.sex == SEX.male then
+    if use.any then Append(builtIn, emotes.any) end
+    if use.sex and situation.sex == SEX.male then
         Append(builtIn, emotes.male)
-    elseif situation.sex == SEX.female then
+    elseif use.sex and situation.sex == SEX.female then
         Append(builtIn, emotes.female)
     end
     local group = itemID and self.FoodGroups[itemID]
-    if group then Append(builtIn, emotes.food[group]) end
-    if situation.foodType and emotes.foodType then Append(builtIn, emotes.foodType[situation.foodType]) end
-    if situation.family then Append(builtIn, emotes.family[situation.family]) end
-    if foodName then
+    if use.food and group then Append(builtIn, emotes.food[group]) end
+    if use.food and situation.foodType and emotes.foodType then Append(builtIn, emotes.foodType[situation.foodType]) end
+    if use.family and situation.family then Append(builtIn, emotes.family[situation.family]) end
+    if use.whole and foodName then
         Append(builtIn, emotes.whole)
         if situation.family and emotes.wholeFamily then Append(builtIn, emotes.wholeFamily[situation.family]) end
     end
@@ -93,7 +93,7 @@ function M:PickLine(itemID, foodName)
     elseif math.random(100) <= settings.customChance then
         pool = (#own > 0 or not settings.customFallback) and own or builtIn
     else
-        -- A language always has built-in lines; own ones stand in if it ever has none.
+        -- Own lines stand in where no built-in one fits or none is in use.
         pool = #builtIn > 0 and builtIn or own
     end
     if #pool == 0 then return nil end
@@ -163,8 +163,8 @@ end
 local function Opening(pet, food, article)
     local lines = M:LinesInUse()
     if not food then return lines.feedNoFood:format(pet) end
-    local openings = lines.emotes.openings or {}
-    local chosen = openings[math.random(#openings + 1)]
+    local openings = M:Settings().builtIn.openings and lines.emotes.openings
+    local chosen = openings and openings[math.random(#openings + 1)]
     if chosen then return M:FillPlaceholders(chosen, pet, food, article) .. " " end
     local feed = lines.feed
     if type(feed) == "function" then return feed(pet, food) end

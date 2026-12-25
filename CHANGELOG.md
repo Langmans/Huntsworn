@@ -161,6 +161,8 @@
   belongs on beside Growl (you learn it only once the pet uses it): the toast
   says so, the key and the HuntswornAutocast macro put both on, and once
   learned Cower goes off again. A switch on its page, on by default.
+- Feed Emotes: a tick per kind of built-in line (small scenes, lines about the
+  food, ...), and one per line of your own, to switch it off without losing it.
 - Aim Mark, a new module for WoW: Forever: the last half second before each Auto
   Shot, when you must stand still, marked on the game's own ranged swing timer;
   red while you move.

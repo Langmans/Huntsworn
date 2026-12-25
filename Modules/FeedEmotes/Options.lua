@@ -1,7 +1,8 @@
 local _, ns = ...
 
 -- FeedEmotes' page in the settings window (Huntsworn > Feed Emotes): the pet's name or he/she, the
--- pet's sex, an example, and the player's own lines with their conditions, edited in place.
+-- pet's sex, an example, the kinds of built-in lines in use, and the player's own lines with their
+-- conditions, edited in place and switched on and off.
 
 ---@type Addon
 local Addon = ns
@@ -99,6 +100,37 @@ local function SexChoice()
     }
 end
 
+---The kinds of built-in lines, each with a tick.
+---@return table
+local function BuiltInKinds()
+    return {
+        type = "multiselect",
+        name = L.FEEDEMOTES_OPTION_BUILTIN,
+        desc = L.FEEDEMOTES_OPTION_BUILTIN_DESC,
+        order = 4,
+        values = {
+            any = L.FEEDEMOTES_BUILTIN_ANY,
+            sex = L.FEEDEMOTES_BUILTIN_SEX,
+            food = L.FEEDEMOTES_BUILTIN_FOOD,
+            family = L.FEEDEMOTES_BUILTIN_FAMILY,
+            whole = L.FEEDEMOTES_BUILTIN_WHOLE,
+            openings = L.FEEDEMOTES_BUILTIN_OPENINGS,
+        },
+        ---@param _ table
+        ---@param kind string
+        ---@return boolean
+        get = function(_, kind)
+            return M:Settings().builtIn[kind]
+        end,
+        ---@param _ table
+        ---@param kind string
+        ---@param on boolean
+        set = function(_, kind, on)
+            M:Settings().builtIn[kind] = on
+        end,
+    }
+end
+
 ---@return table
 function M:GetOptions()
     local petNameGet, petNameSet = Setting("petName")
@@ -131,6 +163,7 @@ function M:GetOptions()
                 end)
             end,
         },
+        builtIn = BuiltInKinds(),
         own = { type = "header", name = L.FEEDEMOTES_OPTION_OWN, order = 10 },
         ownDesc = {
             type = "description",
@@ -203,10 +236,25 @@ function M:GetOptions()
         none = { type = "description", name = L.FEEDEMOTES_OPTION_NONE, order = 31, hidden = #lines > 0 },
     }
     for index, line in ipairs(lines) do
+        args["on" .. index] = {
+            type = "toggle",
+            name = L.FEEDEMOTES_OPTION_ON,
+            desc = L.FEEDEMOTES_OPTION_ON_DESC,
+            order = 100 + 3 * index,
+            width = "half",
+            get = function()
+                return not M:LinesOff()[line]
+            end,
+            ---@param _ table
+            ---@param on boolean
+            set = function(_, on)
+                M:LinesOff()[line] = not on or nil
+            end,
+        }
         args["line" .. index] = {
             type = "input",
             name = L.FEEDEMOTES_OPTION_LINE:format(index),
-            order = 100 + 2 * index,
+            order = 101 + 3 * index,
             width = "double",
             get = function()
                 return line
@@ -220,7 +268,7 @@ function M:GetOptions()
         args["remove" .. index] = {
             type = "execute",
             name = L.FEEDEMOTES_OPTION_REMOVE,
-            order = 101 + 2 * index,
+            order = 102 + 3 * index,
             func = function()
                 M:RemoveCustomLine(index)
             end,

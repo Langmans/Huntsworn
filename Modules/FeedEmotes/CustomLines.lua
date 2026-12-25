@@ -156,7 +156,12 @@ function M:ReplaceCustomLine(index, text)
     local lines = self:CustomLines()
     if not lines[index] then return false, L.FEEDEMOTES_NO_SUCH:format(index) end
     local ok, result = Prepare(text, nil, index)
-    if ok then lines[index] = result end
+    if ok then
+        local off, old = self:LinesOff(), lines[index]
+        local wasOff = off[old]
+        off[old], lines[index] = nil, result
+        off[result] = wasOff
+    end
     return ok, result
 end
 
@@ -166,6 +171,7 @@ end
 function M:RemoveCustomLine(index)
     local lines = self:CustomLines()
     if not lines[index] then return nil end
+    self:LinesOff()[lines[index]] = nil
     return table.remove(lines, index)
 end
 

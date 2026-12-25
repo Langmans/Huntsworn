@@ -16,10 +16,15 @@ M.description = L.FEEDEMOTES_DESC
 M.requires = { "happiness" } -- Feed Pet went with happiness
 M.enabledByDefault = false
 M.defaults = {
-    profile = { petName = false, customChance = 0, customFallback = true },
+    profile = {
+        petName = false,
+        customChance = 0,
+        customFallback = true,
+        builtIn = { any = true, sex = true, food = true, family = true, whole = true, openings = true },
+    },
     -- petSex: pet number (Huntsworn.PetNumber) -> Huntsworn.sex.male or .female, where the player chose.
-    char = { sharedLines = false, customLines = {}, petSex = {} },
-    global = { customLines = {} },
+    char = { sharedLines = false, customLines = {}, linesOff = {}, petSex = {} },
+    global = { customLines = {}, linesOff = {} },
 }
 
 M.FEED_PET = Addon.FEED_PET
@@ -49,6 +54,15 @@ function M:CustomLines()
         return self.db.global.customLines --[[@as string[] ]]
     end
     return self:Char().customLines
+end
+
+---The lines of CustomLines that are switched off, by their text.
+---@return table<string, true>
+function M:LinesOff()
+    if self:Char().sharedLines then
+        return self.db.global.linesOff --[[@as table<string, true>]]
+    end
+    return self:Char().linesOff
 end
 
 ---The summoned pet's sex: Huntsworn.sex.male or .female, nil when unknown. The player's choice for
