@@ -52,7 +52,7 @@ Forever, Move Fast, TomTom, the game's own map pin, or a map pin link in chat).
   first. On Classic the roles are named Offense, Defense and General, or
   Ferocity, Tenacity and Cunning with that switch on the Beast Map page.
 
-  ![The Abilities tab: Bite's ranks, the ones known in green, each missing rank's nearest teacher with a hunt button](../images/abilities-tab.webp)
+  ![The Abilities tab: per pet ability how many ranks you know, whether a beast at your level teaches the next one now, the pet level it needs, its nearest teacher and how far that is](../images/abilities-tab.svg)
 - **Rare alarm**, also without HandyNotes: a toast with the raid warning
   sound when a rare beast that teaches a rank you lack comes in sight (on the
   minimap, as a nameplate, your target or under the mouse), once per spawn.

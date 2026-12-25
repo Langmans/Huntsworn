@@ -9,17 +9,20 @@ took), and the abilities it had the last time it was out, so your stabled
 pets are there too, with the ranks each could still teach you. Hover your
 pet or its portrait for the short version in its tooltip.
 
-In Huntsworn's window, the Pets tab lists them, the newest tame first and the
-pets you no longer have under Past pets, with a card for each: its model (drag
+In Huntsworn's window, the Pets tab lists them in a grid with their stats, the newest tame
+first and the pets you no longer have below them, with the day you released them. Filter
+and sort it as you like; a click on a pet opens its card: its model (drag
 to turn it), level, loyalty, its specialization (Ferocity, Cunning or Tenacity;
 before Wrath its category and modifiers), the journal, and its abilities, the ones it
 could still teach you in green. Visit a stable master once: Huntsworn then
 knows your stabled pets' models and names too. The Stable tab puts all your
 pets side by side, with how many ranks each could still teach you.
 
-![The Pets tab: a boar's card with its loyalty, family modifiers, training advice choice, journal and abilities](../images/pets-tab.webp)
+![The Pets tab: a filter box over a grid of every pet with its family, level, loyalty, stats, training points, and when it was tamed and released; the pet out in white, the others grey](../images/pets-tab.svg)
 
-![The Stable tab: each pet you have, with its model, loyalty and abilities](../images/stable-tab.webp)
+![A pet's card: Back, a boar's name, model, level, loyalty and specialization, the choice of training advice, when it came, what it eats, the time out together, its deaths and its abilities](../images/pet-card.svg)
+
+![The Stable tab: a card for each pet you have, with its level, loyalty, specialization, abilities and how many ranks it could still teach you](../images/stable-tab.svg)
 
 ## Options
 

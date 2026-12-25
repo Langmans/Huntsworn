@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="11" fill="#fff">
+<title>The Abilities tab: per pet ability how many ranks you know, whether a beast at your level teaches the next one now, the pet level it needs, its nearest teacher and how far that is</title>
+<style>.gold{fill:#ffd100}.dim{fill:#999}.mid{text-anchor:middle}.right{text-anchor:end}</style>
+<defs><image id="Bite" width="16" height="16" href="data:image/webp;base64,UklGRhADAABXRUJQVlA4IAQDAABQDgCdASogACAAAQAcJbACdMoRwN6N+MHJn7bGAXVIEA3AHkAeqf6kvoLfrB1n/lR4AJs++geAPgX73+quSge0eMD6Jv7n5594N3l6jf9T/0/piZ1PpT/q+4b+qP/IIfYWJ2hg4ZydVHsTNvpxXkBtPfLKsw7OVkddqQAA/u+sBt3n+j+fjui3O0PT/owCH08+MgurlsMd0RwNv9oOljS9N6BroGa/SpjgUSOs9zOUyBsFy69sQDNvtL4GO8Q83tVByQ8HSZm678YI9yZJacFt+Dod/D6c/4r2vN1bz/+EFSfTX/Ky1ODahsrfXFsrenfWWvc0q/+UBifmN1/1HQUXlTVN//7MWhh+koNABXjIWk8ZVabyNPKnqi1/+Nycv2S9+/aum7w/xZn2KDqixj9rVit8458ytrUQPpH/VpHybH4Z5+eOgAMF4i6aZKdAt8Ku9DL3mv7Pr0EApAdvm5UCi+jdxXwph0evnqM1O1LOWaprUnuX14oK3FGtZ9b1SG8NTXUphiVvY/p4dyP+f4q/8fQO+tWYZUWo+7vNh1zdyFMRQBMjl0HuFMMbOd+Jw8MH43uQtW/NX6YrQWaZzYfpaHGiGL+bgfeKMpjhKXzvFmPBeLj5v4ixN+q6seMwN67gdRTVz+K/V6px79bpyKjy8ol/NY4HPtp+CTwkWG8abtJN3DwHxQ4W7ZEB63DrQWsNiCnJKxgaR+my32IX/qkITLFsUr56INnIzPEb2u55Xt7cwSbx/sfk532ZFUj2qNVfLoL96bM4wSw9NDbSytqdvbF6R5P+3Pmp/xao2Fmdvqjkk8jkKY5dUETP+Q5mtXHAJZmLE06ksqE1Rwrj/ll66CinHP+58q9vra1nNaVbjD9szpSjj764SOvaQYxxLHp6TFanH/mT9/ho5wJ8pIwngyhozB+66IaqHz5EkziHrf/OH9iIjf2XupyWSBIqju0R7+4BYXqJG+UIKRP6VyUzPZvh4icNonA48NeNpqElLto/po6zuOAD/kjtab527IpXLgAA"/><image id="Charge" width="16" height="16" href="data:image/webp;base64,UklGRvIBAABXRUJQVlA4IOYBAAAwCQCdASogACAAPkkai0QioaEb/VQAKASEoAuzM0OmWgNs7NIU+CZiBANKVMy8cv0l7Ae6ANUmX5OBZV3qWVLS8TLSYhrHlzvsho6WJH7zwfIAAP7//j1GypdJg0p3XI3fDhvkEvYmRQ1/wzqUjAWMn5uMXuz+0gSh6+J/UUBazEX3wQlfNwVyRL+P/gZzCMx08c+8n40aKpMXuJ3qp/8p7nI8v5wA04XNozpmZ/8c9FHT99QAOR6p5nF9PpzwErC/W9JZlSz14PJCjH85duyfN6VeMFB8S8CUqWvh9VrificFAYDpfc4tMoCT4j32Hw2o7qJqxSMIY+LlL0Fz6LbNDWXQFHhg/dk/mhaeWxbCjBIP0EnZId2CUlp/pW5b/15w+jAnNNnLdgXEiV5a8kaso0CC6V4D1bTpERGkimgpp3yVW56DBLUJAB+hI4PVYsD7xbcnhsGEdlTOUKrEuqMjFnbcjEsP1kTD/SBNqNxEQwPND/bhwmJ8IdN3P5cQg1ow1z6JNFF86FdrbMXGCBVSEUfxIi0XEipBHZZLgBH3AFCqmjUvzWtsofmS873z7vLiCXGS04NwRmPla4V8aoow7iUTE98C22kmO6rVccR0IWzfKy9tZnIFgfCxPHBP36erSkSAAAA="/><image id="Claw" width="16" height="16" href="data:image/webp;base64,UklGRngCAABXRUJQVlA4IGwCAACwCwCdASogACAAPkUcikQioaEb9AAoBES2AE6ZQjqD12mT4C22Au4D0APLS9iv9qv2Z9nSlbfh8ef/AO+Q4OXna9CfPW9Kq8Jx/kemu4uP/Difo87mecAP/CDUesJRyx3PeXffAQAA/v/+SWWG6KwEzEYS+NUKA22lGhKCZkMB/EZgDmHZbGytwpVSkuwr/A85D6DkDU+lhdBFa0vr127XR8lN3rmev85+BZ23J1sy3/WCf3TP/hAWn+uN8L3Bb+upTL4s1f/8Rp/9vWQjN3JhLOjZ+dCNuWTEjglZ79ZVXI7+ht/wDBj9tP48Y713/75qy77+VvvMm/KkW9WN6X78qveVyYMz32LCT5ntfRqpZirNI7RL4WiL2+7Dx7lRqr+2I0WiOkVehGdOcqPENVOsJggOIjRxIknJ47UwuOE0WmetUIfRBsx/8fqvK576Y/NrQBZMlTG1s+sFkETTtBXQj6dmGwhRie1/Xj2/txxy3DOoKOed6kpyOnKafYYJgh1V3kVQ7tp+DRX+oBl0R/xuT/xUH8dT+P8WpGWCLz/69hd3+R9H+I0ZnS1/PgYe9WKzHficDBSKhY8w8m6GzF8ZKMfwIKQ6XyaOu+Pmu98HEWrJgfIJPRCVC6AaC7k7RZhFo5D/2/xoz4nnkfkeFSeIPS33Zb+HqV71yVMIfamEi+pQ6uR6A+kOLziT+DgdsWswf+XIZbiSVY8K/vYh8E8u4MEO8vLyRVTP8N1v+4tsiIsJizTcRd5b1L+b9pwUBtQGbxn//xYUBo9HEbpxp51wY12SDLHGFzMR8UdEaVTMiLl7+h/dq2HEUAAAAA=="/><image id="Cower" width="16" height="16" href="data:image/webp;base64,UklGRpQCAABXRUJQVlA4IIgCAAAwDQCdASogACAAPk0eikQioaEYBgAoBMS2AE6ZQjqDxj8TeWDcN4E5M5wHibdJjcMegB/lf7N1jH63exB5ansYftn6W9LRjpNB61EX+z9LXOa9G+wR+rH/BFMen3xtQ/YJv+MGioUtY4KGZyaSYxm3wwAA/vx25qfdhXPqxn/JrN5dl7Y7CYzfx0iV8DeBconcz/cj/1A0d+0r4E1qc/xq70HOMqDC/M/3L4M36nanA4658s0JEPbSTr4Vdg3GgBIdG3ei7+kLHXb9vpsO2g/qJNoW5eRbY//g1QqUUYnugpOOcJi76+bJ2P/xNS2pwUlGvIWU2ecAoDXKuQ7Dan+Wrf+1JzFF9srA9Jbul4a/iao8mbURknrpbcYFUcW7hRZ81zin7jaHGUEkZ1qu/6//yi2L0DFwKLJqt59AKJ96xdppLY99zPZdq1YvMKZYjCLyRfH/v+eR2BX9CA6GrWtZJHNz2/acZhb2b5VJbPh7bOXtff4DnUSomXtjAJ7GASkf9IaiaRc2aR+jJtHlqlweI6UdBm3W/NUcAw/hq4uOS7W/jIxQa7CRv7mchX/qgXxP5pBFPokyO9+TfxOVTF+C2ZlIieSU6JyndtXvS6CZafKBIymr3HbJVowHV/VtymFXmMyech05+iy1YHM0nORS6ulg7ySsdSLlj/OqCKO1lzUpIZjVpnuWhN9cNU/DUTxYhok7J/H5Yag5/A7Iw6PH3cPeAYmd+Mx71fF8Oy/6N7HW1KXtraPl4dQAJG9V4LE5XYfrgKJaVoBgkvO3vdl19EbubRt/RJwt0bKOWdB7Av9d19bfL9UMDn34tOfkX53KuRFQYh7eB04mgsn/bJzxJQ2oV06D4AA="/><image id="Dash" width="16" height="16" href="data:image/webp;base64,UklGRugCAABXRUJQVlA4INwCAADQDwCdASogACAAPkUYiUQioaEb9AAoBES2AE6ZQjzPxr8OeWS2bbDOBBgPEO/snOAeoD9M/9h/dOEA/bHrAPQA8or9ufgp/ar0av/tggmzv6f4A+HnvrGDIuzE/9i3gjGf+btgUx3yH/UO/3JeGcyiEmipwgZiDhTxpH98+GX7Q1/SP+wRm4gA/vY7P0XSq+JuKByShO/9i91OO9ItdVeVehzl0/9bTJpoM2D7Af776qww7cx+6Jl+e4w1nNV125LvKo+0wCgXW7eCN97CmiXUMMCjotHE3B6tEh8oD2x3B6dWEOD1mKvf/arPJze/qkRpqI+YtgtcIaz4sBb1x8MtMRvtzf/+bhKabczI8Qp84KM/PTnGwxBzRj1F+mPtaloNtY9+vlxvL6XUz8I7HgBIPBowxrVZWn1RsatmJzB8yH7/YvCYm7i46XXLnzKi1s1PGQWf+35fuDn98i0xBEaoYnUVDdoic2hoEQlNMiPgQvoB1ou/51pz8+8gu/ykqSmXnxUDueUUJWKh+pK8e3VX/pahj83nUMp7bJJKes76b72qtiNg1fyE/L9pH/nrHs1tEmyieQ1Bfpc5yhnxoHBy53tYLGbxZgwT4+akjsyLWXLTU3iRJ2FvOloTZDfAmT6tHWUArVnlA5pbfLAfIhbPx+dNixVOD4wFmzyWNxFAGDNIhf+krDuL+WvmOEW1H+bHe4/YFteGN3mdumMn64rxFkS0XhMP71YWnORho/zyhl4W1zWf9ndDC1iQFTGKZRTaCwvqse5V7SLVhVRQNoKKhrLlf+XTNu25PIkovEpXqmKIAG0cTfqqgFfe5BK1ZD6ZI3eFxfA/n2gR5zrVL15nbNwdQBChsbD9LUf3nzbWlKgbq+VHFrNh7qofiNJa6LvGdkjX0jhH1bjj/C5/xJQZmR4y0BaDg4PQkiifjHi/Y9k9a2hexTFNRU6/zR9QcNk/7znpsT8nf0ugAAA="/><image id="DemoralizingScreech" width="16" height="16" href="data:image/webp;base64,UklGRiICAABXRUJQVlA4IBYCAAAwCgCdASogACAAPlEkj0WjoiEUBAA4BQSgCdL8I4HWW2zU03Vx98W8AerOes/kK6NACR0+h/nwekvYF/VXq5JsvdrCFXuuD8L9jaPN19r6ZDPKAGzXRF0IJIAA/v/UNKEtLnT3QGDW5Z5GQA1ke9+VQNtc/1/lcbt+pUWHs2ts2idGxr+t7aIFMp2EWEe7qiUxbd5udaFEDDWexXq7/aKorxrqiL477Rh+Smd8fuVy+subILLH+EVDs9//iET/lzkPEOIIaQCKDXKcih+p2doFvjYGXqxmJ5k9PFnXZGtMcC005hbS/XDF/p6o518ES2z30ZeYQod65PsrmFmEAl7tyToZpv15Fw7V57um8h55KShA3WpAPYT0xLA9ha1UF/VjAu88AUL95J+oGHWJ53vAkBkHaQVdfXFHpoNXrzKrXBPAKNcYpicvYB9zD/uekds+Mr2/80n187YGcce+SneeGIPbvIBvF2D54YYw4WMfZp4eevPr79efrYz//mYO20+moJiMF+PP1f05UBs62uY/E8APMP47YSgIKA/ngkhaO88OffdmOcL3LrtUP69X/P/b/8/8IIHALy6K/j/n/79z1RXSmjAu/JpPa9x7XO9tiE/vkqVp3u6pp102h83Cbp9acOqNXEwlHxOsnuAep/dAOt59jmgKMBYtRTW41Yo3RWGu2X2rT5x2Su7ZOtdRm32VbbtamAA="/><image id="Dismember" width="16" height="16" href="data:image/webp;base64,UklGRgoCAABXRUJQVlA4IP4BAABQCQCdASogACAAPlEgjEQjoiEYBAA4BQSgCdMtPrin/0wDeWa47+n132+DKBhgsSfoE58FQdRKr0COJ0ueGJozeG+3JeBfnQ9TsF56k+VzF3AlQAD+//6DmmFdO97J/8GNhBFv/wHwlbxnLKd3TUeYcX4rmpaFDYNpptw78AqMLukTrnlHhwjPyCojnEMagrQUeOGRBXv+39S3SpMfPwFtA//olRipIMB+8sttRWOdV82+BU//D9/q/jEMlqCu2ykcTq+kUtU/nSiFYjeISO6n7lRk2J3YsHMRQZWBkAO15VjI5zXqqTXcC44Y2Jk9oeMvkY9EpQjr1zytludUNbJ/Z+pSf4wCXEvMl7j552Hknk8C3QPuNR4gIiQSj56bDfNhEMsWaggPGmKqUPSmFtP7adTgsXJJrB9AIMA+Sg50qcm0NEGPFRchmDjL04u7IV2O2ULw6RUHy/S5kBnpGZcocXL6wiVQu8UPT46J324lUPvFr94haaCB1T6pWJ2/zdTpLPeAnc8QZv77+bB4KjMVOxX1gsUi0WEhHvn/aG95CxPXjAS2UDp72pQklMrpH/f+fS7PT9dZMpC0MyShHRN2q2NuQB8nod64BBzqyscfHRaty1Ybb8Fpeuozfcnz862DDDjdDlKe7q8WvfkhR4f+2sHlE9rzWBSfjMjAAAA="/><image id="Dive" width="16" height="16" href="data:image/webp;base64,UklGRhICAABXRUJQVlA4IAYCAABwCgCdASogACAAPkkei0QioaEYBgAoBIS1AE6ZQjzP2amXinLrAPQA8r72Lf20rqC2AfoV+2/qJf3nlB+ffYA/V/qweSAkfYhC4iyKkDMsziFTVnuLxhTU/6I+AAD+/tLTZ/f/wjDaewW1+7F9mnpn0h6/w0kRdOARq++MgrH+iZW80F6YQgqvvTsvadQezfy/XP/3+RKw2oH57cl9ka9f4U9/rAK66fPz0L85hAoQYRPmfoS8A/wVDK3TDMz/rKlL3+zheBimnFJcZbumvc0oFZWYKRxgO564Pv/WPMZe2caT/x8UEgiqJ/+e//yIfAbPi49ddq99m3ZVCCGtS1T/6Cq/WB7v6B4RcP6IRJ7wEbNEayn0S6eu17M6+cbna0x1BDyXMGf5la4v/wNvG293oAxTaQ2667W1E3kBpdbI8QFpKga9Imj7+LEFD8HY30Ov/j7oPR8b2HcfVQSz1oZkev20B5X1RJGVGIP6o+xdOg8TXhrKNg4ve0yFf3uUILuDg/MKN/3vnNY7AN1zPqFkSphUGpCDffgFl72KvzTn4KvRHIOpbsV18V6w39DpkvudtPnsj7n1fTVre9pYrsg93Pv90T/8Muy0PfvhkOl6tHRWdK3ODjeJxRwqg019k7TpRma/yk2Nmt+kE/Ivf6GP8CIjkk1sKtRp8TT3RPu2/d6pdLFAAA=="/><image id="DustCloud" width="16" height="16" href="data:image/webp;base64,UklGRtgBAABXRUJQVlA4IMwBAAAQCQCdASogACAAPk0cjEQioaEb+qwAKATEoAnTKDHg3MYWA4wVhTZejfUib4MsAHTmaeQDUDCbQfu5bjvN28WrKZV9HqBt3SjIXu1ZIa/ozAAA/vZYwd+Ed48JXXwiNjiKx/etKnRGExJbK5sgx1M5Z2nlcQIBssJ1ox/EpkuzP8j9C5YNNhGbAERyQ2W0ur1EL0M8u1gQhoSu8VZ9qSleQAf/Anvbbb/Q/tG9/DmF+hiuzDN5k+ou8OS2wfsLADhVK1C2HikVrl4U5S9zkTxasiQqSl8V96FdbKOZZ1CTsUSyf6hmLyhtGWejy7h0at3muXlPfmUEbovtHxLp0PoZoewjHO2R12WVOxuijBBA/XufK1yg7was6t/D3tmYEY02JT6hwGmy8vimGfEOmRqfJuMciPL5SXmDYs8vFV6xXnUZV1P/FlLTb85sbyeikIfpkd3lRZYLta+r0sTOaIKFnjIZX+pFQMZRP6IYwwsHhdkKExqlVsNSv3R7nC6AXBX/BlfKX3Q6vQj6VZYF2hzY604F/aY7gZFm+wc0uDCnyHO1ouX8NfyLDof9z/PBl18pePtHi8vGCl4rjPcI+oyqbJ1TsaAqS0aTsgAA"/><image id="FuriousHowl" width="16" height="16" href="data:image/webp;base64,UklGRhYCAABXRUJQVlA4IAoCAACwCQCdASogACAAPlEkj0WjoiEUBAA4BQSxAE6ZQkC31l148ou0neUpittDfjOEDvf73HpDzp0P/9TqOdDw+1zG7Q8z8qDSdf9CeA1DNv2NwIJwRQHpAAD+/+yPmGg9/MiP72rTOu3Smm3t/twDfTcvV+D/NmVv4yWzShyC0VyDtTt545PlrpP6vCgr4Me+qDkR0atl96Aj8GHSUILz6MpzTud4a+d//qp6h59fpI6x3yMaBv13KNI/ZsAso77XBZSR1uoSNR/y7Qy8Ohn1TM416VcqDlKBe/3Vg3/5lQNuPg+T5EsxY3ruTdnTAEfnHMObvWlG/SZ2dVxhnNjvI4RBsy/Ih1+q9ZU6F3hP8+LZetHD08Fxmi7XwIXJsJPBZc+/PJnNcH+uEHeNm4CggweBX6U8CCaCrAsHQttpy7E31RY0wrymWhd0HyO6N7A6I804XGd4AXixk5fOj/xca3Re1eR2/f6gesBk432R8oXwdwIvoB2h2KII2va+rPinYL14Jm867FTcgg8e1B1ga/2UBUNHVUSVKLtQQm1NJJFuq/FaUZe84uZVwC3wSoiaFNzVWuDM87T7+J1S2Sniqjl3WABkz4Kv3Yb7p+cia//M5TxZfEvSnlVqfxm7cVVEzz8EeJbyZWMs/7FwiFKYU8r9Dlo5Q4hqX6kkIYmByKnGzh/LrbVccCg0gAA="/><image id="LightningBreath" width="16" height="16" href="data:image/webp;base64,UklGRioCAABXRUJQVlA4IB4CAAAwCwCdASogACAAPlEgi0QjoiEYDAYAOAUEtgBOmUI6g8v4QzgExQhAbYDzAeePpme8P/ud6W9LA+7/jvj9c4p/a2xE+fVfNN1htxUeS2+xCK/tGd/PoTauabrtDXnJB78gAAD+//58wgt13Q6yifYZs02T53g056+Z/6TX0vKqr5153J62O73q1wQ0/MZ4WeXUQL6qSrrOUO/sQ/q/77xQ1ZY2vnWz0lAFWYoucvHqvOcGVsNI8M/kBzlbnEnIOfUIjfS8RwhX5lV/7/4xaY0Lce0K+/3EQGFderM/MeyGfWBEzyVMFRoZoaUlY5Ht8kIgj/OeEs1LLlomjuKZO0xna9cQmqE8OBDb6GGlsVIG2XP9A8n+yzuijcF9O2SVDLZQlvDXlRKsv3s/zrz5XHwfzXMf/05ndlLzE1DACkFb02mSD6u+X2Xkq9WV0pmfyTpwm1bQnqd98X4Vl3/Odpug6iO4+yoswpBdhrX/5VkKr8UN8J1tr89AgGFCa/sdtKGf4BJY21jv6//NH/yQM3/9430B1+PL0jfwuJN+qF2b/w/Ju8+zKCk/ZLcE9BlJ8n/+B/8aWPQn8MEPFY/5btc24O1FXnxbCYHveHhty5J9H844/CCseGeEPweAJBX87Omn8z7lgqrG/6PDZLCX3Pd7PDxDndvzcKe2BQFZSFK8Grn5F7ufN46XvfZaGuIxf1uk1xlq6rcUvrYosSgAAA=="/><image id="Mine" width="16" height="16" href="data:image/webp;base64,UklGRroCAABXRUJQVlA4IK4CAABQDQCdASogACAAPkEaikQioaEb9AAoBAS2AE6ZQj/AfvYV5nAA2wF2RegB5Xv7Y/CT5TOACbO8QWyZGDIs/w/CDKB4FfU3/Ja4NCx9QbNe9IewZ+tA9iq8hEoZ2jN1YjM3uocwsMpIH7Ufx+qjyhXTKLwQAP7+ejP86v+vbjYaybPThyUfife8im6OPn/MeDoTfP1gOqp3JT9Oc+YeqiJ8uG/WfunYeXxRdyYwUY7gix6tnaffQOA0yvw7uxE+VLezAkssLh9Ve87ZO49FW+pjXlZYVuMUD6UOA6lWHdt+na+BVfflF3p4g8uVhNEH+36vEyh7nx1WCnKTv6c0OBOzaoo6fYPXcfL+Dc3vt3Gk8zkMbGAPFTmfXiHKxKbZH+xWMz+USYjpcz+RR/3LXh4OerCefo9usMj4qpF7MF/9b46Zdr00a1f9jpjpLLZjQjp1Sav8wcVtXSrVbDEZ5L8paQ3syuP2u3+Pj7jKwdL/Zl/g/YXSdOa/7g00OH3gBQ0k7mZDWqMRbC4uUSJol6RiyO35Az/3GpiMpE/nwaEn10w3xiOcoJ+2TntTv+nC2Y/Zh1cQI/OWGbtpt8PZfviZ2//iCP3N7JBPqgUVy7lI0UvxEgbmuabSsMuAVyAfeOPsE1YAH9cPHC1cFpob8dNYevCWyw7+2r69ucAX/4d89opAHX5h5sTkbJlQQOFtDwjiO9j8qxjBwpzMYVcBOoDyZZ+zN/YntWTddHko99eeGc51xrL5Vqn5Hxl/ijOe1asjXQ2uDubF1o2YnRPUcyqIpCcyr7meppZa6a38F60sjOXw6o1HtYdvzu9zVLJKS9BMQ7I+6FeI8xozbg74anydddwzNISRgDLEi53IA2dsITz5DFqM+U3F6c77bSHQvWnHrgDSon4L+dxz5/UAAA=="/><image id="Pinch" width="16" height="16" href="data:image/webp;base64,UklGRlgCAABXRUJQVlA4IEwCAAAQCwCdASogACAAPkUaikQioaEb9AAoBES2AE6ZQjzPzPh53DeOngGh/9QBvNddE/JfxV6ov1AfB/jc4dBAco9nIVByWSo1yG6KrgDTYiM2jlvfbojY6glqSBJVamrR9JgAAP7/Pmcviexn2T6TQB1gOFEPeO6o+7/Uny/dYSPgEpjwf5uT0twAq90jCyIyb8Mx4qxuTzmHMJr4kfMRZpW2MboGU4fqwXS3fdL6VTXsizDTNyBrDU6CaBqnqR0dl/P9dMFHgparCKPtnmvvXslWdzZrwgui0YCRl1fD+mfmu1wOtxp8+Lvdk47usLnlM3Ix8aGH5qP8qXx6RCdSWhqHHJ50jhOd/sLtZ3kP3bbA19dX0UzcbuxfYm6dCDpoPVxm/0ZGNaVRU/HQbbE0e9NbEcn7Qkd9/BlRN9SZZZ/B1ng31BS6FL5PNCz90lizNpjhbxKDd4LJW2451LQi71v0f+o/wUDb/X/de9/BKqM2YtWnfr9iXFs+0uf/b/bvr5j9SF/gXvJbX3it5UFu56gX+oBkNr0IffR/xM/Zv+o4bV2CcvuFX/2306hMKbYQPfofC/zKxDGflP4PLNByd14m46xwN0/yZ17jCk4DZBO/yOjLcpTyOHmPnOygL//O9sVDkB1CUvFeF67Ytlg+aF9nv5vrgtY8tBkwHBXcCvmZGtQztbBb8h/TFJiTZWbPdQX6suXUvwJe3PtoqQhA3GqYYcjdUvmAhw+N1B41aIhznoKb6ATAna06fa8XeX6NeDVvdikgiYmulbAAAAA="/><image id="Prowl" width="16" height="16" href="data:image/webp;base64,UklGRngCAABXRUJQVlA4IGwCAADQCwCdASogACAAPlEijUSjoiEYDAQAOAUEtgBOmUJBZ9A4sN4uABtlLtG9ADpRv2q9GDABGgmV74DHm/xdc3LA0gUzf/s+aHM8/3qVAPsmKEPiqSQRfo/w7Sq2RZquJWs67A3yFdVAAP7+uNfW8GeyX9NPrnPT9K8+HhF5i7iWmnn68U0vyr/80XCv4jaz2sC/P/2oPz3n0Mw+nMqlnrd8d85raX21veNCA3NScDgQYjxNeeTOfAM4L+6CxMjx9fQu9rAuQ5jbWfxtD0L/m1t2e+AAptrTvSe/z7E3oeEnVzhsbiOs//3tfzN+Tul+M7lg44/g03k5ODKHAQUowa1/lGjR17y023Wn+ctEXDYX0X3EJAVExpDzfLiEdo5caCtgLk8X2+3ztwf/kuWZ7HT6l//olzBjH0ZmVBO2aRq6kJddUi/5+yrfrD+owGqxQyN7C/gznNEXxEYN39tLrhjeeNJcHzOG8f84QWVTWidWLasYvQoHIC6QXftx0eB6+AsnMCShS1bxHveDRgk9hfiZPe6XulJzWugq7XQVWbCuoMxRZuvop/fVJ9NRfqRYMATRFYa55clYulPPgEqh/9o6q7H6n/MSCxUFx+iFGeqfX2zFLMQSDSiwUYr2ifxg5/ddMiofsJo9yulv4gWBFlULWSJG9WUuImAGKJlBHHnNe6PFQyL/O0lhVID30iEa/c8sLBsxi/g4WauGAWDDUEsoDaGSadnOdImwkheDulhaEntGwFMpBGLXQWI520xBj72yq8GJ9xNqPhTPvhQ9SBzy6v1r29N3oA6EAVv3fDPFTCJmUcNlxdVn5DigAA=="/><image id="SavageRend" width="16" height="16" href="data:image/webp;base64,UklGRrgBAABXRUJQVlA4IKwBAADwCACdASogACAAPk0cjUQioaGYDAYAKATEtgBOmUI8zFb5y3nd2V7yn5KrRBW7yzdJezsFa52nXf1WAwKhVk4Z91iTvel9xEs8KVe3xGyD8AD+/tceW7mpv3je/nDbAYIyp9y31Baz5BeUO7xByffSmRpeO1tnJjaQpRyKInv8tcSK2iUFtacMYLMcLSFcqYB8pCYdmrcQRwhYSX0j1SIDmywkOTI8FBqpRFy1bk91OtC8eJT+AwvH7tYKdna3kxQl80ZRDDGMCQYY19g8cUeeHUSH68fyoI0DFDoWId2L/zX/fZvlm3oL63mv1tv1HqKD3EEy0pByn488x+uFJJIMyLOGmxY3sHpCxoKexNZ3X/7vFLIWPR53+ZEaAol0nEhUkGkCFxON+VfDE+wkJr2JubzJ5e/GK4W0HjRtKj5O4Fkq/zK5DtbE+fWaxAdVcdlrXVm1jl4LmZdlqGB8WI/SpNqCnfLf6XDrVjqjqxZD0cMkzEuWhjEC3DHYRWDWItivbSe5k1aJcmcAyLZxwVJvpTkO8CCl4qPB8Ecqwa3oAz5Yb+N1CqFmqqAAAA=="/><image id="ScorpidPoison" width="16" height="16" href="data:image/webp;base64,UklGRkgCAABXRUJQVlA4IDwCAABQCwCdASogACAAPk0ei0QioaEb+qwAKATEoArDKEe1iw7CvA+ZsJfdxXoAdLn+yVhE1VPvfi4tCf4muBQTUbPn9ZyvpT/o+rJ1dw6/uDpxCsg6h8RmOeehR6BT3KXfh1IKKkAA/v8e2O1HFzABdq/+Qq+sddklLyfDMyJdS6F6a/LT38TPTCJZtQrO8wa/v+PtEqpKxFiKNXBqy8GFPnQiirCgK3L9rr+rCd6K8DboBUgj69Cnz7H7viUbpc7fhT+QVcS/W/glY9out36Bv4ssPj/FUYtroTRPXLcdNBt5gFQYstEUu+z7fS5OXb/3/XPRk6Rqr9hBkH+/Bue6YV3XevspAuQEFuxQvWVP3mtR9SuOQfHptn2sjbMY+4svhet5Qcqfd02Ud5m5sYgb9w6ebPDYtSpmllTJ72jNnuL4MU+9IQIAKH/YEY/8Gur/pYeZbBEz1o3C97AmfMQXPfqTXt7bz7murjymlj/j/bk4f6DqtQZsmVZND/912lRCQMlxvJBwn3qSVvMXkk//kV/+cN0qy/sb3fn2PxrVq8JsFcH/95kMbt2LS5rRcA3YIa/5+RQUeE4+//w+P0mgni/6T5cRlv6rMbk3hao/qcTV1Pbt2YZMNY2a4D1PhXHS4p2/y57rombmflo5Sho6m4vxL/LQ03wn+olwTGB7GGaXW0Ovvk5GCFbe4q9vL8MbtJV8NxAOYz/ttHkbOy5/n9B3G3lamy0UkZZ3NSO9vr1eeiNyTGPRfdeOM1wAAA=="/><image id="ShellShield" width="16" height="16" href="data:image/webp;base64,UklGRjoCAABXRUJQVlA4IC4CAAAwCwCdASogACAAPlEejkQjoaGUBqg4BQSzAE6ZQkB/qNyyMBhYFk0WYI0izK+n4+3+WqI39g8G/+X73Dgc56Poz2Bv1c6wBs/aFVpMnWbehx0BbxMP8EtFCemOo1f93U8YAAD+/bFHCfU6fap+/ayH7faD/Hq/3PVi1gfHd8O3/P6/jJWhohYz1f9+j0yiqj7m/Ol0T+RVwARj4ncN51QB0+6o3P3bW9oAmj3MIUd3IQOEoActY0HfxVonw5qInv/kFKKxY/QHI/+Df+bP8TI6twG0BwmrjVnhtrvswtofeLvHhX0O/VIOu/4e9VjNw535i4lvXZ/70dPkAEP8x9QcOWvTCh/4w8P1tnZEUk1AkVcTulPPmvmhL4UiYotKlD36zq8APT4X2eR7HYzffoDZ1GOS4f89/adExTjtB36BMAxPLmz8m8fmUHsbGzOBcmhqMKO+YJ1+RcV6DtJdHDSkD43IVbOk3OhNeEw4FyaeSHC6Mpwvvjz3b/tSDtW+2cu+DTc6v3VFxMvds8CbIuV5qFxg92Dq/qsV3tQP/ZK+/pMMc7VEl6I6Pedx+ik92eZtXD//WM8WcnOwAaK9bsnoBVkG55HZ/8wvLLKcxrUlV41MdfiY2gA4G2g4wepKtAffhfYXFHNh7v26ZnP2G3vStUCbM0f8r8d1pNWdY5l6AWT9xXnQBAvEL5BpkZkGn289FX+3bv7eoWHiO3qTjIrVDKG19Sqor9oP6Zkh4AA="/><image id="SonicBlast" width="16" height="16" href="data:image/webp;base64,UklGRioCAABXRUJQVlA4IB4CAAAwCwCdASogACAAPlEgi0QjoiEYDAYAOAUEtgBOmUI6g8v4QzgExQhAbYDzAeePpme8P/ud6W9LA+7/jvj9c4p/a2xE+fVfNN1htxUeS2+xCK/tGd/PoTauabrtDXnJB78gAAD+//58wgt13Q6yifYZs02T53g056+Z/6TX0vKqr5153J62O73q1wQ0/MZ4WeXUQL6qSrrOUO/sQ/q/77xQ1ZY2vnWz0lAFWYoucvHqvOcGVsNI8M/kBzlbnEnIOfUIjfS8RwhX5lV/7/4xaY0Lce0K+/3EQGFderM/MeyGfWBEzyVMFRoZoaUlY5Ht8kIgj/OeEs1LLlomjuKZO0xna9cQmqE8OBDb6GGlsVIG2XP9A8n+yzuijcF9O2SVDLZQlvDXlRKsv3s/zrz5XHwfzXMf/05ndlLzE1DACkFb02mSD6u+X2Xkq9WV0pmfyTpwm1bQnqd98X4Vl3/Odpug6iO4+yoswpBdhrX/5VkKr8UN8J1tr89AgGFCa/sdtKGf4BJY21jv6//NH/yQM3/9430B1+PL0jfwuJN+qF2b/w/Ju8+zKCk/ZLcE9BlJ8n/+B/8aWPQn8MEPFY/5btc24O1FXnxbCYHveHhty5J9H844/CCseGeEPweAJBX87Omn8z7lgqrG/6PDZLCX3Pd7PDxDndvzcKe2BQFZSFK8Grn5F7ufN46XvfZaGuIxf1uk1xlq6rcUvrYosSgAAA=="/><image id="Swipe" width="16" height="16" href="data:image/webp;base64,UklGRsQCAABXRUJQVlA4ILgCAACQEACdASogACAAPlEejEQjoaEYBAA4BQS2AE6ZQjzP03jVdcXdewHlmcJ4QDxSeoB+jvrb+hf6gHoAfsz1mH7g+kbc1ege8P+tO5N3q/2bOS/2/eBvk3+f4waYt/Rv8X9wHx+5zXnn/oeqP/w+Ar/TMeipCkedsZOF6ciE27AU9IF4nILfsrtEsPK+qgAA9q9hqIoQQfpYvxvX1uv2EuzjZG/0DNXcQM0a8c7gqsy1dFFGSlItJkptk/srnc7s8JCPggW2DpDOtApiMhrfXFqw4dOf8fXOCuuFgqebNEFsdn6z/nEmTsTZHFx3n0NDtMV1T/iByl0XVrLQkb/gdf/2Ot7i+3fRF9k799G9Ejexz9qUgfaCTlfj3Bf/mivRoPmLBjfUVYMSxvNKp5XXBogO874+Ur9idsgqFTfvMOCHzZetVJyxkOdvjFlndQRES17j9Vq1//5y99hDnZj3kobCND7wYP0Zxw3AJwFlBk/vj5o4UV860lxRi16PELXnyK1KIYh4CdP/KuPKloB6cMI0Iy7ahP3yUs5VoQpqHErQi7WzWg+cyHmlaUCy/cdsC9nux3iO/Afquu1BlPxodLhgiyv9pxRFVNs+/tPewdHjx7tb7V/4xEhTeRnmHZTwuRiALh0gJ//Vd2WLyNaXJqWihmyo3meHHyFHTnKT9i1/K2SsAw8xFBicf/HuTLpH8cRaKb8MYUoOYlMyRtxC55ouT+9V1qeguc2WPWCG9ae4yKO2GOPk366UHlF3oWdpxoMriew9Y45/QJ/GD96ZvCLv4ZAbTFYAUgjbNlqIP3037r3PcE7NpkQjmYXz517qZdkjW7tz+hi30r75C/VGtchzwks4r7f1/9XC3egX7DO9obmn4bV+R/sxFyZWpS/89Ntyz1ZjozsDk5RdCeltmVCwLGWxN+JAAAA="/></defs>
+<rect width="720" height="500" rx="10" fill="#1b1d26"/>
+<g transform="translate(20 20)">
+<rect x="0" y="0" width="680" height="460" fill="#101010" stroke="#000"/>
+<text x="12" y="28" class="gold" font-size="14">Huntsworn</text><text x="198" y="28" class="mid" fill="#999">Pets</text><text x="298" y="28" class="mid" fill="#fff">Abilities</text><rect x="250" y="35" width="96" height="2" fill="#1784d1"/><text x="398" y="28" class="mid" fill="#999">Beasts</text><text x="498" y="28" class="mid" fill="#999">Families</text><text x="598" y="28" class="mid" fill="#999">Stable</text><text x="664" y="28" class="mid" font-size="16">×</text>
+<rect x="12" y="38" width="656" height="1" fill="#fff" opacity=".15"/>
+<g transform="translate(12 48)">
+<rect x="0" y="0" width="508" height="22" fill="#0a0a0a" stroke="#000"/>
+
+<rect x="514" y="0" width="68" height="22" fill="#1b1b1b" stroke="#000"/><text x="548" y="15" class="gold mid">Apply</text>
+<rect x="588" y="0" width="68" height="22" fill="#1b1b1b" stroke="#000"/><text x="622" y="15" class="gold mid">Builder</text>
+<text x="4" y="46" class="gold">Ability</text>
+<text x="196" y="46" class="gold right">Known</text>
+<text x="220" y="46" class="gold mid">Now</text>
+<text x="296" y="46" class="gold right">Next lvl</text>
+<text x="304" y="46" class="gold">Nearest teacher of the next rank</text>
+<text x="652" y="46" class="gold right">Distance</text>
+<use href="#Bite" x="2" y="53"/><text x="22" y="65" >Bite</text>
+<text x="196" y="65" class="right">2/8</text>
+<text x="220" y="66" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="65" class="right">16</text>
+<text x="310" y="65" >Green Recluse in Duskwood</text>
+<text x="652" y="65" class="right">1.1k yd</text>
+<rect x="0" y="70" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#Charge" x="2" y="71"/><text x="22" y="83" >Charge</text>
+<text x="196" y="83" class="right">1/6</text>
+<text x="220" y="84" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="83" class="right">12</text>
+<text x="310" y="83" >Young Goretusk in Westfall</text>
+<text x="652" y="83" class="right">1.4k yd</text>
+<use href="#Claw" x="2" y="89"/><text x="22" y="101" >Claw</text>
+<text x="196" y="101" class="right">2/8</text>
+<text x="220" y="102" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="101" class="right">16</text>
+<text x="310" y="101" >Shore Crawler in Westfall</text>
+<text x="652" y="101" class="right">3.0k yd</text>
+<rect x="0" y="106" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#Cower" x="2" y="107"/><text x="22" y="119" >Cower</text>
+<text x="196" y="119" class="right">0/6</text>
+<text x="220" y="120" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="119" class="right">5</text>
+<text x="310" y="119" >Juvenile Snow Leopard in Dun Morogh</text>
+<text x="652" y="119" class="right">3.3k yd</text>
+<use href="#Dash" x="2" y="125"/><text x="22" y="137" >Dash</text>
+<text x="196" y="137" class="right">0/3</text>
+<text x="220" y="138" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="137" class="right">30</text>
+<text x="310" y="137" >Kurzen War Tiger in Stranglethorn Vale</text>
+<text x="652" y="137" class="right">2.5k yd</text>
+<rect x="0" y="142" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#DemoralizingScreech" x="2" y="143"/><text x="22" y="155" >Demoralizing Screech</text>
+<text x="196" y="155" class="right">0/4</text>
+<text x="220" y="156" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="155" class="right">8</text>
+<text x="310" y="155" >Young Fleshripper in Westfall</text>
+<text x="652" y="155" class="right">1.3k yd</text>
+<use href="#Dismember" x="2" y="161"/><text x="22" y="173" >Dismember</text>
+<text x="196" y="173" class="right">0/5</text>
+<text x="220" y="174" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="173" class="right">12</text>
+<text x="310" y="173" >Loch Crocolisk in Loch Modan</text>
+<text x="652" y="173" class="right">4.9k yd</text>
+<rect x="0" y="178" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#Dive" x="2" y="179"/><text x="22" y="191" >Dive</text>
+<text x="196" y="191" class="right">0/3</text>
+<text x="220" y="192" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="191" class="right">30</text>
+<text x="310" y="191" >Dread Flyer</text>
+<use href="#DustCloud" x="2" y="197"/><text x="22" y="209" >Dust Cloud</text>
+<text x="196" y="209" class="right">0/5</text>
+<text x="220" y="210" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="209" class="right">12</text>
+<text x="310" y="209" >Foreststrider</text>
+<rect x="0" y="214" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#FuriousHowl" x="2" y="215"/><text x="22" y="227" >Furious Howl</text>
+<text x="196" y="227" class="right">0/4</text>
+<text x="220" y="228" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="227" class="right">10</text>
+<text x="310" y="227" >Coyote Packleader in Westfall</text>
+<text x="652" y="227" class="right">1.4k yd</text>
+<use href="#LightningBreath" x="2" y="233"/><text x="22" y="245" >Lightning Breath</text>
+<text x="196" y="245" class="right">0/6</text>
+<text x="220" y="246" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="245" class="right">1</text>
+<text x="310" y="245" ><tspan fill="#999999">No beast teaches it</tspan></text>
+<rect x="0" y="250" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#Mine" x="2" y="251"/><text x="22" y="263" >Mine!</text>
+<text x="196" y="263" class="right">0/5</text>
+<text x="220" y="264" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="263" class="right">10</text>
+<text x="310" y="263" >Jai'vhanel</text>
+<use href="#Pinch" x="2" y="269"/><text x="22" y="281" >Pinch</text>
+<text x="196" y="281" class="right">0/5</text>
+<text x="220" y="282" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="281" class="right">12</text>
+<text x="310" y="281" >Sand Crawler in Westfall</text>
+<text x="652" y="281" class="right">1.6k yd</text>
+<rect x="0" y="286" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#Prowl" x="2" y="287"/><text x="22" y="299" >Prowl</text>
+<text x="196" y="299" class="right">0/3</text>
+<text x="220" y="300" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="299" class="right">30</text>
+<text x="310" y="299" >Ridge Stalker</text>
+<use href="#SavageRend" x="2" y="305"/><text x="22" y="317" >Savage Rend</text>
+<text x="196" y="317" class="right">0/5</text>
+<text x="220" y="318" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="317" class="right">12</text>
+<text x="310" y="317" >Sunscale Screecher</text>
+<rect x="0" y="322" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#ScorpidPoison" x="2" y="323"/><text x="22" y="335" >Scorpid Poison</text>
+<text x="196" y="335" class="right">0/4</text>
+<text x="220" y="336" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="335" class="right">8</text>
+<text x="310" y="335" >Silithid Swarmer</text>
+<use href="#ShellShield" x="2" y="341"/><text x="22" y="353" >Shell Shield</text>
+<text x="196" y="353" class="right">0/1</text>
+<text x="220" y="354" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="353" class="right">0</text>
+<text x="310" y="353" >Snapjaw</text>
+<rect x="0" y="358" width="656" height="18" fill="#fff" opacity=".04"/>
+<use href="#SonicBlast" x="2" y="359"/><text x="22" y="371" >Sonic Blast</text>
+<text x="196" y="371" class="right">0/5</text>
+<text x="220" y="372" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="371" class="right">12</text>
+<text x="310" y="371" >Foothills Duskbat in Tirisfal Glades</text>
+<use href="#Swipe" x="2" y="377"/><text x="22" y="389" >Swipe</text>
+<text x="196" y="389" class="right">0/5</text>
+<text x="220" y="390" class="gold mid" font-size="14" font-weight="bold">!</text>
+<text x="296" y="389" class="right">12</text>
+<text x="310" y="389" >Grizzled Black Bear in Loch Modan</text>
+<text x="652" y="389" class="right">4.5k yd</text>
+</g>
+</g>
+</svg>
