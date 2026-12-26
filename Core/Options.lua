@@ -280,6 +280,21 @@ function Addon:GetButtonOptions()
     }
 end
 
+---Which addon shows the way, for every module that sends the hunter somewhere: LibGoThere's own
+---select, with its texts, below the button look's box.
+---@return LibGoThereOption
+function Addon:GetRouteOption()
+    local GoThere = LibStub("LibGoThere-1.0") --[[@as LibGoThere]]
+    GoThere:Prefer(self.NAME, function()
+        return self.db.profile.route --[[@as string]]
+    end)
+    local option = GoThere:Option(self.NAME, function(id)
+        self.db.profile.route = id
+    end)
+    option.order, option.width = 115, "double"
+    return option
+end
+
 ---The About page: the .toc's title, notes, version, author, license and website, from
 ---LibAboutPanel.
 ---@return table
@@ -294,6 +309,7 @@ function Addon:GetOptionsTable()
         intro = { type = "description", name = L.MODULES_DESC, order = 0 },
         toast = self:GetToastOptions(),
         buttons = self:GetButtonOptions(),
+        route = self:GetRouteOption(),
         debug = self:GetDebugOptions(),
     }
     local options = {

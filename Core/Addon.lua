@@ -121,6 +121,8 @@ function Addon:OnInitialize()
             buttons = { skin = "auto", holder = "auto", crop = true },
             -- Huntsworn's window (Core\Window.lua): pos is set once it is dragged.
             window = {},
+            -- Which addon shows the way to a beast or a vendor: a provider's id of LibGoThere.
+            route = "auto",
             -- How much goes to OAP Debug when it is installed (Core\Debug.lua).
             oapDebug = "metrics",
         },

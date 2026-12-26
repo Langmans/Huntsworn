@@ -28,6 +28,10 @@
 
 ### Huntsworn itself
 
+- "Route addon" on Huntsworn's page: which addon shows you the way to a beast
+  or an ammo vendor. The ones you do not have are greyed out; if you remove the
+  one you chose, the best of the others takes over until it is back.
+
 - A settings page under AddOns → Huntsworn with a switch per module, a page per
   module with options, and profiles.
 - `/huntsworn` opens Huntsworn's window, `/huntsworn config` the settings page;

@@ -242,7 +242,7 @@ end
 ---@return number? seconds
 local function Nearest(list, sorted)
     if #list == 0 then return nil end
-    local seconds, index = GoThere:TravelTimeNearest(list)
+    local seconds, index = GoThere:TravelTimeNearest(list, Addon.NAME)
     if index then return list[index], seconds end
     if sorted then return list[1] end
     local here = C_Map.GetBestMapForUnit("player")

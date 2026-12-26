@@ -47,6 +47,21 @@ describe("the options", function()
         end)
     end)
 
+    it("let the hunter choose which route addon shows the way", function()
+        local GoThere = LibStub("LibGoThere-1.0")
+        local function Yes()
+            return true
+        end
+        GoThere:RegisterProvider({ id = "best", order = 1, Usable = Yes, Navigate = Yes })
+        GoThere:RegisterProvider({ id = "other", order = 2, Usable = Yes, Navigate = Yes })
+        local route = options.args.modules.args.route
+        assert.are.equal("auto", route.get())
+        assert.are.equal("best", GoThere:Navigate("Huntsworn", 1411, 0.5, 0.5))
+        route.set({}, "other")
+        assert.are.equal("other", client.Addon.db.profile.route)
+        assert.are.equal("other", GoThere:Navigate("Huntsworn", 1411, 0.5, 0.5))
+    end)
+
     it("give a module with options its own page, greyed out while it is off", function()
         local args = options.args
         assert.are.equal("group", args.Alpha.type)

@@ -52,7 +52,10 @@ LibGoThere-1.0 is Huntsworn's own route library, in a repository of its own
 ([github.com/Langmans/LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0)),
 an external pinned to a release tag (`tag:` in `.pkgmeta`, which
 `tests/libs.lua` fetches as well). Beast Map sends the hunter to a beast
-through it. To move to a newer version, change the tag. Each tag is a MINOR of
+through it, Ammo to a vendor. "Route addon" on Huntsworn's page
+(`Huntsworn:GetRouteOption()`) is the library's own select, texts included;
+the choice is `db.profile.route`. A module that asks for travel times gives
+`Huntsworn.NAME` along, so the chosen addon is asked first. To move to a newer version, change the tag. Each tag is a MINOR of
 its own, so LibStub keeps the newest of the copies other addons embed.
 
 LibDataGrid-1.0 is Huntsworn's own grid library

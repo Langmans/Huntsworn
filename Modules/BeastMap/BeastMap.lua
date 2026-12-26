@@ -607,7 +607,7 @@ end
 local function AskTravelTime(npc)
     local map, x, y = NearestPin(npc)
     if not map then return math.huge end
-    return GoThere:TravelTime(map, x, y) or math.huge
+    return GoThere:TravelTime(map, x, y, Addon.NAME) or math.huge
 end
 
 -- Travel times by beast, kept TRAVEL_KEEP seconds: a route addon's answer takes time, and sorting
