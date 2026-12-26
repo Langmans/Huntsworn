@@ -326,6 +326,48 @@ describe("Beast Map", function()
         assert.are.same({ 70, 54 }, { temple[1].x, temple[1].y })
     end)
 
+    describe("a dungeon whose entrance has another name in the client's language", function()
+        ---The Swamp of Sorrows' pins of a German client, with a beast in the Sunken Temple.
+        local function german()
+            local client = hunter(12)
+            local data = client.Addon.data
+            data.beasts[109] = { name = "Temple Boar", family = 5, minLevel = 12, maxLevel = 12, zones = { 1417 } }
+            data.petAbilityRanks[CHARGE].teachers = { 105, 107, 109 }
+            client.dungeonEntrances[1435][1].name = "Der Tempel von Atal'Hakkar"
+            local AreaInfo = C_Map.GetAreaInfo
+            C_Map.GetAreaInfo = function(area)
+                return area == 1417 and "Versunkener Tempel" or AreaInfo(area)
+            end
+            return client
+        end
+
+        it("is found by its instance's map", function()
+            local temple = german():mapPins(1435)
+            assert.are.equal(1, #temple)
+            assert.are.same({ 70, 54 }, { temple[1].x, temple[1].y })
+        end)
+
+        it("is found by the entrance's own area where the journal does not know the map", function()
+            local client = german()
+            client.journalMaps = {}
+            local AreaInfo = C_Map.GetAreaInfo
+            C_Map.GetAreaInfo = function(area)
+                return area == 1477 and "Der Tempel von Atal'Hakkar" or AreaInfo(area)
+            end
+            assert.are.equal(1, #client:mapPins(1435))
+        end)
+
+        it("has no pin, and no error, where nothing tells", function()
+            local client = german()
+            client.journalMaps = {}
+            assert.are.same({}, client:mapPins(1435))
+            client = german()
+            _G.EJ_GetInstanceInfo = nil
+            assert.are.same({}, client:mapPins(1435))
+            assert.are.same({}, client.errors)
+        end)
+    end)
+
     describe("on a beast's tooltip", function()
         ---A creature's GUID, as the client gives it.
         local function creature(npc)

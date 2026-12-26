@@ -107,9 +107,9 @@
   A click on a pin takes you there, through LibGoThere-1.0: Shortest Path
   Forever, PathLab, Move Fast, TomTom, the game's map pin or a pin link. Beast names
   in your game's language once it knows the beast. A button on the world map
-  shows or hides the pins. Beasts in a dungeon get a pin at its entrance. A
-  beast's tooltip says which ranks it teaches and whether you lack them. A
-  toast when a rare beast that teaches a rank you lack comes in sight, and a
+  shows or hides the pins. Beasts in a dungeon get a pin at its entrance,
+  in every client language. A beast's tooltip says which ranks it teaches and
+  whether you lack them. A toast when a rare beast that teaches a rank you lack comes in sight, and a
   tame key that targets and marks that beast (or the one whose pin you
   clicked), Shift for Tame Beast. Pins for the pet trainers and stable
   masters of your faction. In Huntsworn's window an Abilities tab (every rank,

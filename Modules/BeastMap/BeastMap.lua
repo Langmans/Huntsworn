@@ -193,10 +193,25 @@ local function Pins(handyNotes)
     return maps
 end
 
--- Instance areas whose entrance carries another name altogether, by AreaTable ID: the area's
--- English name stands in for the client's (an alias matches in English clients only).
-local ENTRANCE_NAMES = {
-    [1417] = "Temple of Atal'Hakkar", -- Sunken Temple
+-- The instance map each area with beasts belongs to, by AreaTable ID (its ContinentID): the same in
+-- every language, where the journal and the area often word a name differently.
+M.INSTANCE_MAPS = {
+    [491] = 47, -- Razorfen Kraul
+    [718] = 43, -- Wailing Caverns
+    [719] = 48, -- Blackfathom Deeps
+    [796] = 189, -- Scarlet Monastery
+    [1337] = 70, -- Uldaman
+    [1417] = 109, -- Sunken Temple
+    [1583] = 229, -- Blackrock Spire
+    [1977] = 309, -- Zul'Gurub
+    [2100] = 349, -- Maraudon
+    [3791] = 556, -- Sethekk Halls
+    [3845] = 550, -- Tempest Keep
+    [3847] = 553, -- The Botanica
+}
+-- An area whose entrance carries another area's name.
+local ENTRANCE_AREAS = {
+    [1417] = 1477, -- Sunken Temple: The Temple of Atal'Hakkar
 }
 
 ---A name to compare entrances by: lower case, without a leading "The ".
@@ -206,20 +221,30 @@ local function Plain(name)
     return (name:lower():gsub("^the ", ""))
 end
 
----Whether an entrance leads into an instance area: the same name, or one in the other ("Upper
----Blackrock Spire" for Blackrock Spire, a wing of Scarlet Monastery), or the area's alias.
----@param entrance string
+---The instance map an entrance leads to, from the game's journal; nil where that does not know.
+---@param entrance DungeonEntranceMapInfo
+---@return number?
+local function EntranceMap(entrance)
+    if not EJ_GetInstanceInfo or not entrance.journalInstanceID then return nil end
+    return (select(10, EJ_GetInstanceInfo(entrance.journalInstanceID)))
+end
+
+---Whether an entrance leads into an instance area: `map` is the area's, or the names are the same or
+---one in the other ("Upper Blackrock Spire" for Blackrock Spire, a wing of Scarlet Monastery).
+---@param entrance string the entrance's name
+---@param map number? the instance map it leads to
 ---@param area number
 ---@return boolean
-local function LeadsInto(entrance, area)
-    local name = C_Map.GetAreaInfo(area)
+local function LeadsInto(entrance, map, area)
+    if map and map == M.INSTANCE_MAPS[area] then return true end
+    local name = C_Map.GetAreaInfo(ENTRANCE_AREAS[area] or area)
     if not name or name == "" then return false end
-    local door, inside = Plain(entrance), Plain(ENTRANCE_NAMES[area] or name)
+    local door, inside = Plain(entrance), Plain(name)
     return door:find(inside, 1, true) ~= nil or inside:find(door, 1, true) ~= nil
 end
 
 ---Adds a pin at each dungeon entrance on a map whose instance has beasts, the first time the map
----is asked for. Entrances are matched to the instance's area by name (LeadsInto).
+---is asked for. Entrances are matched to the instance's area by its map, else by name (LeadsInto).
 ---@param handyNotes HandyNotesApi
 ---@param uiMapID number
 local function AddEntrances(handyNotes, uiMapID)
@@ -227,8 +252,9 @@ local function AddEntrances(handyNotes, uiMapID)
     if entrancesRead[uiMapID] or not C_EncounterJournal then return end
     entrancesRead[uiMapID] = true
     for _, entrance in ipairs(C_EncounterJournal.GetDungeonEntrancesForMap(uiMapID)) do
+        local map = EntranceMap(entrance)
         for area in pairs(inInstance) do
-            if LeadsInto(entrance.name, area) then
+            if LeadsInto(entrance.name, map, area) then
                 AddPin(maps, uiMapID, -area, handyNotes:getCoord(entrance.position:GetXY()))
             end
         end

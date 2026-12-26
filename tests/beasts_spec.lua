@@ -54,6 +54,16 @@ describe("the beast data", function()
                 end
             end
         end)
+
+        it("names only instances Beast Map knows the map of (" .. client .. ")", function()
+            local maps = NewClient().Addon:GetModule("BeastMap").INSTANCE_MAPS
+            local _, clientBeasts = Load(client)
+            for npc, beast in pairs(clientBeasts) do
+                for _, area in ipairs(beast.zones or {}) do
+                    assert.is_number(maps[area], npc .. " in area " .. area)
+                end
+            end
+        end)
     end
 
     it("gives a beast one rank of each ability", function()

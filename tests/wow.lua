@@ -829,7 +829,12 @@ function NewClient(opts)
     -- Map and area names the client knows: a uiMapID's (C_Map.GetMapInfo) and an AreaTable
     -- ID's, as an instance has (C_Map.GetAreaInfo). Anything else is unknown (nil).
     local MAP_NAMES = { [1429] = "Elwynn Forest", [1420] = "Tirisfal Glades", [1430] = "Border Valley" }
-    local AREA_NAMES = { [718] = "Wailing Caverns", [1583] = "Blackrock Spire", [1417] = "Sunken Temple" }
+    local AREA_NAMES = {
+        [718] = "Wailing Caverns",
+        [1417] = "Sunken Temple",
+        [1477] = "The Temple of Atal'Hakkar",
+        [1583] = "Blackrock Spire",
+    }
     -- Where the player stands in the world (UnitPosition: y, x and the instance; nil inside an
     -- instance) and on its map (0..1). client.mapWorld: where each map lies in the world, its
     -- middle (y, x as UnitPosition gives them), size in yards and continent; map 1430 lies right
@@ -927,9 +932,21 @@ function NewClient(opts)
             { areaPoiID = 5, name = "Blackrock Depths", position = Position(0.22, 0.32) },
         },
         [1435] = {
-            { areaPoiID = 6, name = "The Temple of Atal'Hakkar", position = Position(0.70, 0.54) },
+            {
+                areaPoiID = 6,
+                name = "The Temple of Atal'Hakkar",
+                position = Position(0.70, 0.54),
+                journalInstanceID = 237,
+            },
         },
     }
+    -- The journal's instances: the map ID of each, the tenth value.
+    client.journalMaps = { [237] = 109 }
+    function EJ_GetInstanceInfo(journalInstanceID)
+        local map = client.journalMaps[journalInstanceID]
+        if not map then return nil end
+        return "The Temple of Atal'Hakkar", "", 0, 0, 0, 0, 0, "", true, map, 0, false
+    end
     C_EncounterJournal = {
         GetDungeonEntrancesForMap = function(uiMapID)
             return client.dungeonEntrances[uiMapID] or {}
