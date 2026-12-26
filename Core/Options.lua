@@ -355,6 +355,19 @@ function Addon:AddModuleOptions(options, switches, name, module)
         group.disabled = function()
             return not self:IsModuleOn(name)
         end
+        if module.defaults and module.defaults.profile then
+            group.args.reset = {
+                type = "execute",
+                name = L.MODULE_RESET,
+                desc = L.MODULE_RESET_DESC,
+                order = 1000,
+                confirm = true,
+                confirmText = L.MODULE_RESET_ASK:format(module.title or name),
+                func = function()
+                    self:ResetModule(module)
+                end,
+            }
+        end
         options.args[name] = group
     end
 end

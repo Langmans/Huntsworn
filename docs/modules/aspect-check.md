@@ -14,4 +14,4 @@ the Cheetah out of it.
 
 ## Options
 
-![The options of Huntsworn: Aspect Check: Toast when a mob is about to hit you in Aspect of the Cheetah or the Pack; As soon as combat starts, wherever the mob is; Toast when combat starts without an aspect; Make the macro](../images/options/aspect-check.svg)
+![The options of Huntsworn: Aspect Check: Toast when a mob is about to hit you in Aspect of the Cheetah or the Pack; As soon as combat starts, wherever the mob is; Toast when combat starts without an aspect; Make the macro; Reset](../images/options/aspect-check.svg)

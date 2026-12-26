@@ -647,10 +647,9 @@ local function Create(panel, skin)
     panel.count:SetPoint("TOPRIGHT", 0, -LINE_HEIGHT - 4)
     panel.count:SetTextColor(DIM[1], DIM[2], DIM[3])
 
-    local gridSkin, settings = Addon.GridSkin(skin), Filter().grid
+    local gridSkin = Addon.GridSkin(skin)
     panel.view = Schema(skin):NewView()
-    panel.view:SetFilterModel(settings.filter)
-    panel.view:SetSort(settings.sort)
+    Addon.LoadGrid(panel.view, Filter().grid)
     panel.filterBox = DG:CreateFilterBox(panel.browse, panel.view, gridSkin)
     panel.filterBox:SetPoint("TOPLEFT", 0, -BOX_TOP)
     panel.filterBox:SetPoint("TOPRIGHT", 0, -BOX_TOP)

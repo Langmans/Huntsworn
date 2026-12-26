@@ -10,4 +10,4 @@ a button on the minimap, which the module's page can hide.
 
 ## Options
 
-![The options of Huntsworn: Data Broker: Show a button on the minimap](../images/options/data-broker.svg)
+![The options of Huntsworn: Data Broker: Show a button on the minimap; Reset](../images/options/data-broker.svg)

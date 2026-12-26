@@ -207,6 +207,17 @@ function Addon.FillPicker(picker, value)
     return picker.value
 end
 
+---Gives a grid's view the filter and sort the profile keeps: when it is made, and again when the
+---profile's settings are others.
+---@param view LibDataGridView
+---@param settings AddonBeastsGrid
+function Addon.LoadGrid(view, settings)
+    -- Both read first: the view's callback writes its filter and sort back at each of the two.
+    local filter, sort = settings.filter, settings.sort
+    view:SetFilterModel(filter)
+    view:SetSort(sort)
+end
+
 ---LibDataGrid's skin in Huntsworn's holder skin: the panel style, fonts, buttons, boxes, fields,
 ---scroll bars and close buttons. Where the holder skin has no look of its own for one, LibDataGrid's
 ---plain one stays.

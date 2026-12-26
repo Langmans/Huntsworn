@@ -12,6 +12,11 @@ local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
 L.MODULES = "Modules"
 -- Settings window: the text above the module switches.
 L.MODULES_DESC = "Turn each part of Huntsworn on or off. A module that is off does nothing at all."
+-- Settings window, at the bottom of a module's page: the button that puts its settings back to how they
+-- were at first, its tooltip, and the question before it does so. %s: the module's title.
+L.MODULE_RESET = "Reset"
+L.MODULE_RESET_DESC = "Puts this module's settings back to how they were at first. What you wrote yourself, and what is kept per pet or character, stays."
+L.MODULE_RESET_ASK = "Reset the settings of %s?"
 -- Chat, after a /huntsworn command of a module that is switched off. %s: the module's title.
 L.MODULE_OFF = "%s is off. Turn it on in the options: /huntsworn config"
 -- Chat, after a /huntsworn line that matches no command. %s: what the player typed after /huntsworn.

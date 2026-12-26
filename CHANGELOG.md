@@ -34,6 +34,9 @@
 
 - A settings page under AddOns → Huntsworn with a switch per module, a page per
   module with options, and profiles.
+- A Reset button at the bottom of each module's page puts its settings back to
+  how they were at first. Your own emote lines, the pet journal and the learned
+  abilities stay.
 - `/huntsworn` opens Huntsworn's window, `/huntsworn config` the settings page;
   `/huntsworn help` lists the module commands, as does an unknown command
   after saying so. The window has a tab per part,

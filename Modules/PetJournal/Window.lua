@@ -209,10 +209,8 @@ end
 ---@return LibDataGridView
 local function View()
     if not M.view then
-        local settings = M:Settings().grid
         M.view = Schema():NewView()
-        M.view:SetFilterModel(settings.filter)
-        M.view:SetSort(settings.sort)
+        Addon.LoadGrid(M.view, M:Settings().grid)
     end
     return M.view --[[@as LibDataGridView]]
 end

@@ -211,6 +211,18 @@ function Addon:SetModuleOn(name, on)
     end
 end
 
+---Puts a module's settings in the current profile back to its defaults. What the player wrote and what
+---the module gathered lives in db.char and db.global, and stays.
+---@param module AddonModule
+function Addon:ResetModule(module)
+    -- Stopped and started, as a profile change does: OnEnable is where a module reads its settings.
+    module:Disable()
+    local db = module.db --[[@as AceDBObject-3.0]]
+    db:ResetProfile()
+    self:Log("info", "module: {1} reset", module.moduleName)
+    if self:IsModuleOn(module.moduleName) then module:Enable() end
+end
+
 ---After a profile change: stops every module, then starts the ones the new profile has on; the
 ---new profile's OAP Debug level.
 function Addon:ApplyModuleStates()

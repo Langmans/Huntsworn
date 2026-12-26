@@ -290,6 +290,7 @@ function M:OnEnable()
     Addon.RegisterEvents(self, { "UNIT_PET_TRAINING_POINTS", "UNIT_PET" }, "OnPetPoints")
     Addon:OfferMacros(self)
     self:ApplyButton()
+    self:UpdateMarker()
 end
 
 -- AceEvent drops the events by itself; the toasts and the button go here.

@@ -25,4 +25,4 @@ it to feed the next food from your bags.
 
 ## Options
 
-![The options of Huntsworn: Feeding: Toast when my pet is content; Toast when my pet is unhappy; Toast when the last food it eats is gone; Buy pet food at a vendor; Food to carry; Put the button back beside the pet](../images/options/feeding.svg)
+![The options of Huntsworn: Feeding: Toast when my pet is content; Toast when my pet is unhappy; Toast when the last food it eats is gone; Buy pet food at a vendor; Food to carry; Put the button back beside the pet; Reset](../images/options/feeding.svg)

@@ -37,4 +37,4 @@ Shift still forces Revive Pet and Ctrl Call Pet.
 
 ## Options
 
-![The options of Huntsworn: Care Button: Show the button on screen; Put the button back below the pet; Toast when my pet dies; Toast when combat starts without a pet; Toast when combat starts with my pet on Passive; Toast at this pet health (0: never); Mark low health beside the pet frame; Sound; My pet is dead; My pet is alive; Show a toast; Make the macro](../images/options/care-button.svg)
+![The options of Huntsworn: Care Button: Show the button on screen; Put the button back below the pet; Toast when my pet dies; Toast when combat starts without a pet; Toast when combat starts with my pet on Passive; Toast at this pet health (0: never); Mark low health beside the pet frame; Sound; My pet is dead; My pet is alive; Show a toast; Make the macro; Reset](../images/options/care-button.svg)

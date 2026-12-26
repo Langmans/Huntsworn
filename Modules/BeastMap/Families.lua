@@ -416,10 +416,8 @@ end
 local function CreateBrowse(panel, skin)
     panel.browse = CreateFrame("Frame", nil, panel)
     panel.browse:SetAllPoints()
-    local settings = M:Settings().families.grid
     panel.view = Schema(skin):NewView()
-    panel.view:SetFilterModel(settings.filter)
-    panel.view:SetSort(settings.sort)
+    Addon.LoadGrid(panel.view, M:Settings().families.grid)
     local gridSkin = Addon.GridSkin(skin)
     panel.filterBox = DG:CreateFilterBox(panel.browse, panel.view, gridSkin)
     panel.filterBox:SetPoint("TOPLEFT")

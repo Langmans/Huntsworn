@@ -374,6 +374,8 @@ function M:OnEnable()
     Addon:Listen(self, Addon.messages.petTamed, "OnTamed")
     Addon:Listen(self, Addon.messages.petGrowth, "OnGrowth")
     self:UNIT_PET("UNIT_PET", "player")
+    -- Made already: the profile is another one, or reset.
+    if self.view then Addon.LoadGrid(self.view, self:Settings().grid) end
 end
 
 function M:OnDisable()

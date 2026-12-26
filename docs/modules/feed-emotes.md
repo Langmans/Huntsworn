@@ -31,4 +31,4 @@ A random `/emote` every time you feed your pet, the way Feed-O-Matic did in
 
 ## Options
 
-![The options of Huntsworn: Feed Emotes: Always use the pet's name; Sex of Fluffy; Show an example; Built-in lines; Chance of an own line (0: even); Use a built-in line when none of mine fits; Share my lines with all characters; Only for; Only with; Only for these families; New line](../images/options/feed-emotes.svg)
+![The options of Huntsworn: Feed Emotes: Always use the pet's name; Sex of Fluffy; Show an example; Built-in lines; Chance of an own line (0: even); Use a built-in line when none of mine fits; Share my lines with all characters; Only for; Only with; Only for these families; New line; Reset](../images/options/feed-emotes.svg)

@@ -17,4 +17,4 @@ gun or crossbow only.
 
 ## Options
 
-![The options of Huntsworn: Ammo: Count only the ammo in the ammo slot; Low below; Critically low below; Toast when ammo gets low; Buy ammo at a vendor; Buy only what fits in the quiver or ammo pouch; Stacks without an ammo bag](../images/options/ammo.svg)
+![The options of Huntsworn: Ammo: Count only the ammo in the ammo slot; Low below; Critically low below; Toast when ammo gets low; Buy ammo at a vendor; Buy only what fits in the quiver or ammo pouch; Stacks without an ammo bag; Reset](../images/options/ammo.svg)

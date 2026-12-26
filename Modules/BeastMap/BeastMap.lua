@@ -486,6 +486,22 @@ function handler.OnClick(_, button, down, uiMapID, coord)
     end
 end
 
+-- The window's tabs with a grid; each keeps its filter and sort in the setting of the same name.
+local GRID_TABS = { "beasts", "abilities", "families" }
+
+---Gives the tabs made already the filter and sort of the profile in use.
+function M:LoadGrids()
+    local window, settings = Addon.window, self:Settings()
+    if not window then return end
+    for _, id in ipairs(GRID_TABS) do
+        local panel = window.panels[id] --[[@as AddonBeastsPanel?]]
+        if panel then
+            local tab = settings[id] --[[@as {grid: AddonBeastsGrid}]]
+            Addon.LoadGrid(panel.view, tab.grid)
+        end
+    end
+end
+
 ---Forgets the pins' icons and has HandyNotes draw them again; shows or hides the map button;
 ---fills the window's tabs again.
 function M:Refresh()
@@ -494,6 +510,7 @@ function M:Refresh()
     self:UpdateMapButton()
     Addon:RefreshWindow("abilities")
     Addon:RefreshWindow("beasts")
+    Addon:RefreshWindow("families")
     if not HandyNotes then return end
     HandyNotes:UpdateWorldMapPlugin(PLUGIN)
     HandyNotes:UpdateMinimapPlugin(PLUGIN)
@@ -906,6 +923,7 @@ function M:OnEnable()
     Addon:Listen(self, Addon.messages.petTamed, "OnPetTamed")
     self:WatchRares()
     self:ApplyTameButton()
+    self:LoadGrids()
     self:Refresh()
     self:ShowHunt()
 end

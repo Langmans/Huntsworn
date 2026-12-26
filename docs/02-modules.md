@@ -54,6 +54,11 @@ end
   `disabled`, and `name` when the group has none (the module's `title`).
   `Huntsworn:Setting(module, key, changed)` gives an option's `get` and `set` for
   `module:Settings()[key]`; `changed` runs after a set while the module is on.
+- **Reset.** A module with `defaults.profile` gets a Reset button at the bottom
+  of its page (`Huntsworn:ResetModule`): stopped, its profile back to the
+  defaults, started again. So `profile` holds settings only; what the player
+  wrote or the module gathered goes in `char` or `global`, which a reset leaves
+  alone. The key `reset` in the page's `args` is the core's.
 - **`self:Print(...)`** says a line in chat; it names the module in the
   `HUNTSWORN_PRINT` message ([04-hooking.md](04-hooking.md)).
 - Every module embeds AceEvent-3.0; anything else it lists in `NewModule`

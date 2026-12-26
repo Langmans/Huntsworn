@@ -72,6 +72,119 @@ describe("the options", function()
         assert.is_true(args.Beta.disabled())
     end)
 
+    describe("Reset button", function()
+        it("is on the page of every module with settings, and on no other", function()
+            for name, module in pairs(client.Addon.modules) do
+                local page = options.args[name]
+                if page then
+                    local settings = module.defaults and module.defaults.profile
+                    assert.are.equal(settings ~= nil, page.args.reset ~= nil, name)
+                end
+            end
+            assert.is_table(options.args.CareButton.args.reset)
+            assert.is_nil(options.args.Alpha.args.reset, "no settings, nothing to reset")
+        end)
+
+        it("asks first, naming the module", function()
+            local reset = options.args.CareButton.args.reset
+            assert.is_true(reset.confirm)
+            assert.is_truthy(reset.confirmText:find("Care Button", 1, true))
+        end)
+
+        it("puts the module's settings back and starts it on them, and touches no other module", function()
+            local care, ammo = client.Addon:GetModule("CareButton"), client.Addon:GetModule("Ammo")
+            care:Settings().low, care:Settings().position = 70, { "CENTER", "CENTER", 5, 5 }
+            ammo:Settings().low = 900
+            local seen
+            local OnEnable = care.OnEnable
+            function care:OnEnable()
+                seen = self:Settings().low
+                OnEnable(self)
+            end
+            options.args.CareButton.args.reset.func()
+            assert.are.equal(40, care:Settings().low)
+            assert.is_nil(care:Settings().position)
+            assert.are.equal(40, seen, "started again on the defaults")
+            assert.is_true(care:IsEnabled())
+            assert.are.equal(900, ammo:Settings().low)
+            assert.are.same({}, client.errors)
+        end)
+
+        it("clears the filter and sort of the lists in the window at once", function()
+            local Addon = client.Addon
+            local lists = {
+                { module = "BeastMap", id = "beasts", filter = "[Speed] > 1" },
+                { module = "BeastMap", id = "abilities", filter = "[Next lvl] > 1" },
+                { module = "BeastMap", id = "families", filter = "[Rares] > 1" },
+                { module = "PetJournal", id = "pets", filter = "[Lvl] > 1" },
+            }
+            for _, list in ipairs(lists) do
+                Addon:OpenWindow(list.id)
+                local view = Addon.window.panels[list.id].view or Addon:GetModule(list.module).view
+                local none = view:GetFilterText()
+                view:SetSort({ { key = "name", descending = true } })
+                assert.is_true(view:SetFilterText(list.filter))
+                assert.are_not.equal(none, view:GetFilterText())
+                options.args[list.module].args.reset.func()
+                assert.are.equal(none, view:GetFilterText(), list.id)
+                assert.are.same({}, view:GetSort(), list.id)
+            end
+            assert.are.same({}, Addon:GetModule("BeastMap"):Settings().beasts.grid.sort)
+            assert.are.same({}, client.errors)
+        end)
+
+        it("draws an open Families tab again", function()
+            client.Addon:OpenWindow("families")
+            local drawn = {}
+            local RefreshWindow = client.Addon.RefreshWindow
+            function client.Addon:RefreshWindow(id)
+                drawn[id] = true
+                RefreshWindow(self, id)
+            end
+            options.args.BeastMap.args.reset.func()
+            assert.is_true(drawn.families)
+        end)
+
+        it("brings the low health marker back at once", function()
+            assert.is_true(_G.HuntswornLowHealthMarker:IsShown())
+            options.args.CareButton.args.reset.func()
+            assert.is_true(_G.HuntswornLowHealthMarker:IsShown())
+        end)
+
+        it("leaves a module that is off, off", function()
+            local emotes = client.Addon:GetModule("FeedEmotes")
+            emotes:Settings().petName = true
+            client.Addon:ResetModule(emotes)
+            assert.is_false(emotes:Settings().petName)
+            assert.is_false(emotes:IsEnabled())
+        end)
+
+        it("keeps what the player wrote and what the modules gathered", function()
+            local emotes = client.Addon:GetModule("FeedEmotes")
+            local journal = client.Addon:GetModule("PetJournal")
+            local learned = client.Addon:GetModule("AbilityLearned")
+            emotes.db.char.customLines[1] = "Good hunter!"
+            emotes.db.global.customLines[1] = "Good girl!"
+            journal.db.char.pets.Fluffy = { name = "Fluffy" }
+            learned.db.char.history[1] = { name = "Claw" }
+            for _, module in ipairs({ emotes, journal, learned }) do
+                options.args[module:GetName()].args.reset.func()
+            end
+            assert.are.equal("Good hunter!", emotes.db.char.customLines[1])
+            assert.are.equal("Good girl!", emotes.db.global.customLines[1])
+            assert.is_table(journal.db.char.pets.Fluffy)
+            assert.are.equal("Claw", learned.db.char.history[1].name)
+        end)
+
+        it("works in combat without touching a protected button", function()
+            client.inCombat = true
+            for name, page in pairs(options.args) do
+                if client.Addon.modules[name] and page.args.reset then page.args.reset.func() end
+            end
+            assert.are.same({}, client.errors)
+        end)
+    end)
+
     describe("Profiles page", function()
         local function keys(tbl)
             local list = {}

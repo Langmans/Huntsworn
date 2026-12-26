@@ -26,4 +26,4 @@ pets side by side, with how many ranks each could still teach you.
 
 ## Options
 
-![The options of Huntsworn: Pet Journal: Show the journal in my pet's tooltip; Pet](../images/options/pet-journal.svg)
+![The options of Huntsworn: Pet Journal: Show the journal in my pet's tooltip; Pet; Reset](../images/options/pet-journal.svg)

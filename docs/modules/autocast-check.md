@@ -34,4 +34,4 @@ does nothing.
 
 ## Options
 
-![The options of Huntsworn: Autocast Check: Watch Growl; Watch Cower; Cower on while learning it from your pet; Remind me when combat starts; At most every (minutes); Sound; Show a toast; Make the macros](../images/options/autocast-check.svg)
+![The options of Huntsworn: Autocast Check: Watch Growl; Watch Cower; Cower on while learning it from your pet; Remind me when combat starts; At most every (minutes); Sound; Show a toast; Make the macros; Reset](../images/options/autocast-check.svg)
