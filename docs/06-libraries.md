@@ -55,15 +55,16 @@ an external pinned to a release tag (`tag:` in `.pkgmeta`, which
 through it, Ammo to a vendor. "Route addon" on Huntsworn's page
 (`Huntsworn:GetRouteOption()`) is the library's own select, texts included;
 the choice is `db.profile.route`. A module that asks for travel times gives
-`Huntsworn.NAME` along, so the chosen addon is asked first. To move to a newer version, change the tag. Each tag is a MINOR of
-its own, so LibStub keeps the newest of the copies other addons embed.
+`Huntsworn.NAME` along, so the chosen addon is asked first. To move to a
+newer version, change the tag. Each tag is a MINOR of its own, so LibStub
+keeps the newest of the copies other addons embed.
 
 LibDataGrid-1.0 is Huntsworn's own grid library
 ([github.com/Langmans/LibDataGrid-1.0](https://github.com/Langmans/LibDataGrid-1.0)):
 the Beasts tab's filter box, Builder and list of beasts, with filter text such as
 `[Level] BETWEEN 10 AND 20 AND [Speed] < 2` and sorting on several columns. An
-external pinned to a commit, like LibGoThere; while its MINOR is 1, every addon
-embedding it pins the same commit.
+external pinned to a commit, as it has no release tag yet; while its MINOR is 1,
+every addon embedding it pins the same commit.
 
 The `.toc` lists Ace3 and LibStub as `OptionalDeps`, so a separately
 installed Ace3 loads first and LibStub keeps the newest copy of each library.
