@@ -5,7 +5,8 @@ the world map and the minimap for every beast that can teach your hunter a pet
 ability rank, with that ability's icon. Hover a pin for the beast's level
 (rare, elite) and the ranks it teaches, green for the ones you lack; click it
 to go there, through the route or waypoint addon you have (Shortest Path
-Forever, Move Fast, TomTom, the game's own map pin, or a map pin link in chat).
+Forever, PathLab, Move Fast, TomTom, the game's own map pin, or a map pin link
+in chat).
 
 - By default only beasts you can tame now (at most your level) that teach a
   rank above the highest you know. What you know comes from Ability Learned:

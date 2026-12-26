@@ -98,7 +98,7 @@
   beast in reach and beasts above your level. At a level-up, also without
   HandyNotes, a toast for the ranks a beast of the new level brings in reach.
   A click on a pin takes you there, through LibGoThere-1.0: Shortest Path
-  Forever, Move Fast, TomTom, the game's map pin or a pin link. Beast names
+  Forever, PathLab, Move Fast, TomTom, the game's map pin or a pin link. Beast names
   in your game's language once it knows the beast. A button on the world map
   shows or hides the pins. Beasts in a dungeon get a pin at its entrance. A
   beast's tooltip says which ranks it teaches and whether you lack them. A
