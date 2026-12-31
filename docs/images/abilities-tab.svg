@@ -22,8 +22,7 @@
 <text x="196" y="65" class="right">2/8</text>
 <text x="220" y="66" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="65" class="right">16</text>
-<text x="310" y="65" >Green Recluse in Duskwood</text>
-<text x="652" y="65" class="right">1.1k yd</text>
+<text x="310" y="65" >Deepmoss Creeper in Stonetalon Mountains</text>
 <rect x="0" y="70" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#Charge" x="2" y="71"/><text x="22" y="83" >Charge</text>
 <text x="196" y="83" class="right">1/6</text>
@@ -35,8 +34,8 @@
 <text x="196" y="101" class="right">2/8</text>
 <text x="220" y="102" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="101" class="right">16</text>
-<text x="310" y="101" >Shore Crawler in Westfall</text>
-<text x="652" y="101" class="right">3.0k yd</text>
+<text x="310" y="101" >Black Bear Patriarch in Loch Modan</text>
+<text x="652" y="101" class="right">4.5k yd</text>
 <rect x="0" y="106" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#Cower" x="2" y="107"/><text x="22" y="119" >Cower</text>
 <text x="196" y="119" class="right">0/6</text>
@@ -46,10 +45,8 @@
 <text x="652" y="119" class="right">3.3k yd</text>
 <use href="#Dash" x="2" y="125"/><text x="22" y="137" >Dash</text>
 <text x="196" y="137" class="right">0/3</text>
-<text x="220" y="138" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="137" class="right">30</text>
-<text x="310" y="137" >Kurzen War Tiger in Stranglethorn Vale</text>
-<text x="652" y="137" class="right">2.5k yd</text>
+<text x="310" y="137" >Sandstrider in Desolace</text>
 <rect x="0" y="142" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#DemoralizingScreech" x="2" y="143"/><text x="22" y="155" >Demoralizing Screech</text>
 <text x="196" y="155" class="right">0/4</text>
@@ -66,14 +63,13 @@
 <rect x="0" y="178" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#Dive" x="2" y="179"/><text x="22" y="191" >Dive</text>
 <text x="196" y="191" class="right">0/3</text>
-<text x="220" y="192" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="191" class="right">30</text>
-<text x="310" y="191" >Dread Flyer</text>
+<text x="310" y="191" >Young Mesa Buzzard in Arathi Highlands</text>
 <use href="#DustCloud" x="2" y="197"/><text x="22" y="209" >Dust Cloud</text>
 <text x="196" y="209" class="right">0/5</text>
 <text x="220" y="210" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="209" class="right">12</text>
-<text x="310" y="209" >Foreststrider</text>
+<text x="310" y="209" >Foreststrider in Darkshore</text>
 <rect x="0" y="214" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#FuriousHowl" x="2" y="215"/><text x="22" y="227" >Furious Howl</text>
 <text x="196" y="227" class="right">0/4</text>
@@ -91,7 +87,7 @@
 <text x="196" y="263" class="right">0/5</text>
 <text x="220" y="264" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="263" class="right">10</text>
-<text x="310" y="263" >Jai'vhanel</text>
+<text x="310" y="263" >Jai'vhanel in Darkshore</text>
 <use href="#Pinch" x="2" y="269"/><text x="22" y="281" >Pinch</text>
 <text x="196" y="281" class="right">0/5</text>
 <text x="220" y="282" class="gold mid" font-size="14" font-weight="bold">!</text>
@@ -101,25 +97,23 @@
 <rect x="0" y="286" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#Prowl" x="2" y="287"/><text x="22" y="299" >Prowl</text>
 <text x="196" y="299" class="right">0/3</text>
-<text x="220" y="300" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="299" class="right">30</text>
-<text x="310" y="299" >Ridge Stalker</text>
+<text x="310" y="299" >Mountain Lion in Alterac Mountains</text>
 <use href="#SavageRend" x="2" y="305"/><text x="22" y="317" >Savage Rend</text>
 <text x="196" y="317" class="right">0/5</text>
 <text x="220" y="318" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="317" class="right">12</text>
-<text x="310" y="317" >Sunscale Screecher</text>
+<text x="310" y="317" >Sunscale Screecher in The Barrens</text>
 <rect x="0" y="322" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#ScorpidPoison" x="2" y="323"/><text x="22" y="335" >Scorpid Poison</text>
 <text x="196" y="335" class="right">0/4</text>
 <text x="220" y="336" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="335" class="right">8</text>
-<text x="310" y="335" >Silithid Swarmer</text>
+<text x="310" y="335" >Death Flayer in Durotar</text>
 <use href="#ShellShield" x="2" y="341"/><text x="22" y="353" >Shell Shield</text>
 <text x="196" y="353" class="right">0/1</text>
-<text x="220" y="354" class="gold mid" font-size="14" font-weight="bold">!</text>
 <text x="296" y="353" class="right">0</text>
-<text x="310" y="353" >Snapjaw</text>
+<text x="310" y="353" >Snapjaw in Alterac Mountains</text>
 <rect x="0" y="358" width="656" height="18" fill="#fff" opacity=".04"/>
 <use href="#SonicBlast" x="2" y="359"/><text x="22" y="371" >Sonic Blast</text>
 <text x="196" y="371" class="right">0/5</text>

@@ -137,7 +137,7 @@
     <rect class="card" width="270" height="124" rx="6"/>
     <text class="name" x="14" y="24">Aspect Check</text>
     <rect class="some" x="166" y="11" width="92" height="17" rx="8"/><text class="someText" x="212" y="23" text-anchor="middle">Forever, Era, BC</text>
-    <text class="desc" x="14" y="44">A toast when Cheetah or Pack dazes you,</text>
+    <text class="desc" x="14" y="44">A toast before Cheetah or Pack dazes you,</text>
     <text class="desc" x="14" y="59">and when you start a fight without one.</text>
     <use href="#wow-ability-mount-jungletiger" x="14" y="74" width="26" height="26"/><text class="mini" x="48" y="86">Aspect of the Cheetah is on</text><text class="miniDim" x="48" y="101">Every hit you take dazes you</text>
   </g>

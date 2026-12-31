@@ -13,6 +13,17 @@ local ZONES = {
     [1436] = { "Westfall", 3017, -483, -9400, -11733 },
     [1437] = { "Wetlands", -390, -4525, -2148, -4904 },
 }
+-- Other zones with teaching beasts, by name only: without their place they get no distance.
+local NAMES = {
+    [1411] = "Durotar",
+    [1413] = "The Barrens",
+    [1416] = "Alterac Mountains",
+    [1417] = "Arathi Highlands",
+    [1424] = "Hillsbrad Foothills",
+    [1439] = "Darkshore",
+    [1442] = "Stonetalon Mountains",
+    [1443] = "Desolace",
+}
 
 ---The spells' names, from the SpellName table of the game's data (WINDOW_SPELLS, a .csv).
 ---@return table<number, string>
@@ -33,7 +44,8 @@ local function RealWorld(client)
         return names[id] or spellName(id)
     end
     C_Map.GetMapInfo = function(map)
-        return ZONES[map] and { mapID = map, name = ZONES[map][1] } or mapInfo(map)
+        local name = ZONES[map] and ZONES[map][1] or NAMES[map]
+        return name and { mapID = map, name = name } or mapInfo(map)
     end
     for map, zone in pairs(ZONES) do
         client.mapWorld[map] = {
@@ -121,9 +133,12 @@ end
 
 describe("Huntsworn's window", function()
     it("is written down", function()
-        local client = NewClient({ playerLevel = 16 })
+        local client = NewClient()
         RealWorld(client)
+        client.playerLevel = 16
         client.pet.max = 588
+        -- A pet has its level times (its loyalty - 1) training points: 45 for level 15 at loyalty 4.
+        client.trainingPoints = { 45, 40 }
         client:login():advance(6)
         local learned = client.Addon:GetModule("AbilityLearned")
         for name, ranks in pairs({ Bite = 2, Charge = 1, Claw = 2 }) do
@@ -145,7 +160,7 @@ describe("Huntsworn's window", function()
             past = true,
             released = now - 40 * DAY,
         })
-        pets[3] = Pet(now, "Hoot", "Owl", 6, 1, { 214, 290, 44, 6.2, 2.0, 0, 2 }, 60, {
+        pets[3] = Pet(now, "Hoot", "Owl", 6, 1, { 214, 290, 44, 6.2, 2.0, 0, 0 }, 60, {
             past = true,
             released = now - 55 * DAY,
         })
