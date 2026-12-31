@@ -111,4 +111,4 @@ How Huntsworn is built, how to add to it, and how other addons can hook into it:
 
 ## License
 
-MIT, see [LICENSE](https://github.com/Langmans/Huntsworn/blob/main/LICENSE).
+MIT, see [LICENSE](https://github.com/Langmans/Huntsworn/blob/main/LICENSE). The libraries it brings keep [their own](https://github.com/Langmans/Huntsworn/blob/main/Licenses/README.md).
