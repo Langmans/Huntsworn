@@ -27,6 +27,9 @@ its own, in the game's settings window under **AddOns → Huntsworn**.
 | WoW: Forever, Classic Era (Season of Discovery, Hardcore), Burning Crusade Classic | every module, with beast, trainer, ammo vendor and (Classic Era, Burning Crusade) food data of its own |
 | Mists of Pandaria Classic, retail, and any other | Care Button, Autocast Check, Pet Journal, Data Broker: the game has no pet happiness, training points or ammo any more |
 
+The releases are for WoW: Forever and Classic Era. The other clients have a `.toc` in this
+repository, but Huntsworn has not been tried in the game there.
+
 A module whose part of the game the client lacks stays off and is left off the
 settings page. The beasts that teach pet abilities, and on Classic Era and Burning Crusade
 what a pet eats, come from

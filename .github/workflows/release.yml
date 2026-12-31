@@ -48,6 +48,10 @@ jobs:
           lua tests/changelog.lua notes "$VERSION" > "$RUNNER_TEMP/notes.md"
           mv "$RUNNER_TEMP/notes.md" CHANGELOG.md
           cat CHANGELOG.md >> "$GITHUB_STEP_SUMMARY"
+      # Releases are for WoW: Forever and Classic Era. The packager takes the game versions from the .toc files it
+      # finds, so the other clients' go first; .pkgmeta's ignore list would only keep them out of the zip.
+      - name: Only the .toc files of the clients released for
+        run: rm Huntsworn.toc Huntsworn_TBC.toc Huntsworn_Mists.toc Huntsworn_Mainline.toc
       - uses: BigWigsMods/packager@v2
         with:
           args: ${{ github.ref_type != 'tag' && '-d' || '' }}

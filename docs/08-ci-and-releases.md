@@ -34,6 +34,11 @@ again once the secret is there, or the translation page got a new namespace: the
 packager stops on an error answer from CurseForge, and its log then has
 "Error!" at the language.
 
+A release is for WoW: Forever and Classic Era. The packager takes the game
+versions from the `.toc` files, so the workflow first removes those of the
+other clients. To release for one more, take its file out of that `rm` line and
+add it to `tests/toc_spec.lua`.
+
 WoW: Forever's file is `Huntsworn_Camelot.toc`: the game also reads
 `_Forever.toc`, but the packager does not, and the release would miss Forever.
 

@@ -42,6 +42,18 @@ describe("The .toc files", function()
         end
     end)
 
+    it("go into a release for WoW: Forever and Classic Era only", function()
+        local released = {}
+        for name in pairs(TOCS) do
+            released[name] = true
+        end
+        for name in sh.read(".github/workflows/release.yml"):match("run: rm ([^\r\n]+)"):gmatch("%S+") do
+            assert.is_true(released[name], name)
+            released[name] = nil
+        end
+        assert.are.same({ ["Huntsworn_Camelot.toc"] = true, ["Huntsworn_Vanilla.toc"] = true }, released)
+    end)
+
     it("load the same files with the same metadata, but for each client's own data", function()
         local meta, files = read("Huntsworn_Camelot.toc")
         for name in pairs(TOCS) do
