@@ -12,8 +12,30 @@ BigWigsMods/packager. The packager builds the zip with Ace3 embedded
 (leaving out what `.pkgmeta` lists) and attaches it to a GitHub release. It
 uploads to CurseForge and fills in the translations once the `.toc` has an
 `## X-Curse-Project-ID` and the repository a `CF_API_KEY` secret. The
-release notes are `CHANGELOG.md`; the version is the tag (`@project-version@`
-in the `.toc`).
+version is the tag (`@project-version@` in the `.toc`).
+
+The release notes are that version's part of `CHANGELOG.md`; without one the
+workflow stops. Turn *Unreleased* into the version, commit, then tag:
+
+```bash
+lua tests/changelog.lua release v1.0.0-beta.1
+```
+
+Rehearse first. This builds the zip as the run's artifact and uploads nothing
+to CurseForge or a GitHub release; its log names each client under "Game
+version":
+
+```bash
+gh workflow run release.yml
+```
+
+Without the `CF_API_KEY` secret a rehearsal skips the translations. So rehearse
+again once the secret is there, or the translation page got a new namespace: the
+packager stops on an error answer from CurseForge, and its log then has
+"Error!" at the language.
+
+WoW: Forever's file is `Huntsworn_Camelot.toc`: the game also reads
+`_Forever.toc`, but the packager does not, and the release would miss Forever.
 
 ## Playing the repository's copy
 

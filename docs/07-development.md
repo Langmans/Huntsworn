@@ -117,7 +117,7 @@ fails. It knows the Ace3 types (`AceModule`, `AceDBObject-3.0`,
 
 ## How the tests work
 
-`tests/helper.lua` reads `Huntsworn_Forever.toc` (and `Huntsworn_Vanilla.toc` for
+`tests/helper.lua` reads `Huntsworn_Camelot.toc` (and `Huntsworn_Vanilla.toc` for
 `NewClient({ era = true })`, a simulated Classic Era) the way the client does,
 with every `.xml` in it expanded to the files it loads. `NewClient()`
 (`tests/wow.lua`) is a simulated client: it resets the WoW API globals and loads

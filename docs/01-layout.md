@@ -2,8 +2,8 @@
 
 ```
 Huntsworn_<Client>.toc  one per client, the same files but for the client's own Data\ folder:
-                  _Vanilla (Classic Era, Data\Era), _Forever (WoW: Forever,
-                  Data\Forever), _TBC, _Mists and _Mainline (retail) without
+                  _Vanilla (Classic Era, Data\Era), _Camelot (WoW: Forever,
+                  Data\Forever; the packager does not know _Forever), _TBC, _Mists and _Mainline (retail) without
                   data; Huntsworn.toc for any other client. Each loads embeds.xml,
                   then the folders' xml files and its data
 embeds.xml        Ace3, loaded from Libs\ (not in the repository, see 06-libraries.md)

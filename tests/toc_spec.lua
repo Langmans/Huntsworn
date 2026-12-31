@@ -1,5 +1,5 @@
 -- The .toc per client: each client loads the one with its suffix (Huntsworn_Vanilla.toc on Classic Era,
--- Huntsworn_Forever.toc on WoW: Forever, ...), Huntsworn.toc where none fits. They differ only in the
+-- Huntsworn_Camelot.toc on WoW: Forever, ...), Huntsworn.toc where none fits. They differ only in the
 -- Interface line and in the client's own Data files (LibTameable's among them).
 
 local sh = require("tests.sh")
@@ -10,7 +10,7 @@ local TOCS = {
     ["Huntsworn_TBC.toc"] = { "20506" },
     ["Huntsworn_Mists.toc"] = { "50504" },
     ["Huntsworn_Mainline.toc"] = { "120105" },
-    ["Huntsworn_Forever.toc"] = { "16001" },
+    ["Huntsworn_Camelot.toc"] = { "16001" },
 }
 
 ---A .toc's metadata lines (Interface left out) and its files (Data files left out), and its
@@ -43,14 +43,14 @@ describe("The .toc files", function()
     end)
 
     it("load the same files with the same metadata, but for each client's own data", function()
-        local meta, files = read("Huntsworn_Forever.toc")
+        local meta, files = read("Huntsworn_Camelot.toc")
         for name in pairs(TOCS) do
             local otherMeta, otherFiles = read(name)
             assert.are.same(meta, otherMeta, name)
             assert.are.same(files, otherFiles, name)
         end
         local tameable = "Libs\\LibTameable-1.0\\Data\\"
-        local _, _, _, forever = read("Huntsworn_Forever.toc")
+        local _, _, _, forever = read("Huntsworn_Camelot.toc")
         local _, _, _, era = read("Huntsworn_Vanilla.toc")
         local _, _, _, tbc = read("Huntsworn_TBC.toc")
         assert.are.same({

@@ -9,6 +9,7 @@
 ## IconTexture: Interface\Icons\INV_Weapon_Bow_07
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/Huntsworn
+## X-Curse-Project-ID: 1923709
 ## X-Recommended-Addons: Chugalug, Shuckster
 
 embeds.xml

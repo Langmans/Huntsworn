@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Huntsworn's logo: a drawn bow with its arrow aimed up, over a pet's paw print, in moonlit green</title>
+  <defs>
+    <radialGradient id="night" cx=".5" cy=".42" r=".78">
+      <stop offset="0" stop-color="#3f6148"/>
+      <stop offset=".55" stop-color="#1b2e25"/>
+      <stop offset="1" stop-color="#0a130f"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop offset="0" stop-color="#f1ffd2" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#abd473" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#6fae3a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98a"/>
+      <stop offset=".5" stop-color="#c47f37"/>
+      <stop offset="1" stop-color="#6b3a15"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9fb8b0"/>
+    </linearGradient>
+    <linearGradient id="paw" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8f59f"/>
+      <stop offset="1" stop-color="#6fa83c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="84" fill="url(#night)"/>
+  <circle cx="256" cy="176" r="190" fill="url(#light)"/>
+
+  <!-- The pet's paw, below the bow's grip. -->
+  <g fill="url(#paw)" stroke="#14261a" stroke-width="7" stroke-linejoin="round">
+    <path d="M256 330C300 330 336 372 336 408C336 440 306 446 282 438C264 432 248 432 230 438C206 446 176 440 176 408C176 372 212 330 256 330Z"/>
+    <ellipse cx="160" cy="344" rx="25" ry="36" transform="rotate(-28 160 344)"/>
+    <ellipse cx="216" cy="292" rx="26" ry="38" transform="rotate(-9 216 292)"/>
+    <ellipse cx="296" cy="292" rx="26" ry="38" transform="rotate(9 296 292)"/>
+    <ellipse cx="352" cy="344" rx="25" ry="36" transform="rotate(28 352 344)"/>
+  </g>
+
+  <!-- The bow: its string is drawn to the arrow's nock. -->
+  <path d="M58 262L256 404L454 262" fill="none" stroke="#f3f7e6" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 268C62 206 120 150 196 142C222 139 236 150 256 150C276 150 290 139 316 142C392 150 450 206 460 268" stroke="#2a1608" stroke-width="40"/>
+    <path d="M52 268C62 206 120 150 196 142C222 139 236 150 256 150C276 150 290 139 316 142C392 150 450 206 460 268" stroke="url(#wood)" stroke-width="26"/>
+    <path d="M226 148Q256 154 286 148" stroke="#5a2f12" stroke-width="30"/>
+  </g>
+
+  <!-- The arrow. -->
+  <path d="M256 396V110" stroke="#2a1608" stroke-width="22" stroke-linecap="round"/>
+  <path d="M256 396V110" stroke="#e9c48c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M256 36L294 116L256 98L218 116Z" fill="url(#steel)" stroke="#1d2b26" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="#e0503a" stroke="#4d130b" stroke-width="6" stroke-linejoin="round">
+    <path d="M250 346L222 368V416L250 394Z"/>
+    <path d="M262 346L290 368V416L262 394Z"/>
+  </g>
+</svg>

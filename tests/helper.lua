@@ -51,9 +51,9 @@ local function readToc(name)
     return files, metadata
 end
 
--- WoW: Forever's Huntsworn_Forever.toc, and Classic Era's Huntsworn_Vanilla.toc (NewClient's `era`
+-- WoW: Forever's Huntsworn_Camelot.toc, and Classic Era's Huntsworn_Vanilla.toc (NewClient's `era`
 -- option). The other clients' tocs load the same files without data.
-TOC_FILES, TOC_METADATA = readToc("Huntsworn_Forever.toc")
+TOC_FILES, TOC_METADATA = readToc("Huntsworn_Camelot.toc")
 ERA_TOC_FILES, ERA_TOC_METADATA = readToc("Huntsworn_Vanilla.toc")
 TOC_SAVED = TOC_METADATA.SavedVariables
 
