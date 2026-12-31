@@ -27,11 +27,12 @@ The game lets only a macro or a button you press change autocast, so:
 - **HuntswornGrowl** puts Growl on and Cower off.
 
 Huntsworn makes the three macros for each hunter the first time (`/macro`).
-Deleted ones stay gone; **Make the macros** on the module's page makes them
-again. The page also has which of Growl and Cower are watched, the combat
+Deleted ones stay gone. The module's page has a button for each, which puts the
+macro on your mouse for your action bar and makes it again when it is gone;
+**Macros for all characters** on Huntsworn's page makes them general ones. The page also has which of Growl and Cower are watched, the combat
 reminder, the sound, and a button for an example toast. On other classes it
 does nothing.
 
 ## Options
 
-![The options of Huntsworn: Autocast Check: Watch Growl; Watch Cower; Cower on while learning it from your pet; Remind me when combat starts; At most every (minutes); Sound; Show a toast; Make the macros; Reset](../images/options/autocast-check.svg)
+![The options of Huntsworn: Autocast Check: Watch Growl; Watch Cower; Cower on while learning it from your pet; Remind me when combat starts; At most every (minutes); Sound; Show a toast; HuntswornKite; HuntswornGrowl; HuntswornAutocast; Reset](../images/options/autocast-check.svg)

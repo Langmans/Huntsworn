@@ -16,7 +16,7 @@ Shift still forces Revive Pet and Ctrl Call Pet.
   screen**: below your pet's portrait, showing what a click casts now (green
   Mend Pet, red Revive Pet, yellow Call Pet), in your button skin's look.
   Shift-drag to move it; the page hides it or puts it back. The macro's cast line
-  follows the button (outside combat); lines you add to it stay.
+  follows the button (outside combat); lines you add to it stay, and so does what you put behind `#showtooltip`.
 - It also learns from failed casts: Call Pet failing (or "Your pet is dead")
   means the pet is dead; Revive Pet failing at once means there is none to
   revive. In combat the button cannot switch: the toast says to hold Shift,
@@ -32,9 +32,9 @@ Shift still forces Revive Pet and Ctrl Call Pet.
   pet's health from addons in combat, so the toast cannot tell then; the
   marker lets the game itself decide, and still shows it.
 - The module's page has those switches, the sound, buttons to tell the button
-  your pet is dead or alive when it guessed wrong, an example toast and the
-  macro. Switched off, the key and the macro do nothing.
+  your pet is dead or alive when it guessed wrong, an example toast and one that
+  puts the macro on your mouse. Switched off, the key and the macro do nothing.
 
 ## Options
 
-![The options of Huntsworn: Care Button: Show the button on screen; Put the button back below the pet; Toast when my pet dies; Toast when combat starts without a pet; Toast when combat starts with my pet on Passive; Toast at this pet health (0: never); Mark low health beside the pet frame; Sound; My pet is dead; My pet is alive; Show a toast; Make the macro; Reset](../images/options/care-button.svg)
+![The options of Huntsworn: Care Button: Show the button on screen; Put the button back below the pet; Toast when my pet dies; Toast when combat starts without a pet; Toast when combat starts with my pet on Passive; Toast at this pet health (0: never); Mark low health beside the pet frame; Sound; My pet is dead; My pet is alive; Show a toast; HuntswornCare; Reset](../images/options/care-button.svg)

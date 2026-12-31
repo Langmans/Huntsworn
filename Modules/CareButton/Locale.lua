@@ -71,7 +71,5 @@ L.CAREBUTTON_OPTION_DEAD_DESC = "Without a pet, the button casts Revive Pet."
 L.CAREBUTTON_OPTION_ALIVE = "My pet is alive"
 L.CAREBUTTON_OPTION_ALIVE_DESC = "Without a pet, the button casts Call Pet."
 L.CAREBUTTON_OPTION_TEST = "Show a toast"
-L.CAREBUTTON_OPTION_MACRO = "Make the macro"
-L.CAREBUTTON_OPTION_MACRO_DESC = "Makes the HuntswornCare macro again: it casts what the button casts, for an action bar."
 
 -- stylua: ignore end

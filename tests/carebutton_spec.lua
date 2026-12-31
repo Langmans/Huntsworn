@@ -683,28 +683,40 @@ describe("CareButton", function()
                 .. "\n/say hi"
             client:petDies()
             assert.are.equal(
-                "#showtooltip\n/petattack\n" .. DEAD_CAST .. "\n" .. own .. "\n/say hi",
+                "#ShowTooltip Old\n/petattack\n" .. DEAD_CAST .. "\n" .. own .. "\n/say hi",
                 client:macroBody("HuntswornCare"),
                 "a /use line with another spell is the player's own"
             )
         end)
 
-        it("is left alone when its first line is no #showtooltip, or when it is gone", function()
+        it("is left alone when none of its lines are in it, or when it is gone", function()
             local client = NewClient():login()
-            client:macro("HuntswornCare").body = ALIVE_CAST
+            client:macro("HuntswornCare").body = "#showtooltip\n/petattack"
             client:petDies()
-            assert.are.equal(ALIVE_CAST, client:macroBody("HuntswornCare"))
+            assert.are.equal("#showtooltip\n/petattack", client:macroBody("HuntswornCare"))
             client = NewClient():login()
             client.charMacros = {}
             client:petDies()
             assert.are.equal(0, client.macroEdits)
         end)
 
+        it("stays as it is for a hunter who does not know Call Pet yet, as all characters may share it", function()
+            local client = NewClient()
+            for _, spell in ipairs({ 136, 982, 883, 5149 }) do
+                client.unknownSpells[spell] = true
+            end
+            client.macros[1] = { name = "HuntswornCare", icon = 134400, body = ALIVE }
+            client:login()
+            client:fire("SPELLS_CHANGED")
+            assert.are.equal(ALIVE, client:macroBody("HuntswornCare"))
+        end)
+
         it("is made again from the settings page", function()
             local client = NewClient():login()
             client.charMacros = {}
-            client.Addon:GetOptionsTable().args.CareButton.args.macro.func()
+            client.Addon:GetOptionsTable().args.CareButton.args.macros.args.HuntswornCare.func()
             assert.are.equal(ALIVE, client:macroBody("HuntswornCare"))
+            assert.are.equal("HuntswornCare", client.mouse)
         end)
     end)
 

@@ -644,6 +644,7 @@ function NewClient(opts)
     function CreateMacro(name, icon, body, perCharacter)
         assert(not client.inCombat, "macros are not made in combat")
         assert(type(icon) == "number", "a macro icon is a file ID")
+        assert(#body <= 255, "too long for a macro")
         local list = perCharacter and client.charMacros or client.macros
         assert(#list < (perCharacter and MAX_CHARACTER or MAX_ACCOUNT), "no free macro slot")
         list[#list + 1] = { name = name, icon = icon, body = body }
@@ -666,9 +667,15 @@ function NewClient(opts)
             return
         end
         local macro = assert(macroAt(index), "no macro at " .. index)
+        assert(not body or #body <= 255, "too long for a macro")
         macro.name, macro.icon, macro.body = name or macro.name, icon or macro.icon, body or macro.body
         client.macroEdits = client.macroEdits + 1
         client:fire("UPDATE_MACROS")
+    end
+    ---Puts a macro on the mouse: client.mouse holds its name.
+    function PickupMacro(name)
+        assert(not client.inCombat, "macros are not picked up in combat")
+        client.mouse = name
     end
     ---The body of the macro of that name, or nil.
     function client:macroBody(name)
@@ -1803,6 +1810,11 @@ function NewClient(opts)
     function GetActionInfo(slot)
         local action = client.actions[slot]
         if action then return action[1], action[2] end
+    end
+    ---The name under an action button: a macro's.
+    function GetActionText(slot)
+        local action = client.actions[slot]
+        if action and action[1] == "macro" then return (GetMacroInfo(action[2])) end
     end
     UISpecialFrames = {}
     -- client.printed: every chat line, whether through print or the default chat frame.

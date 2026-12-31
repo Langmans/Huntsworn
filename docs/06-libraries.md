@@ -1,8 +1,8 @@
 # Libraries
 
 Ace3, LibSink-2.0, LibDataBroker-1.1, LibDBIcon-1.0, LibAboutPanel-2.0,
-Krowi_WorldMapButtons-1.4, LibCheers-1.0, LibElvLook-1.0, LibGoThere-1.0, LibDataGrid-1.0 and
-LibTameable-1.0.
+Krowi_WorldMapButtons-1.4, LibCheers-1.0, LibElvLook-1.0, LibGoThere-1.0,
+LibMacroManage-1.0, LibDataGrid-1.0 and LibTameable-1.0.
 
 Ace3 is not committed. `.pkgmeta` lists each library as an external, pinned
 to a commit of the Ace3 GitHub mirror. The packager fetches them for a
@@ -58,6 +58,14 @@ the choice is `db.profile.route`. A module that asks for travel times gives
 `Huntsworn.NAME` along, so the chosen addon is asked first. To move to a
 newer version, change the tag. Each tag is a MINOR of its own, so LibStub
 keeps the newest of the copies other addons embed.
+
+LibMacroManage-1.0 is Huntsworn's own too
+([github.com/Langmans/LibMacroManage-1.0](https://github.com/Langmans/LibMacroManage-1.0), MIT):
+it makes the modules' macros, keeps Huntsworn's lines in them up to date and
+leaves the player's alone (`Core\Macro.lua`). The buttons on the modules' pages
+and "Macros for all characters" on Huntsworn's page
+(`db.profile.generalMacros`) are the library's, texts included. Pinned to a
+release tag.
 
 LibDataGrid-1.0 is Huntsworn's own grid library
 ([github.com/Langmans/LibDataGrid-1.0](https://github.com/Langmans/LibDataGrid-1.0)):

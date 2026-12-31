@@ -45,15 +45,7 @@ function M:GetOptions()
                 get = missingGet,
                 set = missingSet,
             },
-            macro = {
-                type = "execute",
-                name = L.ASPECTS_OPTION_MACRO,
-                desc = L.ASPECTS_OPTION_MACRO_DESC,
-                order = 4,
-                func = function()
-                    Addon:CreateMacros(M, true)
-                end,
-            },
+            macros = Addon:GetMacroButtons(M, 4),
         },
     }
 end

@@ -33,7 +33,5 @@ L.ASPECTS_OPTION_AT_PULL = "As soon as combat starts, wherever the mob is"
 L.ASPECTS_OPTION_AT_PULL_DESC = "Does not wait for a mob to come close or cast."
 L.ASPECTS_OPTION_MISSING = "Toast when combat starts without an aspect"
 L.ASPECTS_OPTION_MISSING_DESC = "At most once every 5 minutes."
-L.ASPECTS_OPTION_MACRO = "Make the macro"
-L.ASPECTS_OPTION_MACRO_DESC = "Makes the HuntswornAspect macro for an action bar: Aspect of the Hawk in combat (or the best you know), Aspect of the Cheetah out of it."
 
 -- stylua: ignore end

@@ -107,15 +107,7 @@ function M:GetOptions()
                     M:TestToast()
                 end,
             },
-            macros = {
-                type = "execute",
-                name = L.AUTOCAST_OPTION_MACROS,
-                desc = L.AUTOCAST_OPTION_MACROS_DESC,
-                order = 8,
-                func = function()
-                    Addon:CreateMacros(M, true)
-                end,
-            },
+            macros = Addon:GetMacroButtons(M, 8),
         },
     }
 end

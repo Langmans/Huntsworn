@@ -68,10 +68,8 @@ L.TOAST_TEST = "Beispiel zeigen"
 L.TOAST_TEST_TITLE = "Das ist eine Meldung"
 L.TOAST_TEST_TEXT = "Die Module von Huntsworn zeigen so eine Meldung, wenn etwas deine Aufmerksamkeit braucht."
 L.MACROS_MADE = "Die Makros %s für diesen Charakter erstellt: ziehe sie aus dem Makrofenster (/macro) auf eine Aktionsleiste."
-L.MACROS_MADE_ACCOUNT = "%s bei den accountweiten Makros erstellt, weil die dieses Charakters voll sind."
+L.MACROS_MADE_ACCOUNT = "Die Makros %s für alle Charaktere erstellt: ziehe sie aus dem Makrofenster (/macro) auf eine Aktionsleiste."
 L.MACROS_FULL = "Kein Platz für %s: die Makros deines Charakters und die accountweiten sind voll."
-L.MACROS_THERE = "Die Makros sind schon da."
-L.MACROS_COMBAT = "Im Kampf lassen sich keine Makros erstellen; versuche es nach dem Kampf noch einmal."
 
 -- Ability Learned
 L.ABILITYLEARNED_TITLE = "Fähigkeit gelernt"
@@ -187,8 +185,6 @@ L.ASPECTS_OPTION_AT_PULL = "Sofort bei Kampfbeginn, egal wo der Gegner ist"
 L.ASPECTS_OPTION_AT_PULL_DESC = "Wartet nicht, bis ein Gegner nahe ist oder zaubert."
 L.ASPECTS_OPTION_MISSING = "Meldung, wenn der Kampf ohne Aspekt beginnt"
 L.ASPECTS_OPTION_MISSING_DESC = "Höchstens einmal alle 5 Minuten."
-L.ASPECTS_OPTION_MACRO = "Makro erstellen"
-L.ASPECTS_OPTION_MACRO_DESC = "Erstellt das Makro HuntswornAspect für eine Aktionsleiste: Aspekt des Falken im Kampf (oder der beste, den du kennst), Aspekt des Geparden außerhalb."
 
 -- Autocast Check
 L.AUTOCAST_TITLE = "Autozauber-Prüfung"
@@ -228,8 +224,6 @@ L.AUTOCAST_OPTION_SOUND_FAMILY = "Der Ruf deines Begleiters, wie beim Angriffsbe
 L.AUTOCAST_OPTION_SOUND_WARNING = "Die Schlachtzugswarnung"
 L.AUTOCAST_OPTION_SOUND_OFF = "Kein Ton"
 L.AUTOCAST_OPTION_TEST = "Meldung zeigen"
-L.AUTOCAST_OPTION_MACROS = "Makros erstellen"
-L.AUTOCAST_OPTION_MACROS_DESC = "HuntswornKite schaltet Ducken an, Knurren aus und wirkt Ablenkender Schuss; HuntswornGrowl schaltet Knurren an und Ducken aus (um das Kiten zu beenden, oder wenn dein Begleiter tankt); HuntswornAutocast stellt beide passend ein. Für jeden Jäger einmal von selbst erstellt; das hier erstellt fehlende neu."
 
 -- Data Broker
 L.BROKER_TITLE = "Data Broker"
@@ -288,8 +282,6 @@ L.CAREBUTTON_OPTION_DEAD_DESC = "Ohne Begleiter wirkt die Taste Tier wiederbeleb
 L.CAREBUTTON_OPTION_ALIVE = "Mein Begleiter lebt"
 L.CAREBUTTON_OPTION_ALIVE_DESC = "Ohne Begleiter wirkt die Taste Tier rufen."
 L.CAREBUTTON_OPTION_TEST = "Meldung zeigen"
-L.CAREBUTTON_OPTION_MACRO = "Makro erstellen"
-L.CAREBUTTON_OPTION_MACRO_DESC = "Erstellt das Makro HuntswornCare neu: es wirkt dasselbe wie die Taste, für eine Aktionsleiste."
 
 -- Feed Emotes
 L.FEEDEMOTES_TITLE = "Fütter-Emotes"

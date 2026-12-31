@@ -152,15 +152,7 @@ function M:GetOptions()
                     Addon:ShowToast(info)
                 end,
             },
-            macro = {
-                type = "execute",
-                name = L.CAREBUTTON_OPTION_MACRO,
-                desc = L.CAREBUTTON_OPTION_MACRO_DESC,
-                order = 8,
-                func = function()
-                    Addon:CreateMacros(M, true)
-                end,
-            },
+            macros = Addon:GetMacroButtons(M, 8),
         },
     }
 end

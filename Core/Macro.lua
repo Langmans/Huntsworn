@@ -1,67 +1,76 @@
 local _, ns = ...
 
--- Macros a module makes for the player: per character, since an action bar is per character too;
--- only when the character macros are full does one go among the account-wide ones. A macro of the
--- same name that is there already is left as it is.
+-- Macros a module makes for the player, through LibMacroManage: that makes them, keeps the module's
+-- own lines in them up to date and says what they do in the tooltip of their action button. A
+-- macro of the same name that is there already is left as it is.
 --
 -- A module offers its macros once per character (OfferMacros, from its OnEnable): the first time
--- the macros are loaded (UPDATE_MACROS) outside combat, the missing ones are made, and
+-- the macros are loaded outside combat, the missing ones are made, and
 -- db.char.macrosMade[module] remembers it, so a macro the player deletes afterwards is not made
--- again. The module's options have a button for making them by hand (CreateMacros). In combat no
--- macro can be made, so the first time waits for the end of combat.
+-- again. The module's options have a button per macro (GetMacroButtons).
 
 ---@type Addon
 local Addon = ns
 local L = Addon.L
+local MacroManage = LibStub("LibMacroManage-1.0") --[[@as LibMacroManage]]
 
-local MACRO_CONSTS = Constants and Constants.MacroConsts
-local MAX_ACCOUNT_MACROS = MACRO_CONSTS and MACRO_CONSTS.MAX_ACCOUNT_MACROS or 120
-local MAX_CHARACTER_MACROS = MACRO_CONSTS and MACRO_CONSTS.MAX_CHARACTER_MACROS or 18
-
----Makes the macros that are not there yet, and says in chat what it made and what found no room;
----by hand it also says when all were there already. Counts as made for this character.
+---A macro of a module's, on its list; nothing is made yet. `options` are LibMacroManage's, the
+---name without the addon's. Its description shows only while the module is on.
 ---@param module AddonMacroModule
----@param byHand boolean? from the module's options
----@return boolean ran false in combat, when no macro can be made
-function Addon:CreateMacros(module, byHand)
-    if InCombatLockdown() then
-        if byHand then self:Print(L.MACROS_COMBAT) end
-        return false
+---@param options LibMacroManageOptions
+---@return LibMacroManageMacro
+function Addon:NewMacro(module, options)
+    local desc = options.desc
+    options.name = self.Global(options.name)
+    options.general = function()
+        return self.db.profile.generalMacros --[[@as boolean]]
     end
-    ---@type string[], string[], string[]
-    local character, account, full = {}, {}, {}
-    for _, macro in ipairs(module:Macros()) do
-        if GetMacroIndexByName(macro.name) == 0 then
-            local accountMacros, characterMacros = GetNumMacros()
-            local perCharacter = characterMacros < MAX_CHARACTER_MACROS
-            if perCharacter or accountMacros < MAX_ACCOUNT_MACROS then
-                CreateMacro(macro.name, macro.icon, macro.body, perCharacter)
-                local made = perCharacter and character or account
-                made[#made + 1] = macro.name
-            else
-                full[#full + 1] = macro.name
-            end
+    options.desc = function()
+        if not module:IsEnabled() then return nil end
+        if type(desc) == "function" then
+            return desc() --[[@as string?]]
         end
+        return desc --[[@as string?]]
     end
-    self.db.char.macrosMade[module.moduleName] = true
-    if #character > 0 then self:Print(L.MACROS_MADE:format(table.concat(character, ", "))) end
-    if #account > 0 then self:Print(L.MACROS_MADE_ACCOUNT:format(table.concat(account, ", "))) end
-    if #full > 0 then self:Print(L.MACROS_FULL:format(table.concat(full, ", "))) end
-    if byHand and #character + #account + #full == 0 then self:Print(L.MACROS_THERE) end
-    return true
+    local macro = MacroManage:NewMacro(options)
+    module.macros = module.macros or {}
+    module.macros[#module.macros + 1] = macro
+    return macro
+end
+
+-- What came of making a macro, and the line in chat that says it.
+---@type { result: LibMacroManageMade, text: string }[]
+local SAYS = {
+    { result = "made", text = L.MACROS_MADE },
+    { result = "account", text = L.MACROS_MADE_ACCOUNT },
+    { result = "full", text = L.MACROS_FULL },
+}
+
+---Makes a module's macros that are not there yet, and says in chat what it made and what found no
+---room. Counts as made for this character.
+---@param module AddonMacroModule
+local function MakeMacros(module)
+    ---@type table<LibMacroManageMade, string[]>
+    local names = {}
+    for _, macro in ipairs(module.macros) do
+        local result = macro:Make()
+        names[result] = names[result] or {}
+        table.insert(names[result], macro.options.name)
+    end
+    Addon.db.char.macrosMade[module.moduleName] = true
+    for _, say in ipairs(SAYS) do
+        if names[say.result] then Addon:Print(say.text:format(table.concat(names[say.result], ", "))) end
+    end
 end
 
 -- Modules whose macros wait to be made the one time, by name.
 ---@type table<string, AddonMacroModule>
 local offered = {}
--- Whether the client has loaded the macros (the first UPDATE_MACROS); before that, GetNumMacros
--- and GetMacroIndexByName do not know the player's macros yet.
-local macrosLoaded = false
 
 -- Whether SPELLS_CHANGED is watched, for a hunter who does not know Call Pet yet.
 local waitingForPet = false
 
----Makes the waiting modules' macros, now or once combat ends; every macro of Huntsworn's is for a pet,
+---Makes the waiting modules' macros, now or once combat ends; every macro offered is for a pet,
 ---so a hunter without Call Pet gets them once it learns it.
 function Addon:MakeOfferedMacros()
     if not self.KnowsSpell(self.CALL_PET) then
@@ -74,68 +83,64 @@ function Addon:MakeOfferedMacros()
     self:OutOfCombat("macros", function()
         for name, module in pairs(offered) do
             offered[name] = nil
-            self:CreateMacros(module)
+            MakeMacros(module)
         end
     end)
 end
 
-function Addon:UPDATE_MACROS()
-    self:UnregisterEvent("UPDATE_MACROS")
-    macrosLoaded = true
-    self:MakeOfferedMacros()
+local function MakeOffered()
+    Addon:MakeOfferedMacros()
 end
 
----Listens for the macros to load; from OnInitialize.
-function Addon:SetupMacros()
-    self:RegisterEvent("UPDATE_MACROS")
-end
-
----Makes a module's macros the first time for this character: now when the macros have loaded
----(a module switched on later), else once they have.
+---Makes a module's macros the first time for this character: now when the game has loaded the
+---macros (a module switched on later), else once it has.
 ---@param module AddonMacroModule
 function Addon:OfferMacros(module)
     if self.db.char.macrosMade[module.moduleName] then return end
     offered[module.moduleName] = module
-    if macrosLoaded then self:MakeOfferedMacros() end
+    MacroManage:WhenLoaded(MakeOffered)
 end
 
--- What Huntsworn's macros do, in the tooltip of an action button that holds one: the game only shows a
--- macro's #showtooltip spell there. Only for modules that are on.
-local DESC_COLOR = { 0.5, 0.9, 0.5 }
+---@param text string
+local function Say(text)
+    Addon:Print(text)
+end
 
--- Each macro's description and the module making it, by macro name; read once from the modules'
--- Macros() on the first hover, since a tooltip hook runs on every hover.
----@type table<string, string>?, table<string, AddonMacroModule>
-local descriptions, makers = nil, {}
-
----The description of the macro called `name`, when a module that is on makes it.
----@param name string
----@return string?
-function Addon:MacroDescription(name)
-    if not descriptions then
-        descriptions = {}
-        for _, module in pairs(self.modules) do
-            ---@cast module AddonMacroModule
-            for _, macro in ipairs(module.Macros and module:Macros() or {}) do
-                if macro.desc then
-                    descriptions[macro.name], makers[macro.name] = macro.desc, module
-                end
-            end
-        end
+---A box for a module's options with a button per macro, which makes the macro when it is not there
+---and puts it on the mouse. The box has the text LibMacroManage gives its buttons, as the text of
+---its switch names that; each button has the name of its macro.
+---@param module AddonMacroModule
+---@param order number
+---@return table
+function Addon:GetMacroButtons(module, order)
+    ---@type table<string, table>
+    local args = {}
+    local box = { type = "group", inline = true, order = order, args = args }
+    -- A button's own answer stands in for that of the page, which greys out while the module is off.
+    local function Disabled()
+        return not module:IsEnabled() or InCombatLockdown()
     end
-    local maker = makers[name]
-    return maker and maker:IsEnabled() and descriptions[name] or nil
+    for i, macro in ipairs(module.macros) do
+        local name, does = macro.options.name, macro.options.desc() --[[@as string?]]
+        local button = macro:Option({ order = i, print = Say })
+        box.name, button.name, button.disabled = button.name, name, Disabled
+        if does then button.desc = does .. "\n\n" .. button.desc end
+        args[name] = button
+    end
+    return box
 end
 
----@param tooltip GameTooltip
----@param slot number
-local function OnSetAction(tooltip, slot)
-    local kind, id = GetActionInfo(slot)
-    if kind ~= "macro" then return end
-    local name = GetMacroInfo(id)
-    local desc = name and Addon:MacroDescription(name)
-    if not desc then return end
-    tooltip:AddLine(desc, DESC_COLOR[1], DESC_COLOR[2], DESC_COLOR[3], true)
-    tooltip:Show()
+---The switch between macros for all characters and for this one: LibMacroManage's own, texts included.
+---@return table
+function Addon:GetMacroOption()
+    local option = MacroManage:GeneralOption(116)
+    option.get = function()
+        return self.db.profile.generalMacros --[[@as boolean]]
+    end
+    ---@param _ table AceConfig's info about the option
+    ---@param general boolean
+    option.set = function(_, general)
+        self.db.profile.generalMacros = general
+    end
+    return option
 end
-hooksecurefunc(GameTooltip, "SetAction", OnSetAction)

@@ -40,9 +40,12 @@ describe("the addon's names", function()
 
     it("name the macros, which call the slash command by that name", function()
         local client = tester()
-        for _, macro in ipairs(client.Addon:GetModule("AutocastCheck"):Macros()) do
-            assert.truthy(macro.name:find("^Tester"), macro.name)
-            assert.is_nil(macro.body:lower():find("/huntsworn", 1, true), macro.body)
+        local macros = client.Addon:GetModule("AutocastCheck").macros
+        assert.are.equal(3, #macros)
+        for _, macro in ipairs(macros) do
+            local options = macro.options
+            assert.truthy(options.name:find("^Tester"), options.name)
+            assert.is_nil(options.Text(255):lower():find("/huntsworn", 1, true), options.name)
         end
     end)
 

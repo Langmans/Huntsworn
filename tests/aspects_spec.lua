@@ -132,13 +132,19 @@ describe("Aspect Check", function()
     it("makes a macro from its page: the hawk in combat, the cheetah out of it", function()
         local client = hunter()
         assert.is_nil(client:macro("HuntswornAspect"), "not by itself")
-        client.Addon:GetModule("Aspects"):GetOptions().args.macro.func()
+        client.Addon:GetModule("Aspects"):GetOptions().args.macros.args.HuntswornAspect.func()
         assert.are.equal(
             "#showtooltip\n/cast [combat] !Aspect of the Hawk; !Aspect of the Cheetah",
             client:macroBody("HuntswornAspect")
         )
+        assert.are.equal(
+            "Huntsworn: Aspect of the Hawk in combat, Aspect of the Cheetah out of it.",
+            client:hoverAction(1, "HuntswornAspect")[1].text
+        )
         client = hunter(nil, { noSpellAPI = true })
-        assert.are.same({}, client.Addon:GetModule("Aspects"):Macros(), "no names, no macro")
+        client.Addon:GetModule("Aspects"):GetOptions().args.macros.args.HuntswornAspect.func()
+        assert.is_nil(client:macro("HuntswornAspect"), "no names, no macro")
+        assert.is_true(client:printedContains("There is nothing for the macro"))
     end)
 
     it("does nothing on another class or switched off", function()

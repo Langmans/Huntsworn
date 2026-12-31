@@ -43,15 +43,18 @@
   is one comparison when the level leaves it out, and nothing without either
   addon. Huntsworn's own HUNTSWORN_* messages and chat lines go there already; log
   what a message does not show.
-- **Macros** (`Core\Macro.lua`): a module with a `Macros()` method returning
-  `{ name, icon, body, desc }` entries calls `Huntsworn:OfferMacros(self)` from
-  `OnEnable`. They are made once per character (per character, or
-  account-wide when those are full; never in combat; an existing macro of the
-  same name is left alone), and `Huntsworn:CreateMacros(module, true)` makes the
-  missing ones again by hand. `desc` says what the macro does: it shows under
-  the tooltip of an action button holding the macro, while its module is on.
-  Macro bodies use `/use` rather than `/cast` (the same for a spell, and
-  shorter, leaving the player more of the 255 characters).
+- **Macros** (`Core\Macro.lua`, through [LibMacroManage-1.0](https://github.com/Langmans/LibMacroManage-1.0)):
+  a module's file calls `Huntsworn:NewMacro(module, options)` for each macro,
+  with [the library's options](https://github.com/Langmans/LibMacroManage-1.0#using-it)
+  and the name without Huntsworn's. It gives the library's macro, whose
+  `Update()` brings the module's own lines in it up to date; without `Ours` the
+  macro is the player's once made. `Huntsworn:OfferMacros(self)` from `OnEnable`
+  makes them once per character (never in combat; an existing macro of the same
+  name is left alone), `Huntsworn:GetMacroButtons(module, order)` is a box
+  with a button per macro for the module's page. `desc` says what the macro does: it
+  shows on that button, and in the tooltip of an action button holding the
+  macro, while its module is on. New lines use `/use` rather than `/cast` (the
+  same for a spell, and shorter, leaving the player more of the 255 bytes).
 - **Pet** (`Core\Pet.lua`, `Core\Sounds.lua`): `Huntsworn.SpellInfo(id)` (name,
   icon and rank text) across client generations, `Huntsworn.PetSpells()` (the
   pet's spellbook by name), `Huntsworn.PetTrainingPoints()` (free and total),

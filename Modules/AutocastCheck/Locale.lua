@@ -74,9 +74,5 @@ L.AUTOCAST_OPTION_SOUND_WARNING = "The raid warning"
 L.AUTOCAST_OPTION_SOUND_OFF = "No sound"
 -- Settings page: button that shows an example toast.
 L.AUTOCAST_OPTION_TEST = "Show a toast"
--- Settings page: button that makes the macros; its tooltip names them. HuntswornKite, HuntswornGrowl
--- and HuntswornAutocast are macro names and stay as they are.
-L.AUTOCAST_OPTION_MACROS = "Make the macros"
-L.AUTOCAST_OPTION_MACROS_DESC = "HuntswornKite puts Cower on, Growl off and casts Distracting Shot; HuntswornGrowl puts Growl on and Cower off (to stop kiting, or when your pet tanks); HuntswornAutocast sets them as fits. Made once by themselves for each hunter; this makes the missing ones again."
 
 -- stylua: ignore end

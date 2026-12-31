@@ -80,8 +80,22 @@ describe("module macros", function()
         client:login()
         assert.is_table(client.macros[120])
         assert.are.equal("HuntswornKite", client.macros[120].name)
-        assert.is_true(client:printedContains("Made HuntswornKite among the account-wide macros"))
+        assert.is_true(client:printedContains("Made the macros HuntswornKite for all characters"))
         assert.is_true(client:printedContains("No room for HuntswornGrowl, HuntswornAutocast"))
+    end)
+
+    it("go among those for all characters when the player likes that better", function()
+        local client = NewClient({}, { AutocastCheck = false }):login()
+        local general = client.Addon:GetOptionsTable().args.modules.args.macros
+        assert.is_false(general.get())
+        general.set(nil, true)
+        assert.is_true(general.get())
+        client.Addon:SetModuleOn("AutocastCheck", true)
+        assert.are.equal(0, #client.charMacros)
+        assert.are.equal(3, #client.macros)
+        assert.is_true(
+            client:printedContains("Made the macros HuntswornKite, HuntswornGrowl, HuntswornAutocast for all")
+        )
     end)
 
     it("wait for the end of combat", function()
@@ -101,24 +115,62 @@ describe("module macros", function()
         assert.are.equal(3, #client.charMacros)
     end)
 
-    it("are made again by hand, and say so when they are all there", function()
+    it("each have a button on the module's page that puts them on the mouse, made again when gone", function()
         local client = NewClient():login()
-        local button = client.Addon:GetOptionsTable().args.AutocastCheck.args.macros
+        local box = client.Addon:GetOptionsTable().args.AutocastCheck.args.macros
+        assert.are.equal("For the action bar", box.name)
+        assert.is_true(box.inline)
+        local args = box.args
         client.charMacros = {}
-        button.func()
+        for _, name in ipairs(NAMES) do
+            local button = args[name]
+            assert.are.equal(name, button.name)
+            assert.truthy(button.desc:find("Huntsworn: ", 1, true), "says what the macro does")
+            client.printed = {}
+            button.func()
+            assert.are.equal(name, client.mouse)
+            assert.is_true(client:printedContains(name .. '" is on your mouse'))
+        end
         assert.are.equal(3, #client.charMacros)
-        client.printed = {}
-        button.func()
-        assert.is_true(client:printedContains("The macros are there already."))
+        assert.is_true(args.HuntswornKite.order < args.HuntswornGrowl.order)
+        args.HuntswornKite.func()
+        assert.are.equal(3, #client.charMacros, "there already: only picked up")
     end)
 
     it("cannot be made by hand in combat", function()
         local client = NewClient():login()
         client.charMacros = {}
+        local button = client.Addon:GetOptionsTable().args.AutocastCheck.args.macros.args.HuntswornKite
+        assert.is_false(button.disabled())
         client.inCombat = true
-        client.Addon:GetOptionsTable().args.AutocastCheck.args.macros.func()
+        assert.is_true(button.disabled())
+        button.func()
         assert.are.equal(0, #client.charMacros)
-        assert.is_true(client:printedContains("Macros cannot be made in combat"))
+        assert.is_nil(client.mouse)
+        assert.is_true(client:printedContains("That can't be done right now"))
+    end)
+
+    it("have no working button while the module is off", function()
+        local client = NewClient({}, { AutocastCheck = false }):login()
+        local button = client.Addon:GetOptionsTable().args.AutocastCheck.args.macros.args.HuntswornKite
+        assert.is_true(button.disabled())
+        client.Addon:SetModuleOn("AutocastCheck", true)
+        assert.is_false(button.disabled())
+    end)
+
+    it("stay as they are when the lines no longer fit beside the player's own", function()
+        local client = NewClient({}, { AutocastCheck = false, CareButton = true }):login()
+        local body = client:macroBody("HuntswornCare") .. "\n/say "
+        body = body .. ("x"):rep(255 - #body)
+        client:macro("HuntswornCare").body = body
+        client.unknownSpells[982] = true
+        client:fire("SPELLS_CHANGED")
+        assert.are_not.equal(body, client:macroBody("HuntswornCare"), "shorter: it fits")
+        client:macro("HuntswornCare").body = client:macroBody("HuntswornCare") .. ("x"):rep(20)
+        body = client:macroBody("HuntswornCare")
+        client.unknownSpells[982] = nil
+        client:fire("SPELLS_CHANGED")
+        assert.are.equal(body, client:macroBody("HuntswornCare"))
     end)
 
     it("say what they do in the tooltip of the action button they are on", function()

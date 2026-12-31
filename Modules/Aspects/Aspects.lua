@@ -32,7 +32,6 @@ local MOBS = { "target" }
 for i = 1, 40 do
     MOBS[i + 1] = "nameplate" .. i
 end
-local QUESTION_MARK = 134400 -- the icon a macro gets when #showtooltip picks the spell's own
 
 -- Every aspect with its ranks' spell IDs. The Viper is Burning Crusade's and Season of
 -- Discovery's, the Falcon the latter's.
@@ -277,20 +276,26 @@ function M:UNIT_SPELLCAST_SUCCEEDED(_, unit, castGUID, spellID)
     self:Settle()
 end
 
--- The macro: "!" keeps a second press from switching the aspect off again.
----@return AddonMacro[]
-function M:Macros()
+---A text with the aspect to fight in and the one to run in; nil when the client does not have them.
+---@param text string
+---@return string?
+local function WithAspects(text)
     local fight, run = Name(ToFightIn() or "hawk"), Name("cheetah")
-    if not fight or not run then return {} end
-    return {
-        {
-            name = Addon.Global("Aspect"),
-            icon = QUESTION_MARK,
-            body = ("#showtooltip\n/cast [combat] !%s; !%s"):format(fight, run),
-            desc = L.ASPECTS_MACRO:format(fight, run),
-        },
-    }
+    if fight and run then return text:format(fight, run) end
 end
+
+-- Made from the page only, and the player's from then on. "!" keeps a second press from switching
+-- the aspect off again.
+Addon:NewMacro(M, {
+    name = "Aspect",
+    head = "#showtooltip",
+    Text = function()
+        return WithAspects("/cast [combat] !%s; !%s")
+    end,
+    desc = function()
+        return WithAspects(L.ASPECTS_MACRO)
+    end,
+})
 
 function M:OnEnable()
     local _, class = UnitClass("player")

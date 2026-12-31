@@ -123,6 +123,8 @@ function Addon:OnInitialize()
             window = {},
             -- Which addon shows the way to a beast or a vendor: a provider's id of LibGoThere.
             route = "auto",
+            -- Whether a macro is made for all characters rather than for this one (Core\Macro.lua).
+            generalMacros = false,
             -- How much goes to OAP Debug when it is installed (Core\Debug.lua).
             oapDebug = "metrics",
         },
@@ -143,7 +145,6 @@ function Addon:OnInitialize()
 
     self:SetupOptions()
     self:SetupCommands()
-    self:SetupMacros()
     self:ApplyDebugLevel()
 end
 

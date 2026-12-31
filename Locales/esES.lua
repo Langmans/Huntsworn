@@ -69,10 +69,8 @@ L.TOAST_TEST = "Mostrar un ejemplo"
 L.TOAST_TEST_TITLE = "Esto es un aviso"
 L.TOAST_TEST_TEXT = "Los módulos de Huntsworn muestran un aviso así cuando algo necesita tu atención."
 L.MACROS_MADE = "Macros %s creadas para este personaje: arrástralas de la ventana de macros (/macro) a una barra de acción."
-L.MACROS_MADE_ACCOUNT = "%s creadas entre las macros de la cuenta, porque las de este personaje están llenas."
+L.MACROS_MADE_ACCOUNT = "Macros %s creadas para todos los personajes: arrástralas de la ventana de macros (/macro) a una barra de acción."
 L.MACROS_FULL = "No hay sitio para %s: las macros del personaje y las de la cuenta están llenas."
-L.MACROS_THERE = "Las macros ya están."
-L.MACROS_COMBAT = "No se pueden crear macros en combate; inténtalo después."
 
 -- Ability Learned
 L.ABILITYLEARNED_TITLE = "Facultad aprendida"
@@ -188,8 +186,6 @@ L.ASPECTS_OPTION_AT_PULL = "En cuanto empieza el combate, esté donde esté el e
 L.ASPECTS_OPTION_AT_PULL_DESC = "No espera a que un enemigo se acerque o lance un hechizo."
 L.ASPECTS_OPTION_MISSING = "Aviso cuando empieza el combate sin aspecto"
 L.ASPECTS_OPTION_MISSING_DESC = "Como mucho una vez cada 5 minutos."
-L.ASPECTS_OPTION_MACRO = "Crear la macro"
-L.ASPECTS_OPTION_MACRO_DESC = "Crea la macro HuntswornAspect para una barra de acción: Aspecto del halcón en combate (o el mejor que conozcas), Aspecto del guepardo fuera de él."
 
 -- Autocast Check
 L.AUTOCAST_TITLE = "Control de lanzamiento automático"
@@ -229,8 +225,6 @@ L.AUTOCAST_OPTION_SOUND_FAMILY = "La voz de tu mascota, como cuando la mandas a 
 L.AUTOCAST_OPTION_SOUND_WARNING = "La alerta de banda"
 L.AUTOCAST_OPTION_SOUND_OFF = "Sin sonido"
 L.AUTOCAST_OPTION_TEST = "Mostrar un aviso"
-L.AUTOCAST_OPTION_MACROS = "Crear las macros"
-L.AUTOCAST_OPTION_MACROS_DESC = "HuntswornKite activa Pavor, desactiva Bramido y lanza Disparo de distracción; HuntswornGrowl activa Bramido y desactiva Pavor (para dejar de hacer kiting, o cuando tu mascota tanquea); HuntswornAutocast los pone como conviene. Se crean solas una vez para cada cazador; esto vuelve a crear las que falten."
 
 -- Data Broker
 L.BROKER_TITLE = "Data Broker"
@@ -289,8 +283,6 @@ L.CAREBUTTON_OPTION_DEAD_DESC = "Sin mascota, el botón lanza Revivir mascota."
 L.CAREBUTTON_OPTION_ALIVE = "Mi mascota está viva"
 L.CAREBUTTON_OPTION_ALIVE_DESC = "Sin mascota, el botón lanza Llamar a mascota."
 L.CAREBUTTON_OPTION_TEST = "Mostrar un aviso"
-L.CAREBUTTON_OPTION_MACRO = "Crear la macro"
-L.CAREBUTTON_OPTION_MACRO_DESC = "Vuelve a crear la macro HuntswornCare: lanza lo mismo que el botón, para una barra de acción."
 
 -- Feed Emotes
 L.FEEDEMOTES_TITLE = "Emotes al alimentar"

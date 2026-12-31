@@ -13,8 +13,8 @@ local Addon = ns
 local L = Addon.L
 local M = Addon:GetModule("AutocastCheck") --[[@as AddonAutocastCheck]]
 
-local MACRO = Addon.Global("Autocast")
 local CLICK = "/click " .. Addon.Global("AutocastButton")
+local BEAST_TRAINING_ICON = 132162 -- Ability_Hunter_BeastTraining
 
 local button = CreateFrame("Button", Addon.Global("AutocastButton"), UIParent, "SecureActionButtonTemplate")
 button:RegisterForClicks("AnyUp", "AnyDown")
@@ -23,45 +23,20 @@ button:RegisterForClicks("AnyUp", "AnyDown")
 ---@type ("growl"|"cower")?, boolean
 local on, both = nil, false
 
--- The macro's lines while UpdatedBody works on them; kept, not built anew for each change.
----@type string[]
-local lines = {}
-
----Whether a macro line is one the module writes.
----@param line string
----@return boolean
-local function Ours(line)
-    local lower = line:lower()
-    return lower:find("^/petautocaston ") ~= nil or lower:find("^/petautocastoff ") ~= nil or line == CLICK
-end
-
----The macro text with `autocast` (the lines for what fits) where the first of ours stood; nil for
----a macro without a line of ours (left alone).
----@param body string
----@param autocast string
----@return string?
-local function UpdatedBody(body, autocast)
-    wipe(lines)
-    local placed = false
-    for line in (body .. "\n"):gmatch("(.-)\n") do
-        if not Ours(line) then
-            lines[#lines + 1] = line
-        elseif not placed then
-            lines[#lines + 1], placed = autocast, true
-        end
-    end
-    return placed and table.concat(lines, "\n") or nil
-end
-
----Puts the macro's autocast lines in step with the button.
----@param autocast string
-local function UpdateMacro(autocast)
-    local index = GetMacroIndexByName(MACRO)
-    if index == 0 then return end
-    local _, _, current = GetMacroInfo(index)
-    local body = UpdatedBody(current, autocast)
-    if body and body ~= current then EditMacro(index, nil, nil, body) end
-end
+local macro = Addon:NewMacro(M, {
+    name = "Autocast",
+    icon = BEAST_TRAINING_ICON,
+    Text = function()
+        return M:WantedLines()
+    end,
+    ---@param line string
+    ---@return boolean
+    Ours = function(line)
+        local lower = line:lower()
+        return lower:find("^/petautocaston ") ~= nil or lower:find("^/petautocastoff ") ~= nil or line == CLICK
+    end,
+    desc = L.AUTOCAST_MACRO_AUTOCAST,
+})
 
 ---Puts the lines for what fits now on the button and in the macro, or takes them off the button
 ---while the module is off or the character is no hunter; after combat when in it.
@@ -70,12 +45,11 @@ function M:ApplyButton()
         local _, class = UnitClass("player")
         if self:IsEnabled() and class == "HUNTER" then
             on, both = (self:Wanted()), self:LearningCower()
-            local autocast = self:WantedLines()
             -- On the key's release, as a key binding's click comes.
             button:SetAttribute("useOnKeyDown", false)
             button:SetAttribute("type", "macro")
-            button:SetAttribute("macrotext", autocast)
-            UpdateMacro(autocast)
+            button:SetAttribute("macrotext", self:WantedLines())
+            macro:Update()
         else
             on, both = nil, false
             button:SetAttribute("type", nil)

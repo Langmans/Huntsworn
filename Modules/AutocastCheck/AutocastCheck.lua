@@ -43,9 +43,6 @@ M.SPELLS = { growl = GROWL, cower = COWER }
 -- The English names, for a client that cannot name a spell itself (test toasts and macros only).
 local FALLBACK_NAMES = { [GROWL] = "Growl", [COWER] = "Cower", [DISTRACTING_SHOT] = "Distracting Shot" }
 local RAID_WARNING = SOUNDKIT.RAID_WARNING --[[@as number]]
-local QUESTION_MARK = 134400 -- the icon a macro gets when #showtooltip picks the spell's own
--- Ability_Hunter_BeastTraining: a macro takes a file ID; given a path it has no icon.
-local BEAST_TRAINING_ICON = 132162
 -- The pet bar sends several updates for one change (a summon fills every slot); one check a
 -- moment later covers them all.
 local CHECK_DELAY = 0.2
@@ -400,40 +397,35 @@ function M.AutocastLines(on, both)
     return "/petautocaston " .. Spell(M.SPELLS[on]) .. verb .. Spell(M.SPELLS[other])
 end
 
----The macros, with their text as this client would write it now. Each sets autocast itself (the
----game lets only a macro or a button the player presses do that) and tells the module the choice.
----@return AddonMacro[]
-function M:Macros()
-    local shot = Spell(DISTRACTING_SHOT)
-    local _, growlIcon = Spell(GROWL)
-    local kite = {
-        "#showtooltip " .. shot,
-        "/" .. Addon.NAME:lower() .. " autocast cower",
-        M.AutocastLines("cower"),
-        "/use " .. shot,
-    }
-    return {
-        {
-            name = Addon.Global("Kite"),
-            icon = QUESTION_MARK,
-            body = table.concat(kite, "\n"),
-            desc = L.AUTOCAST_MACRO_KITE,
-        },
-        {
-            name = Addon.Global("Growl"),
-            icon = growlIcon or QUESTION_MARK,
-            body = "/" .. Addon.NAME:lower() .. " autocast growl\n" .. M.AutocastLines("growl"),
-            desc = L.AUTOCAST_MACRO_GROWL,
-        },
-        {
-            name = Addon.Global("Autocast"),
-            icon = BEAST_TRAINING_ICON,
-            -- The lines themselves: a /click from a macro runs no macro text (Button.lua).
-            body = self:WantedLines(),
-            desc = L.AUTOCAST_MACRO_AUTOCAST,
-        },
-    }
+---The lines of a macro that chooses an ability: it tells the module the choice and sets autocast
+---itself, which the game lets only a macro or a button the player presses do.
+---@param ability "growl"|"cower"
+---@return string
+local function ChoiceLines(ability)
+    return ("/%s autocast %s\n%s"):format(Addon.NAME:lower(), ability, M.AutocastLines(ability))
 end
+
+-- Both are the player's once made; HuntswornAutocast is in Button.lua.
+Addon:NewMacro(M, {
+    name = "Kite",
+    head = function()
+        return "#showtooltip " .. Spell(DISTRACTING_SHOT)
+    end,
+    Text = function()
+        return ChoiceLines("cower") .. "\n/use " .. Spell(DISTRACTING_SHOT)
+    end,
+    desc = L.AUTOCAST_MACRO_KITE,
+})
+Addon:NewMacro(M, {
+    name = "Growl",
+    icon = function()
+        return (select(2, Spell(GROWL))) --[[@as number?]]
+    end,
+    Text = function()
+        return ChoiceLines("growl")
+    end,
+    desc = L.AUTOCAST_MACRO_GROWL,
+})
 
 ---Shows an example toast for what fits now, whatever the pet says: that ability off. Its own key,
 ---so a real toast for the same problem is not taken for this one.

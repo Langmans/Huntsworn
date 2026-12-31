@@ -6,6 +6,9 @@ The first release, for WoW: Forever and Classic Era (Season of Discovery and Har
 a switch and a page of its own in the settings, and a Reset button that puts its settings back to how they were at
 first.
 
+The macros below have a button on their module's page that puts them on your mouse, for your action bar. You choose
+whether they are for all characters or for this one, and lines you add to them stay.
+
 ### Your pet
 
 **Care Button**

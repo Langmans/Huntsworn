@@ -310,6 +310,7 @@ function Addon:GetOptionsTable()
         toast = self:GetToastOptions(),
         buttons = self:GetButtonOptions(),
         route = self:GetRouteOption(),
+        macros = self:GetMacroOption(),
         debug = self:GetDebugOptions(),
     }
     local options = {

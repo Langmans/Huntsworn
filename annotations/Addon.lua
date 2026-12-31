@@ -28,16 +28,9 @@
 ---@class AddonSettingsModule: AddonModule
 ---@field Settings fun(self: AddonSettingsModule): table
 
----A module that offers macros (Huntsworn:OfferMacros, Huntsworn:CreateMacros).
+---A module with macros (Huntsworn:NewMacro, Huntsworn:OfferMacros, Huntsworn:GetMacroButtons).
 ---@class AddonMacroModule: AddonModule
----@field Macros fun(self: AddonMacroModule): AddonMacro[]
-
----A macro a module makes for the player.
----@class AddonMacro
----@field name string at most 16 characters
----@field icon number|string FileDataID or texture path
----@field body string the macro text
----@field desc string? what it does, shown in the tooltip of an action button that holds it
+---@field macros LibMacroManageMacro[]
 
 -- AddonToastInfo, AddonSound and the message tables (AddonToastEvent and the rest) are public:
 -- they are in docs\AddonMessages.lua, which ships with the addon.

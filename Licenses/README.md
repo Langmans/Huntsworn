@@ -11,7 +11,7 @@ This addon is under the [GPL 3.0 or later](../LICENSE). It brings these librarie
 | [Krowi_WorldMapButtons](https://github.com/TheKrowi/Krowi_WorldMapButtons) | Krowi | BSD, in its folder |
 | [LibDataBroker-1.1](https://github.com/tekkub/libdatabroker-1-1) | Tekkub | names none; its page on CurseForge says All Rights Reserved. Many addons bring it along |
 | [LibTameable-1.0](https://github.com/Langmans/LibTameable-1.0) | Langmans | GPL 3.0 or later, in its folder |
-| LibCheers-1.0, LibDataGrid-1.0, LibElvLook-1.0, LibGoThere-1.0 | [Langmans](https://github.com/Langmans), as this addon | MIT, in its folder |
+| LibCheers-1.0, LibDataGrid-1.0, LibElvLook-1.0, LibGoThere-1.0, LibMacroManage-1.0 | [Langmans](https://github.com/Langmans), as this addon | MIT, in its folder |
 
 ## Not a library
 

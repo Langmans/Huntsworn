@@ -105,13 +105,9 @@ L.TOAST_TEST_TEXT = "Huntsworn's modules show a toast like this when something n
 
 -- Chat, after a module made its macros. %s: a list of macro names (HuntswornKite, ...).
 L.MACROS_MADE = "Made the macros %s for this character: drag them from the macro window (/macro) onto an action bar."
--- Chat, when the character's macros were full. %s: a list of macro names.
-L.MACROS_MADE_ACCOUNT = "Made %s among the account-wide macros, since this character's are full."
+-- Chat, the same for macros among the general ones: the player chose so, or the character's were full.
+L.MACROS_MADE_ACCOUNT = "Made the macros %s for all characters: drag them from the macro window (/macro) onto an action bar."
 -- Chat, when there was no room at all. %s: a list of macro names.
 L.MACROS_FULL = "No room for %s: your character and account-wide macros are both full."
--- Chat, after "Make the macros" when every macro was there already.
-L.MACROS_THERE = "The macros are there already."
--- Chat, after "Make the macros" in combat.
-L.MACROS_COMBAT = "Macros cannot be made in combat; try again after the fight."
 
 -- stylua: ignore end

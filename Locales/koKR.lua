@@ -68,10 +68,8 @@ L.TOAST_TEST = "예시 보기"
 L.TOAST_TEST_TITLE = "이것이 알림입니다"
 L.TOAST_TEST_TEXT = "확인할 일이 생기면 Huntsworn의 모듈이 이런 알림을 보여 줍니다."
 L.MACROS_MADE = "이 캐릭터의 매크로 %s 만듦: 매크로 창(/macro)에서 행동 단축바로 끌어 놓으세요."
-L.MACROS_MADE_ACCOUNT = "%s: 이 캐릭터의 매크로가 가득 차서 계정 공용 매크로에 만들었습니다."
+L.MACROS_MADE_ACCOUNT = "모든 캐릭터의 매크로 %s 만듦: 매크로 창(/macro)에서 행동 단축바로 끌어 놓으세요."
 L.MACROS_FULL = "%s: 만들 자리가 없습니다. 캐릭터 매크로와 계정 공용 매크로가 모두 가득 찼습니다."
-L.MACROS_THERE = "매크로가 이미 있습니다."
-L.MACROS_COMBAT = "전투 중에는 매크로를 만들 수 없습니다. 전투가 끝난 뒤 다시 시도하세요."
 
 -- Ability Learned
 L.ABILITYLEARNED_TITLE = "기술 습득"
@@ -187,8 +185,6 @@ L.ASPECTS_OPTION_AT_PULL = "적의 위치와 관계없이 전투가 시작되면
 L.ASPECTS_OPTION_AT_PULL_DESC = "적이 가까이 오거나 주문을 시전할 때까지 기다리지 않습니다."
 L.ASPECTS_OPTION_MISSING = "상 없이 전투가 시작되면 알림"
 L.ASPECTS_OPTION_MISSING_DESC = "5분에 한 번까지만 알립니다."
-L.ASPECTS_OPTION_MACRO = "매크로 만들기"
-L.ASPECTS_OPTION_MACRO_DESC = "행동 단축바에 올릴 HuntswornAspect 매크로를 만듭니다. 전투 중에는 매의 상(또는 배운 것 중 가장 좋은 상), 전투 밖에서는 치타의 상을 씁니다."
 
 -- Autocast Check
 L.AUTOCAST_TITLE = "자동 시전 확인"
@@ -228,8 +224,6 @@ L.AUTOCAST_OPTION_SOUND_FAMILY = "공격 명령 때와 같은 소환수의 울�
 L.AUTOCAST_OPTION_SOUND_WARNING = "공격대 경보"
 L.AUTOCAST_OPTION_SOUND_OFF = "소리 없음"
 L.AUTOCAST_OPTION_TEST = "알림 보기"
-L.AUTOCAST_OPTION_MACROS = "매크로 만들기"
-L.AUTOCAST_OPTION_MACROS_DESC = "HuntswornKite는 웅크리기를 켜고 포효를 끈 뒤 견제 사격을 시전합니다. HuntswornGrowl은 포효를 켜고 웅크리기를 끕니다(카이팅을 끝낼 때나 소환수가 방어 담당일 때). HuntswornAutocast는 둘을 상황에 맞춥니다. 사냥꾼마다 한 번 자동으로 만들어지며, 이 버튼은 없는 것을 다시 만듭니다."
 
 -- Data Broker
 L.BROKER_TITLE = "데이터 브로커"
@@ -288,8 +282,6 @@ L.CAREBUTTON_OPTION_DEAD_DESC = "소환수가 없을 때 버튼이 야수 되살
 L.CAREBUTTON_OPTION_ALIVE = "소환수가 살아 있음"
 L.CAREBUTTON_OPTION_ALIVE_DESC = "소환수가 없을 때 버튼이 야수 부르기를 시전합니다."
 L.CAREBUTTON_OPTION_TEST = "알림 보기"
-L.CAREBUTTON_OPTION_MACRO = "매크로 만들기"
-L.CAREBUTTON_OPTION_MACRO_DESC = "HuntswornCare 매크로를 다시 만듭니다. 버튼과 같은 것을 시전하며 행동 단축바에 올릴 수 있습니다."
 
 -- Feed Emotes
 L.FEEDEMOTES_TITLE = "먹이 감정 표현"

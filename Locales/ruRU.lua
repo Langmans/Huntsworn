@@ -68,10 +68,8 @@ L.TOAST_TEST = "Показать пример"
 L.TOAST_TEST_TITLE = "Это уведомление"
 L.TOAST_TEST_TEXT = "Модули Huntsworn показывают такое уведомление, когда что-то требует вашего внимания."
 L.MACROS_MADE = "Созданы макросы для этого персонажа: %s. Перетащите их из окна макросов (/macro) на панель команд."
-L.MACROS_MADE_ACCOUNT = "%s: созданы среди общих макросов, потому что у этого персонажа места нет."
+L.MACROS_MADE_ACCOUNT = "Созданы макросы для всех персонажей: %s. Перетащите их из окна макросов (/macro) на панель команд."
 L.MACROS_FULL = "Нет места для %s: макросы персонажа и общие макросы заполнены."
-L.MACROS_THERE = "Макросы уже есть."
-L.MACROS_COMBAT = "В бою нельзя создавать макросы; попробуйте после боя."
 
 -- Ability Learned
 L.ABILITYLEARNED_TITLE = "Изученные способности"
@@ -187,8 +185,6 @@ L.ASPECTS_OPTION_AT_PULL = "Сразу в начале боя, где бы ни 
 L.ASPECTS_OPTION_AT_PULL_DESC = "Не ждёт, пока противник подойдёт или применит заклинание."
 L.ASPECTS_OPTION_MISSING = "Уведомлять, когда бой начинается без духа"
 L.ASPECTS_OPTION_MISSING_DESC = "Не чаще одного раза в 5 минут."
-L.ASPECTS_OPTION_MACRO = "Создать макрос"
-L.ASPECTS_OPTION_MACRO_DESC = "Создаёт макрос HuntswornAspect для панели команд: Дух ястреба в бою (или лучший из известных вам), Дух гепарда вне боя."
 
 -- Autocast Check
 L.AUTOCAST_TITLE = "Проверка автоприменения"
@@ -228,8 +224,6 @@ L.AUTOCAST_OPTION_SOUND_FAMILY = "Голос питомца, как при ко�
 L.AUTOCAST_OPTION_SOUND_WARNING = "Объявление рейду"
 L.AUTOCAST_OPTION_SOUND_OFF = "Без звука"
 L.AUTOCAST_OPTION_TEST = "Показать уведомление"
-L.AUTOCAST_OPTION_MACROS = "Создать макросы"
-L.AUTOCAST_OPTION_MACROS_DESC = "HuntswornKite включает Попятиться, выключает Рык и применяет Отвлекающий выстрел; HuntswornGrowl включает Рык и выключает Попятиться (чтобы закончить кайтинг или когда питомец танкует); HuntswornAutocast настраивает оба по обстановке. Создаются сами один раз для каждого охотника; эта кнопка создаёт недостающие заново."
 
 -- Data Broker
 L.BROKER_TITLE = "Data Broker"
@@ -288,8 +282,6 @@ L.CAREBUTTON_OPTION_DEAD_DESC = "Когда питомца нет рядом, к
 L.CAREBUTTON_OPTION_ALIVE = "Мой питомец жив"
 L.CAREBUTTON_OPTION_ALIVE_DESC = "Когда питомца нет рядом, кнопка применяет Призыв питомца."
 L.CAREBUTTON_OPTION_TEST = "Показать уведомление"
-L.CAREBUTTON_OPTION_MACRO = "Создать макрос"
-L.CAREBUTTON_OPTION_MACRO_DESC = "Заново создаёт макрос HuntswornCare: он применяет то же, что и кнопка, но с панели команд."
 
 -- Feed Emotes
 L.FEEDEMOTES_TITLE = "Эмоции при кормлении"

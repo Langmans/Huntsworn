@@ -68,10 +68,8 @@ L.TOAST_TEST = "Montrer un exemple"
 L.TOAST_TEST_TITLE = "Ceci est une alerte"
 L.TOAST_TEST_TEXT = "Les modules de Huntsworn montrent une alerte comme celle-ci quand quelque chose demande votre attention."
 L.MACROS_MADE = "Macros %s créées pour ce personnage : faites-les glisser de la fenêtre des macros (/macro) vers une barre d'action."
-L.MACROS_MADE_ACCOUNT = "%s : créées parmi les macros du compte, car celles de ce personnage sont pleines."
+L.MACROS_MADE_ACCOUNT = "Macros %s créées pour tous les personnages : faites-les glisser de la fenêtre des macros (/macro) vers une barre d'action."
 L.MACROS_FULL = "Pas de place pour %s : les macros du personnage et celles du compte sont pleines."
-L.MACROS_THERE = "Les macros sont déjà là."
-L.MACROS_COMBAT = "Impossible de créer des macros en combat ; réessayez après."
 
 -- Ability Learned
 L.ABILITYLEARNED_TITLE = "Technique apprise"
@@ -187,8 +185,6 @@ L.ASPECTS_OPTION_AT_PULL = "Dès le début du combat, où que soit l'ennemi"
 L.ASPECTS_OPTION_AT_PULL_DESC = "N'attend pas qu'un ennemi s'approche ou lance un sort."
 L.ASPECTS_OPTION_MISSING = "Alerte quand le combat commence sans aspect"
 L.ASPECTS_OPTION_MISSING_DESC = "Au plus une fois toutes les 5 minutes."
-L.ASPECTS_OPTION_MACRO = "Créer la macro"
-L.ASPECTS_OPTION_MACRO_DESC = "Crée la macro HuntswornAspect pour une barre d'action : Aspect du faucon en combat (ou le meilleur que vous connaissez), Aspect du guépard hors combat."
 
 -- Autocast Check
 L.AUTOCAST_TITLE = "Contrôle du lancement auto"
@@ -228,8 +224,6 @@ L.AUTOCAST_OPTION_SOUND_FAMILY = "Le cri de votre familier, comme quand vous l'e
 L.AUTOCAST_OPTION_SOUND_WARNING = "L'avertissement de raid"
 L.AUTOCAST_OPTION_SOUND_OFF = "Aucun son"
 L.AUTOCAST_OPTION_TEST = "Montrer une alerte"
-L.AUTOCAST_OPTION_MACROS = "Créer les macros"
-L.AUTOCAST_OPTION_MACROS_DESC = "HuntswornKite active Dérobade, désactive Grondement et lance Trait provocateur ; HuntswornGrowl active Grondement et désactive Dérobade (pour arrêter le kiting, ou quand votre familier tanke) ; HuntswornAutocast les règle comme il convient. Créées toutes seules une fois pour chaque chasseur ; ceci recrée celles qui manquent."
 
 -- Data Broker
 L.BROKER_TITLE = "Data Broker"
@@ -288,8 +282,6 @@ L.CAREBUTTON_OPTION_DEAD_DESC = "Sans familier, le bouton lance Ressusciter le f
 L.CAREBUTTON_OPTION_ALIVE = "Mon familier est vivant"
 L.CAREBUTTON_OPTION_ALIVE_DESC = "Sans familier, le bouton lance Appel du familier."
 L.CAREBUTTON_OPTION_TEST = "Montrer une alerte"
-L.CAREBUTTON_OPTION_MACRO = "Créer la macro"
-L.CAREBUTTON_OPTION_MACRO_DESC = "Recrée la macro HuntswornCare : elle lance la même chose que le bouton, pour une barre d'action."
 
 -- Feed Emotes
 L.FEEDEMOTES_TITLE = "Emotes de repas"

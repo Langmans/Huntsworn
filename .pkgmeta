@@ -80,6 +80,11 @@ externals:
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git
     tag: 5
+  # The macros, and the module's lines in them kept up to date; Huntsworn's own
+  # (github.com/Langmans/LibMacroManage-1.0, MIT); pinned to a release tag.
+  Libs/LibMacroManage-1.0:
+    url: https://github.com/Langmans/LibMacroManage-1.0.git
+    tag: 2
   # The Beasts tab's filter box, Builder and grid, Huntsworn's own
   # (github.com/Langmans/LibDataGrid-1.0, MIT); pinned to a release tag.
   Libs/LibDataGrid-1.0:
