@@ -10,9 +10,9 @@ with failed tests annotated on the run and on pull requests.
 Pushing a tag runs `.github/workflows/release.yml`: the CI job, then
 BigWigsMods/packager. The packager builds the zip with Ace3 embedded
 (leaving out what `.pkgmeta` lists) and attaches it to a GitHub release. It
-uploads to CurseForge and fills in the translations once the `.toc` has an
-`## X-Curse-Project-ID` and the repository a `CF_API_KEY` secret. The
-version is the tag (`@project-version@` in the `.toc`).
+uploads to CurseForge with the `## X-Curse-Project-ID` in the `.toc` and the
+repository's `CF_API_KEY` secret. The version is the tag (`@project-version@`
+in the `.toc`).
 
 The release notes are that version's part of `CHANGELOG.md`; without one the
 workflow stops. Turn *Unreleased* into the version, commit, then tag:
@@ -29,10 +29,13 @@ version":
 gh workflow run release.yml
 ```
 
-Without the `CF_API_KEY` secret a rehearsal skips the translations. So rehearse
-again once the secret is there, or the translation page got a new namespace: the
-packager stops on an error answer from CurseForge, and its log then has
-"Error!" at the language.
+A rehearsal does not try the key: whether CurseForge takes the upload shows
+only with a tag.
+
+The translations are in the repository (`Locales/README.md`), so a release asks
+CurseForge for none. Keep the packager's `localization` keyword out of the
+files: with it the packager fetches from the project's translation page, and
+stops when CurseForge refuses.
 
 A release is for WoW: Forever and Classic Era. The packager takes the game
 versions from the `.toc` files, so the workflow first removes those of the

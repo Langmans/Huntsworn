@@ -1,5 +1,4 @@
--- AutocastCheck's English strings: the "AutocastCheck" namespace on the CurseForge translation
--- page (see Locales\README.md). Each says where it appears and what its placeholders hold. Ability
+-- AutocastCheck's English strings (see Locales\README.md). Each says where it appears and what its placeholders hold. Ability
 -- names come from the game and need nothing here; slash commands stay English.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)

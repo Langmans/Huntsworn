@@ -1,5 +1,4 @@
--- CareButton's English strings: the "CareButton" namespace on the CurseForge translation page (see
--- Locales\README.md). Mend Pet, Revive Pet and Call Pet are hunter spells: translate them as the
+-- CareButton's English strings (see Locales\README.md). Mend Pet, Revive Pet and Call Pet are hunter spells: translate them as the
 -- game does in your language. HuntswornCare is a macro name and stays as it is.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)

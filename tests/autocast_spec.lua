@@ -267,7 +267,7 @@ describe("AutocastCheck", function()
 
         it("names abilities in the client's language", function()
             local client = inDungeon({ locale = "deDE" }):group(true)
-            assert.are.equal("Knurren is on autocast", client:toastTitle(), "the title itself is not translated yet")
+            assert.are.equal("Knurren steht auf automatisch", client:toastTitle())
         end)
 
         it("sees nothing wrong when the client cannot name the spells", function()

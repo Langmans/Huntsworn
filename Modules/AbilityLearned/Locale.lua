@@ -1,5 +1,4 @@
--- AbilityLearned's English strings: the "AbilityLearned" namespace on the CurseForge translation
--- page (see Locales\README.md). Ability names, ranks ("Rank 2") and the game's "You have learned"
+-- AbilityLearned's English strings (see Locales\README.md). Ability names, ranks ("Rank 2") and the game's "You have learned"
 -- line come from the client and need nothing here; Beast Training is the hunter spell, named as the
 -- game does in your language.
 local addonName = ...

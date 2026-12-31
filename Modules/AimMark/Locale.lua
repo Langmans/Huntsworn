@@ -1,5 +1,4 @@
--- Aim Mark's English strings: the "AimMark" namespace on the CurseForge translation page (see
--- Locales\README.md). Auto Shot is the hunter spell; Edit Mode and Swing Timer are the game's own
+-- Aim Mark's English strings (see Locales\README.md). Auto Shot is the hunter spell; Edit Mode and Swing Timer are the game's own
 -- names: translate them as the game does in your language.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)

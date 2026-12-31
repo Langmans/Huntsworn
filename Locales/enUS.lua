@@ -1,7 +1,6 @@
 -- English strings, also the fallback for every other client language. Every string has a
 -- comment saying where it appears and what each placeholder holds, for translators; see
--- Locales\README.md. These are the core's strings (the base namespace on CurseForge); a module
--- keeps its own in its own file and namespace.
+-- Locales\README.md. These are the core's strings; a module keeps its own in its Locale.lua.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
 

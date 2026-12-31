@@ -1,5 +1,4 @@
--- Feeding's English strings: the "Feeding" namespace on the CurseForge translation page (see
--- Locales\README.md). Feed Pet is the hunter spell and Well Fed the buff: translate them as the
+-- Feeding's English strings (see Locales\README.md). Feed Pet is the hunter spell and Well Fed the buff: translate them as the
 -- game does in your language. Food names come from the client.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)

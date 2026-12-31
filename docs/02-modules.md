@@ -10,8 +10,7 @@ Modules\PetCare\PetCare.lua   the module
 Modules\PetCare\Options.lua   its settings page (GetOptions)
 ```
 
-Plus a `namespace="PetCare"` keyword line in every `Locales\<lang>.lua`, and
-its tests in `tests\<name>_spec.lua`. The module itself:
+Plus its strings in every `Locales\<lang>.lua`, and its tests in `tests\<name>_spec.lua`. The module itself:
 
 ```lua
 local _, Huntsworn = ...

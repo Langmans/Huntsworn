@@ -98,6 +98,8 @@ first.
   size and duration are up to you, and each kind of toast can have its own look.
 - Native in ElvUI and EllesmereUI: the window, the buttons and the toasts take their look, no skin needed. Masque works for
   the buttons, and LS: Toasts can show the toasts.
+- In English, German, French, Spanish, Russian and Korean. Better words for one of them are welcome on
+  [GitHub](https://github.com/Langmans/Huntsworn/issues).
 - Profiles, so that each character can have its own modules.
 - For addon authors: messages to listen to, looks for toasts and skins for buttons. See
   [Hooking into Huntsworn](https://github.com/Langmans/Huntsworn/blob/main/docs/04-hooking.md).

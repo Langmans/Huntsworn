@@ -1,5 +1,4 @@
--- Ammo's English strings: the "Ammo" namespace on the CurseForge translation page (see
--- Locales\README.md). Ammo, vendor and zone names come from the client or the data.
+-- Ammo's English strings (see Locales\README.md). Ammo, vendor and zone names come from the client or the data.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
 

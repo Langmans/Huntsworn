@@ -1,5 +1,4 @@
--- BeastMap's English strings: the "BeastMap" namespace on the CurseForge translation page (see
--- Locales\README.md). Beast names come from the data in English; ability names and ranks come
+-- BeastMap's English strings (see Locales\README.md). Beast names come from the data in English; ability names and ranks come
 -- from the client.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)

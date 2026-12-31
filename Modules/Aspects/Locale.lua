@@ -1,5 +1,4 @@
--- Aspect Check's English strings: the "Aspects" namespace on the CurseForge translation page (see
--- Locales\README.md). Aspect of the Hawk and the others are the hunter spells; their names come
+-- Aspect Check's English strings (see Locales\README.md). Aspect of the Hawk and the others are the hunter spells; their names come
 -- from the client.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)

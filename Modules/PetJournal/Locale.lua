@@ -1,5 +1,4 @@
--- PetJournal's English strings: the "PetJournal" namespace on the CurseForge translation page (see
--- Locales\README.md). Ability names, ranks, families and loyalty names come from the client.
+-- PetJournal's English strings (see Locales\README.md). Ability names, ranks, families and loyalty names come from the client.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
 

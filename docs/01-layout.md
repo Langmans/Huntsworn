@@ -9,7 +9,7 @@ Huntsworn_<Client>.toc  one per client, the same files but for the client's own 
 embeds.xml        Ace3, loaded from Libs\ (not in the repository, see 06-libraries.md)
 Bindings.xml      the key bindings; each clicks a module's secure button
 Locales\          AceLocale strings: Locales.xml, enUS.lua as the source,
-                  the other languages filled in by the packager (README.md there)
+                  one file per other language with all strings (README.md there)
 Core\Core.xml     the core, in this order:
   Addon.lua       the AceAddon object, HuntswornDB, the module switches, Print,
                   Huntsworn.data's empty tables
@@ -49,7 +49,7 @@ Integrations\     what Huntsworn does with other addons, a folder per addon; eac
 Modules\Modules.xml   one Include per module
 Modules\<Name>\   a module: <Name>.xml, Locale.lua, <Name>.lua, Options.lua
                   (FeedEmotes adds Lines\<locale>.lua: its emote lines with
-                  each language's grammar, kept out of the translation page;
+                  each language's grammar, kept apart from the strings;
                   DevScreenshots is one --@debug@ block, absent from releases)
 docs\             this documentation, and AddonMessages.lua: the types of the
                   messages for other addons (shipped, never loaded in game)

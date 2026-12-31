@@ -1,5 +1,4 @@
--- Broker's English strings: the "Broker" namespace on the CurseForge translation page (see
--- Locales\README.md). Pet, family and loyalty names come from the client.
+-- Broker's English strings (see Locales\README.md). Pet, family and loyalty names come from the client.
 local addonName = ...
 local L = LibStub("AceLocale-3.0"):NewLocale(addonName, "enUS", true)
 
