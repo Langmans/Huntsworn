@@ -12,7 +12,9 @@ BigWigsMods/packager. The packager builds the zip with Ace3 embedded
 (leaving out what `.pkgmeta` lists) and attaches it to a GitHub release. It
 uploads to CurseForge with the `## X-Curse-Project-ID` in the `.toc` and the
 repository's `CF_API_KEY` secret. The version is the tag (`@project-version@`
-in the `.toc`).
+in the `.toc`). The addons under Relations on CurseForge come from `.pkgmeta`
+too (`optional-dependencies`), so the project's own Default Relations stay
+empty.
 
 The release notes are that version's part of `CHANGELOG.md`; without one the
 workflow stops. Turn *Unreleased* into the version, commit, then tag:

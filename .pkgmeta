@@ -97,6 +97,10 @@ externals:
     url: https://github.com/Langmans/LibTameable-1.0.git
     commit: 760dfbb30fbbbfb1d130cc570df38c150915002d
 
+# Shown under Relations on CurseForge, by its slug there: Beast Map's pins need it.
+optional-dependencies:
+  - handynotes
+
 # Release notes come from this file instead of the commit log, so commit
 # bodies and trailers stay out of the CurseForge page.
 manual-changelog:
