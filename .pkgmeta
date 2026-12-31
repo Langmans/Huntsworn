@@ -8,48 +8,48 @@ package-as: Huntsworn
 externals:
   Libs/LibStub:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: LibStub
   Libs/CallbackHandler-1.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: CallbackHandler-1.0
   Libs/AceAddon-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceAddon-3.0
   Libs/AceEvent-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceEvent-3.0
   Libs/AceConsole-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceConsole-3.0
   Libs/AceDB-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceDB-3.0
   Libs/AceDBOptions-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceDBOptions-3.0
   Libs/AceLocale-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceLocale-3.0
   Libs/AceGUI-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceGUI-3.0
   Libs/AceConfig-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceConfig-3.0
   # LibSink lives only in CurseForge's svn; pinned to a release tag.
   Libs/LibSink-2.0:
     url: https://repos.curseforge.com/wow/libsink-2-0/trunk/LibSink-2.0
-    tag: v12.1.1
+    tag: v12.1.2
     type: svn
   # The data broker standard (Titan Panel, ChocolateBar, ElvUI datatexts read it); its last commit,
   # it has no release tags.
@@ -59,18 +59,18 @@ externals:
   # The minimap button for the data object; it lives only in CurseForge's svn, pinned to a tag.
   Libs/LibDBIcon-1.0:
     url: https://repos.curseforge.com/wow/libdbicon-1-0/trunk/LibDBIcon-1.0
-    tag: v12.1.1
+    tag: v12.1.2
     type: svn
   # The About page, from the .toc's fields (github.com/Myrroddin/libaboutpanel-2.0); pinned to
-  # the commit of its tag 1.0.92.
+  # the commit of its tag 1.0.93.
   Libs/LibAboutPanel-2.0:
     url: https://github.com/Myrroddin/libaboutpanel-2.0.git
-    commit: 38ec916c1b035a327d2856fa81d4a09fb99e89bc
+    commit: d5fcd19c99cb6c6bd1c68d0252014743be4f7861
     path: LibAboutPanel-2.0
   # The toasts, Huntsworn's own (github.com/Langmans/LibCheers-1.0, MIT); pinned to a release tag.
   Libs/LibCheers-1.0:
     url: https://github.com/Langmans/LibCheers-1.0.git
-    tag: 3
+    tag: 4
   # Eltruism's or WindTools' shadow as the player has it on, Huntsworn's own
   # (github.com/Langmans/LibElvLook-1.0, MIT); pinned to a release tag.
   Libs/LibElvLook-1.0:
@@ -81,10 +81,10 @@ externals:
     url: https://github.com/Langmans/LibGoThere-1.0.git
     tag: 5
   # The Beasts tab's filter box, Builder and grid, Huntsworn's own
-  # (github.com/Langmans/LibDataGrid-1.0, MIT); pinned to a commit.
+  # (github.com/Langmans/LibDataGrid-1.0, MIT); pinned to a release tag.
   Libs/LibDataGrid-1.0:
     url: https://github.com/Langmans/LibDataGrid-1.0.git
-    commit: fdc01cb66efcdebaaa58c6e514e6d91418e41bd2
+    tag: 3
   # The world map button's place: one row with Blizzard's and other addons' map buttons
   # (MapNotes, RareScanner, Questie use it too); github.com/TheKrowi/Krowi_WorldMapButtons,
   # BSD-3-Clause, pinned to the commit of its tag 1.4.12.
@@ -92,10 +92,10 @@ externals:
     url: https://github.com/TheKrowi/Krowi_WorldMapButtons.git
     commit: 8c6eee65fecf8d3a70423993a16d538d0a3dcb0a
   # The pet ability ranks and the beasts that teach them, Huntsworn's own
-  # (github.com/Langmans/LibTameable-1.0, GPL-3.0); pinned to a commit.
+  # (github.com/Langmans/LibTameable-1.0, GPL-3.0); pinned to a release tag.
   Libs/LibTameable-1.0:
     url: https://github.com/Langmans/LibTameable-1.0.git
-    commit: 760dfbb30fbbbfb1d130cc570df38c150915002d
+    tag: 1
 
 # Shown under Relations on CurseForge, by its slug there: Beast Map's pins need it.
 optional-dependencies:
