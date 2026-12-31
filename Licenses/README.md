@@ -1,6 +1,6 @@
 # Libraries and their licenses
 
-This addon is under the [MIT license](../LICENSE). It brings these libraries, unchanged, each under its own.
+This addon is under the [GPL 3.0 or later](../LICENSE). It brings these libraries, unchanged, each under its own.
 
 | Library | By | License |
 |---|---|---|
@@ -12,3 +12,9 @@ This addon is under the [MIT license](../LICENSE). It brings these libraries, un
 | [LibDataBroker-1.1](https://github.com/tekkub/libdatabroker-1-1) | Tekkub | names none; its page on CurseForge says All Rights Reserved. Many addons bring it along |
 | [LibTameable-1.0](https://github.com/Langmans/LibTameable-1.0) | Langmans | GPL 3.0 or later, in its folder |
 | LibCheers-1.0, LibDataGrid-1.0, LibElvLook-1.0, LibGoThere-1.0 | [Langmans](https://github.com/Langmans), as this addon | MIT, in its folder |
+
+## Not a library
+
+The feeding emotes in `Modules/FeedEmotes/Lines/` that come from [Fizzwidget Feed-O-Matic](https://github.com/fizzwidget/feed-o-matic),
+by Gazmik Fizzwidget, with those of its translators, are not covered by this addon's license. They remain the work
+of their authors; Feed-O-Matic was published without a license.

@@ -297,7 +297,7 @@ describe("the About page", function()
         assert.truthy(text:find("Huntsworn", 1, true))
         assert.truthy(text:find("For hunters: care and food for your pet", 1, true))
         assert.truthy(text:find("Author: Langmans", 1, true))
-        assert.truthy(text:find("License: MIT", 1, true))
+        assert.truthy(text:find("License: GNU GPL 3.0 or later", 1, true))
     end)
 
     it("gives the website to copy", function()

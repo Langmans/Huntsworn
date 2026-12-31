@@ -5,7 +5,7 @@ rockspec_format = "3.0"
 package = "huntsworn"
 version = "dev-1"
 source = { url = "git+https://github.com/Langmans/Huntsworn.git" }
-description = { summary = "Huntsworn's test tooling", license = "MIT" }
+description = { summary = "Huntsworn's test tooling", license = "GPL-3.0-or-later" }
 dependencies = {
     "lua ~> 5.1",
     "busted == 2.2.0",

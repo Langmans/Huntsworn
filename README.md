@@ -6,7 +6,7 @@
 ![WoW: Forever](https://img.shields.io/badge/WoW-Forever%20%2816001%29-c79c6e)
 ![Classic Era](https://img.shields.io/badge/WoW-Classic%20Era%20%2811509%29-c79c6e)
 ![Ace3](https://img.shields.io/badge/Ace3-yes-blue)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/Huntsworn/blob/main/LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](https://github.com/Langmans/Huntsworn/blob/main/LICENSE)
 
 What a hunter keeps an eye on, in one addon: your pet's health, food and
 abilities, the beasts that teach new ones, your ammo, your aspect, and the
@@ -111,4 +111,7 @@ How Huntsworn is built, how to add to it, and how other addons can hook into it:
 
 ## License
 
-MIT, see [LICENSE](https://github.com/Langmans/Huntsworn/blob/main/LICENSE). The libraries it brings keep [their own](https://github.com/Langmans/Huntsworn/blob/main/Licenses/README.md).
+GPL-3.0-or-later, see [LICENSE](https://github.com/Langmans/Huntsworn/blob/main/LICENSE), as the pet data of LibTameable-1.0 is. The libraries it
+brings keep [their own](https://github.com/Langmans/Huntsworn/blob/main/Licenses/README.md),
+and the feeding emotes from Feed-O-Matic remain the work of
+[their authors](https://github.com/Langmans/Huntsworn/blob/main/Licenses/README.md#not-a-library).

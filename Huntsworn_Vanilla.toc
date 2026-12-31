@@ -7,7 +7,7 @@
 ## SavedVariables: HuntswornDB
 ## OptionalDeps: Ace3, LibStub, EllesmereUI, ElvUI, Masque, MessageQueue, HandyNotes, OAPDebug, _DebugLog, ls_Toasts, ls_Toasts_Classic
 ## IconTexture: Interface\Icons\INV_Weapon_Bow_07
-## X-License: MIT
+## X-License: GNU GPL 3.0 or later
 ## X-Website: https://github.com/Langmans/Huntsworn
 ## X-Curse-Project-ID: 1923709
 ## X-Recommended-Addons: Chugalug, Shuckster
