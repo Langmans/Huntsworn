@@ -56,6 +56,7 @@ externals:
   Libs/LibDataBroker-1.1:
     url: https://github.com/tekkub/libdatabroker-1-1.git
     commit: 1a63ede0248c11aa1ee415187c1f9c9489ce3e02
+    curse-slug: libdatabroker-1-1
   # The minimap button for the data object; it lives only in CurseForge's svn, pinned to a tag.
   Libs/LibDBIcon-1.0:
     url: https://repos.curseforge.com/wow/libdbicon-1-0/trunk/LibDBIcon-1.0
@@ -67,6 +68,7 @@ externals:
     url: https://github.com/Myrroddin/libaboutpanel-2.0.git
     commit: d5fcd19c99cb6c6bd1c68d0252014743be4f7861
     path: LibAboutPanel-2.0
+    curse-slug: libaboutpanel-2-0
   # The toasts, Huntsworn's own (github.com/Langmans/LibCheers-1.0, MIT); pinned to a release tag.
   Libs/LibCheers-1.0:
     url: https://github.com/Langmans/LibCheers-1.0.git
@@ -96,6 +98,7 @@ externals:
   Libs/Krowi_WorldMapButtons:
     url: https://github.com/TheKrowi/Krowi_WorldMapButtons.git
     commit: 8c6eee65fecf8d3a70423993a16d538d0a3dcb0a
+    curse-slug: krowi-world-map-buttons
   # The pet ability ranks and the beasts that teach them, Huntsworn's own
   # (github.com/Langmans/LibTameable-1.0, GPL-3.0); pinned to a release tag.
   Libs/LibTameable-1.0:
@@ -106,8 +109,8 @@ externals:
 optional-dependencies:
   - handynotes
 
-# CurseForge lists these with the file as embedded. The packager finds the others itself; Ace3 comes from GitHub, which
-# does not say which CurseForge project it is.
+# CurseForge lists these with the file as embedded. The packager adds the externals that come from CurseForge or have a
+# curse-slug; Ace3 is an external per part, so it stands here once.
 embedded-libraries:
   - ace3
 

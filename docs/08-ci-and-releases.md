@@ -13,8 +13,10 @@ BigWigsMods/packager. The packager builds the zip with Ace3 embedded
 uploads to CurseForge with the `## X-Curse-Project-ID` in the `.toc` and the
 repository's `CF_API_KEY` secret. The version is the tag (`@project-version@`
 in the `.toc`). The addons under Relations on CurseForge come from `.pkgmeta`
-too (`optional-dependencies`), so the project's own Default Relations stay
-empty.
+too, so the project's own Default Relations stay empty: `optional-dependencies`,
+and as embedded every library from CurseForge itself or with a `curse-slug`, and
+Ace3 under `embedded-libraries`. `tests/relations_spec.lua` fails on a library from
+someone else's GitHub without a slug.
 
 The release notes are that version's part of `CHANGELOG.md`; without one the
 workflow stops. Turn *Unreleased* into the version, commit, then tag:
